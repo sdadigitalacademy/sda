@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sdadigitalacademy.github.io/sda/sitemap.xml
