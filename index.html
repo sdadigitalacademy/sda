@@ -756,7 +756,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
 <div class="chat" id="chatPanel" role="dialog" aria-modal="false" aria-label="SDA Academy student assistant chat">
   <div class="chat-head">
     <img class="chat-logo" src="assets/logo.png" alt="" width="2048" height="2048" />
-    <div><b>SDA Assistant</b><small>Any language • Voice • Call</small></div>
+    <div><b>SDA Assistant</b><small>English • Urdu • Roman Urdu • Voice • Call</small></div>
     <div class="chat-head-btns">
       <button class="head-icon-btn" id="voiceToggle" type="button" aria-pressed="true" aria-label="Voice replies on or off" title="Voice replies (listen to answers)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a9 9 0 0 1 0 12"/></svg>
@@ -774,21 +774,14 @@ footer ul a:hover{color:#fff;text-decoration:underline}
       <option value="en">English</option>
       <option value="ur">اردو (Urdu)</option>
       <option value="roman">Roman Urdu</option>
-      <option value="ar">العربية (Arabic)</option>
-      <option value="hi">हिन्दी (Hindi)</option>
-      <option value="es">Español (Spanish)</option>
-      <option value="fr">Français (French)</option>
-      <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-      <option value="ps">پښتو (Pashto)</option>
-      <option value="bn">বাংলা (Bengali)</option>
     </select>
   </div>
-  <p style="margin:0;padding:0 14px 9px;background:var(--card);color:var(--muted);font-size:13px;font-weight:700">Ask in any language — type your question, tap the microphone to speak, or tap Call above to talk. Every answer has a Listen button to hear it aloud.</p>
+  <p style="margin:0;padding:0 14px 9px;background:var(--card);color:var(--muted);font-size:13px;font-weight:700">Ask in English, Urdu or Roman Urdu — type your question, tap the microphone to speak, or tap Call above to talk. Every answer has a Listen button to hear it aloud.</p>
   <div class="call-overlay" id="callOverlay" role="dialog" aria-label="Voice call with SDA Assistant">
     <img src="assets/logo.png" alt="" width="2048" height="2048" />
     <h3>SDA Assistant — Call</h3>
     <div class="call-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="call-status" id="callStatus">Tap the microphone and ask your question out loud — in any language.</p>
+    <p class="call-status" id="callStatus">Tap the microphone and ask your question out loud — in English, Urdu or Roman Urdu.</p>
     <div class="call-btns">
       <button class="call-mic-btn" id="callMic" type="button" aria-label="Speak your question">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
@@ -813,7 +806,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
     <button class="mic-btn" id="micBtn" type="button" aria-label="Ask by voice — tap and speak" title="Ask by voice">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
     </button>
-    <input id="chatInput" type="text" placeholder="Type or speak — any language…" autocomplete="off" aria-label="Type your question, in any language" />
+    <input id="chatInput" type="text" placeholder="Type or speak — English, Urdu, Roman Urdu…" autocomplete="off" aria-label="Type your question in English, Urdu or Roman Urdu" />
     <button class="chat-send" type="submit" aria-label="Send message">
       <svg viewBox="0 0 24 24" fill="none" stroke="#231a02" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
     </button>
@@ -1033,23 +1026,14 @@ var chatPanel = $("#chatPanel"), chatBody = $("#chatBody"), chatFab = $("#chatFa
     chatInput = $("#chatInput"), typing = $("#typing"), greeted = false;
 var chatLangSel = $("#chatLang"), voiceToggle = $("#voiceToggle"), micBtn = $("#micBtn");
 var voiceOn = true, lastLang = "en", inCall = false;
-var SPEECH_LANG = { en:"en-US", ur:"ur-PK", roman:"ur-PK", ar:"ar-SA", hi:"hi-IN", es:"es-ES", fr:"fr-FR", pa:"pa-IN", ps:"ps-AF", bn:"bn-BD" };
-var RTL_LANGS = { ur:true, ar:true, ps:true };
+var SPEECH_LANG = { en:"en-US", ur:"ur-PK", roman:"ur-PK" };
+var RTL_LANGS = { ur:true };
 
 function detectLang(raw){
   var forced = chatLangSel.value;
   if(forced !== "auto") return forced;
   var t = raw || "";
-  if(/[\u0600-\u06FF]/.test(t)){
-    if(/[\u067E\u0688\u0691\u06AF\u06BE\u06CC]/.test(t)) return "ur";
-    if(/[\u060C\u061B\u061F\u0640-\u064A\u0660-\u0669]/.test(t) && !/[\u067E\u0688\u0691\u06AF\u06BE]/.test(t)) return "ar";
-    return "ur";
-  }
-  if(/[\u0900-\u097F]/.test(t)) return "hi";
-  if(/[\u0980-\u09FF]/.test(t)) return "bn";
-  if(/[\u0A00-\u0A7F]/.test(t)) return "pa";
-  if(/[\u0681\u0685\u0689\u068D\u0693\u0696\u069A\u06BC\u06D0]/.test(t)) return "ps";
-  if(/[\u0400-\u04FF]/.test(t)) return "en";
+  if(/[\u0600-\u06FF]/.test(t)) return "ur";
   var q = " " + t.toLowerCase().replace(/[^a-z\s]/g," ") + " ";
   function hasW(){ for(var i=0;i<arguments.length;i++){ if(q.indexOf(" " + arguments[i] + " ") !== -1) return true; } return false; }
   var strong = 0, weak = 0, w, i;
@@ -1058,8 +1042,6 @@ function detectLang(raw){
   for(i = 0; i < strongWords.length; i++){ if(q.indexOf(" " + strongWords[i] + " ") !== -1) strong++; }
   for(i = 0; i < weakWords.length; i++){ if(q.indexOf(" " + weakWords[i] + " ") !== -1) weak++; }
   if(strong >= 1 || weak >= 2) return "roman";
-  if(hasW("hola","gracias","curso","cursos","cuanto","cuesta","quiero","como","cuando","certificado","clases")) return "es";
-  if(hasW("bonjour","merci","cours","combien","veux","comment","quand","certificat","classe")) return "fr";
   return "en";
 }
 
@@ -1075,7 +1057,7 @@ en:{
  meta:"Digital Marketing – Meta Ads is a 30-day course. You'll learn marketing basics, Facebook & Instagram marketing, Meta Ads Manager, campaign creation, audience targeting, budget planning, lead generation and how to analyse and optimize your ads.",
  english:"The English Spoken Course runs for 30 days. It covers basic grammar, daily vocabulary, sentence formation, conversation and listening practice, pronunciation — and lots of speaking activities to build your confidence.",
  founder:"SDA Academy was founded by Miss Sobia Maqbool, with a vision to provide quality, affordable and practical education. Her goal is to help students learn modern skills, gain confidence and explore new opportunities. See the Founder section of this page.",
- greeting:"Hello, and welcome to SDA Academy! Ask me anything about our courses — in any language. You can type, tap the microphone to speak, or press the call button to talk with me.",
+ greeting:"Hello, and welcome to SDA Academy! Ask me anything about our courses — in English, Urdu or Roman Urdu. You can type, tap the microphone to speak, or press the call button to talk with me.",
  thanks:"You're most welcome! If you'd like to join a course, the enrollment form is just below — or message us any time on WhatsApp at +92 304 4927119.",
  human:"Of course — you can talk directly with our team on WhatsApp at +92 304 4927119. Tap below and your question will be filled in ready to send.",
  beginner:"Yes, absolutely! All three courses are beginner-friendly and taught step by step. You don't need any previous experience — just bring your phone or computer and your willingness to practice.",
@@ -1092,7 +1074,7 @@ ur:{
  meta:"Digital Marketing – Meta Ads ایک 30 دن کا course ہے۔ آپ marketing کی بنیادیں، Facebook اور Instagram marketing، Meta Ads Manager، campaign بنانا، audience targeting، بجٹ کی منصوبہ بندی، lead generation اور اشتہارات کا تجزیہ و بہتری سیکھیں گے۔",
  english:"English Spoken Course 30 دن کا ہے۔ اس میں بنیادی grammar، روزمرہ الفاظ، جملے بنانا، گفتگو اور سننے کی مشق، تلفظ — اور اعتماد بڑھانے کے لیے بہت سی بولنے کی سرگرمیاں شامل ہیں۔",
  founder:"SDA Academy کی بانی Miss Sobia Maqbool ہیں، جن کا مقصد معیاری، سستی اور عملی تعلیم فراہم کرنا ہے۔ ان کا ہدف ہے کہ طلبہ جدید مہارتیں سیکھیں، اعتماد حاصل کریں اور نئے مواقع تلاش کریں۔ اس صفحے کا Founder والا حصہ دیکھیں۔",
- greeting:"السلام علیکم اور SDA Academy میں خوش آمدید! ہمارے courses کے بارے میں کچھ بھی پوچھیں — کسی بھی زبان میں۔ آپ لکھ سکتے ہیں، مائیک پر ٹیپ کر کے بول سکتے ہیں، یا call بٹن دبا کر مجھ سے بات کر سکتے ہیں۔",
+ greeting:"السلام علیکم اور SDA Academy میں خوش آمدید! ہمارے courses کے بارے میں کچھ بھی پوچھیں — English، اردو یا Roman Urdu میں۔ آپ لکھ سکتے ہیں، مائیک پر ٹیپ کر کے بول سکتے ہیں، یا call بٹن دبا کر مجھ سے بات کر سکتے ہیں۔",
  thanks:"آپ کا بہت شکریہ، خوش آمدید! اگر آپ course میں شامل ہونا چاہیں تو داخلہ فارم بالکل نیچے ہے — یا کسی بھی وقت WhatsApp پر +92 304 4927119 پر پیغام بھیجیں۔",
  human:"بالکل — آپ ہماری ٹیم سے براہ راست WhatsApp پر +92 304 4927119 پر بات کر سکتے ہیں۔ نیچے ٹیپ کریں، آپ کا سوال بھیجنے کے لیے تیار ملے گا۔",
  beginner:"جی بالکل! تینوں courses beginners کے لیے آسان ہیں اور قدم بہ قدم پڑھائے جاتے ہیں۔ آپ کو پہلے سے کوئی تجربہ نہیں چاہیے — بس اپنا فون یا کمپیوٹر اور مشق کا شوق لائیں۔",
@@ -1109,130 +1091,11 @@ roman:{
  meta:"Digital Marketing – Meta Ads ek 30 din ka course hai. Aap marketing basics, Facebook aur Instagram marketing, Meta Ads Manager, campaign creation, audience targeting, budget planning, lead generation aur ads ko analyse aur optimize karna seekhenge.",
  english:"English Spoken Course 30 din ka hai. Is mein basic grammar, daily vocabulary, sentence formation, conversation aur listening practice, pronunciation — aur confidence barhane ke liye bohat si speaking activities shamil hain.",
  founder:"SDA Academy ki founder Miss Sobia Maqbool hain, jinka vision quality, affordable aur practical education dena hai. Unka goal hai ke students modern skills seekhen, confidence hasil karen aur naye mauqe talash karen. Is page ka Founder section dekhen.",
- greeting:"Assalam-o-Alaikum aur SDA Academy mein khush aamdeed! Hamare courses ke baare mein kuch bhi poochen — kisi bhi language mein. Aap likh sakte hain, mic par tap karke bol sakte hain, ya call button daba kar mujh se baat kar sakte hain.",
+ greeting:"Assalam-o-Alaikum aur SDA Academy mein khush aamdeed! Hamare courses ke baare mein kuch bhi poochen — English, Urdu ya Roman Urdu mein. Aap likh sakte hain, mic par tap karke bol sakte hain, ya call button daba kar mujh se baat kar sakte hain.",
  thanks:"Bohat shukriya, aap ka khair maqdam! Agar aap course join karna chahen to enrollment form bilkul neeche hai — ya kisi bhi waqt WhatsApp par +92 304 4927119 par message karen.",
  human:"Bilkul — aap hamari team se directly WhatsApp par +92 304 4927119 par baat kar sakte hain. Neeche tap karen, aap ka sawal bhejne ke liye ready milega.",
  beginner:"Ji bilkul! Teeno courses beginner-friendly hain aur step by step parhaye jate hain. Aap ko pehle se koi experience nahi chahiye — bas apna phone ya computer aur practice ka shoq layen.",
  fallback:"Ye bohat acha sawal hai — hamari team is ka behtareen jawab khud de sakti hai. Neeche tap karke yehi sawal WhatsApp par continue karen (wo pehle se likha hua milega), ya mujh se courses, timings, certificate ya enroll ke baare mein poochen."
-},
-ar:{
- courses:"نقدم 3 دورات مناسبة للمبتدئين:\n\n1) Canva AI + ChatGPT — 30 يومًا. التصميم وأدوات Canva AI وChatGPT والصور بالذكاء الاصطناعي ومنشورات التواصل الاجتماعي.\n\n2) التسويق الرقمي – Meta Ads — 30 يومًا. إعلانات فيسبوك وإنستغرام ومدير الإعلانات والاستهداف والميزانيات وجذب العملاء.\n\n3) دورة المحادثة الإنجليزية — 30 يومًا. ممارسة التحدث والمفردات والنطق والثقة.\n\nراجع قسم الدورات للتفاصيل الكاملة أو سجّل أدناه.",
- timings:"يمكنك اختيار الوقت المناسب لروتينك: صباحًا أو ظهرًا أو مساءً أو ليلًا. اختر وقتك المفضل في نموذج التسجيل وسنؤكد تفاصيل حصتك عبر واتساب.",
- certificate:"نعم! عند إكمال دورتك تحصل على شهادة إتمام من SDA Academy. يمكنك رؤية شهادات حقيقية للطلاب في قسم الشهادات في هذه الصفحة.",
- enroll:"التسجيل سهل — 3 خطوات فقط:\n\n1) اختر دورتك.\n2) املأ النموذج القصير (الاسم ورقم واتساب والمدينة والدورة).\n3) يفتح واتساب ورسالتك جاهزة — اضغط إرسال وسنرد بتفاصيل الحصة.\n\nيستغرق أقل من دقيقتين.",
- mode:"كلا الخيارين متاحان: حصص مباشرة عبر الإنترنت، أو محاضرات مسجلة مع دعم، أو كلاهما. اختر ما يناسبك في نموذج التسجيل.",
- fees:"دوراتنا بأسعار مناسبة للطلاب. لا تتوفر لديّ الرسوم الحالية الدقيقة هنا، لكن فريق الأكاديمية سيخبرك فورًا عبر واتساب — اضغط أدناه ثم اضغط إرسال.",
- canva:"دورة Canva AI + ChatGPT مدتها 30 يومًا ومناسبة للمبتدئين. ستتعلم أساسيات Canva وأدوات الذكاء الاصطناعي وChatGPT وكتابة الأوامر وإنشاء الصور وتصميم منشورات التواصل والهوية والعروض التقديمية — مع مشاريع عملية.",
- meta:"دورة التسويق الرقمي – Meta Ads مدتها 30 يومًا. ستتعلم أساسيات التسويق وتسويق فيسبوك وإنستغرام ومدير إعلانات Meta وإنشاء الحملات والاستهداف وتخطيط الميزانية وجذب العملاء وتحليل الإعلانات وتحسينها.",
- english:"دورة المحادثة الإنجليزية مدتها 30 يومًا. تشمل القواعد الأساسية والمفردات اليومية وتكوين الجمل والمحادثة والاستماع والنطق — والكثير من أنشطة التحدث لبناء ثقتك.",
- founder:"أسست الآنسة Sobia Maqbool أكاديمية SDA بهدف تقديم تعليم عالي الجودة وبأسعار مناسبة وعملي. هدفها مساعدة الطلاب على تعلم مهارات حديثة واكتساب الثقة واستكشاف فرص جديدة. راجع قسم المؤسِّسة في هذه الصفحة.",
- greeting:"مرحبًا بكم في SDA Academy! اسألني أي شيء عن دوراتنا — بأي لغة. يمكنك الكتابة أو النقر على الميكروفون للتحدث أو الضغط على زر الاتصال للتحدث معي.",
- thanks:"أهلًا وسهلًا بك دائمًا! إذا أردت الانضمام إلى دورة، فنموذج التسجيل في الأسفل — أو راسلنا في أي وقت عبر واتساب على +92 304 4927119.",
- human:"بالطبع — يمكنك التحدث مباشرة مع فريقنا عبر واتساب على +92 304 4927119. اضغط أدناه وسيكون سؤالك جاهزًا للإرسال.",
- beginner:"نعم بالتأكيد! الدورات الثلاث كلها مناسبة للمبتدئين وتُدرَّس خطوة بخطوة. لا تحتاج إلى خبرة سابقة — فقط أحضر هاتفك أو حاسوبك واستعدادك للممارسة.",
- fallback:"هذا سؤال رائع — فريقنا يستطيع الإجابة عنه بشكل أفضل شخصيًا. اضغط أدناه لمتابعة هذا السؤال عبر واتساب (سيكون مكتوبًا وجاهزًا لك)، أو اسألني عن الدورات أو الأوقات أو الشهادات أو كيفية التسجيل."
-},
-hi:{
- courses:"हम beginners के लिए 3 आसान courses देते हैं:\n\n1) Canva AI + ChatGPT — 30 दिन। Design, Canva AI, ChatGPT prompts, AI images और social media posts।\n\n2) Digital Marketing – Meta Ads — 30 दिन। Facebook और Instagram ads, Ads Manager, targeting, budget और lead generation।\n\n3) English Spoken Course — 30 दिन। बोलने का अभ्यास, शब्दावली, उच्चारण और आत्मविश्वास।\n\nपूरी जानकारी के लिए Courses section देखें या नीचे enroll करें।",
- timings:"आप अपनी सुविधा के अनुसार समय चुन सकते हैं: सुबह, दोपहर, शाम या रात। Enrollment form में अपना पसंदीदा समय चुनें, हम WhatsApp पर आपकी class की जानकारी confirm कर देंगे।",
- certificate:"जी हाँ! जब आप अपना course पूरा कर लेते हैं तो आपको SDA Academy की ओर से completion certificate मिलता है। आप इस page के Certificates section में असली छात्रों के certificates देख सकते हैं।",
- enroll:"Enroll करना बहुत आसान है — सिर्फ 3 steps:\n\n1) अपना course चुनें।\n2) छोटा form भरें (नाम, WhatsApp number, शहर, course)।\n3) WhatsApp आपका message तैयार खुलेगा — Send दबाएँ और हम class की जानकारी के साथ reply करेंगे।\n\nदो मिनट से भी कम समय लगता है।",
- mode:"दोनों विकल्प उपलब्ध हैं: Live Online Classes, Recorded Lectures with Support, या दोनों। Enrollment form में अपनी पसंद चुनें।",
- fees:"हमारे courses छात्रों के लिए किफ़ायती रखे गए हैं। सही वर्तमान fees मेरे पास यहाँ नहीं है, लेकिन academy की team WhatsApp पर तुरंत बता देगी — नीचे tap करें और बस Send दबा दें।",
- canva:"Canva AI + ChatGPT एक 30 दिन का beginner-friendly course है। आप Canva की बुनियाद, Canva AI tools, ChatGPT और prompt writing, AI image बनाना, social media post design, branding और presentation design सीखेंगे — practical projects के साथ।",
- meta:"Digital Marketing – Meta Ads एक 30 दिन का course है। आप marketing की बुनियाद, Facebook और Instagram marketing, Meta Ads Manager, campaign बनाना, audience targeting, budget planning, lead generation और ads का analysis व optimization सीखेंगे।",
- english:"English Spoken Course 30 दिन का है। इसमें basic grammar, रोज़मर्रा की शब्दावली, वाक्य बनाना, बातचीत और सुनने का अभ्यास, उच्चारण — और आत्मविश्वास बढ़ाने के लिए बहुत सी speaking activities शामिल हैं।",
- founder:"SDA Academy की संस्थापक Miss Sobia Maqbool हैं, जिनका उद्देश्य गुणवत्तापूर्ण, किफ़ायती और practical शिक्षा देना है। उनका लक्ष्य है कि छात्र modern skills सीखें, आत्मविश्वास पाएँ और नए अवसर खोजें। इस page का Founder section देखें।",
- greeting:"नमस्ते और SDA Academy में आपका स्वागत है! हमारे courses के बारे में कुछ भी पूछें — किसी भी भाषा में। आप लिख सकते हैं, mic पर tap करके बोल सकते हैं, या call button दबाकर मुझसे बात कर सकते हैं।",
- thanks:"आपका बहुत स्वागत है! अगर आप course join करना चाहें तो enrollment form ठीक नीचे है — या किसी भी समय WhatsApp पर +92 304 4927119 पर message करें।",
- human:"बिल्कुल — आप हमारी team से सीधे WhatsApp पर +92 304 4927119 पर बात कर सकते हैं। नीचे tap करें, आपका सवाल भेजने के लिए तैयार मिलेगा।",
- beginner:"जी बिल्कुल! तीनों courses beginner-friendly हैं और step by step पढ़ाए जाते हैं। आपको पहले से कोई अनुभव नहीं चाहिए — बस अपना phone या computer और अभ्यास का मन लाएँ।",
- fallback:"यह बहुत अच्छा सवाल है — हमारी team इसका सबसे अच्छा जवाब खुद दे सकती है। नीचे tap करके यही सवाल WhatsApp पर जारी रखें (वह पहले से लिखा मिलेगा), या मुझसे courses, timings, certificate या enroll के बारे में पूछें।"
-},
-es:{
- courses:"Ofrecemos 3 cursos para principiantes:\n\n1) Canva AI + ChatGPT — 30 días. Diseño, Canva AI, prompts de ChatGPT, imágenes con IA y publicaciones para redes sociales.\n\n2) Marketing Digital – Meta Ads — 30 días. Anuncios de Facebook e Instagram, Ads Manager, segmentación, presupuestos y generación de clientes.\n\n3) Curso de Inglés Hablado — 30 días. Práctica de conversación, vocabulario, pronunciación y confianza.\n\nConsulta la sección de cursos para ver todos los detalles o inscríbete abajo.",
- timings:"Puedes elegir el horario que se adapte a tu rutina: mañana, tarde, noche o madrugada. Elige tu horario preferido en el formulario de inscripción y confirmaremos los detalles de tu clase por WhatsApp.",
- certificate:"¡Sí! Al completar tu curso recibes un certificado de finalización de SDA Academy. Puedes ver certificados reales de estudiantes en la sección de Certificados de esta página.",
- enroll:"Inscribirse es fácil, solo 3 pasos:\n\n1) Elige tu curso.\n2) Completa el formulario corto (nombre, número de WhatsApp, ciudad, curso).\n3) WhatsApp se abre con tu mensaje listo: pulsa Enviar y te responderemos con los detalles de la clase.\n\nTarda menos de dos minutos.",
- mode:"Ambas opciones están disponibles: clases en vivo en línea, clases grabadas con apoyo, o ambas. Elige tu preferencia en el formulario de inscripción.",
- fees:"Nuestros cursos tienen precios accesibles para estudiantes. No tengo aquí la tarifa exacta actual, pero el equipo de la academia te la dirá enseguida por WhatsApp: pulsa abajo y solo dale a Enviar.",
- canva:"Canva AI + ChatGPT es un curso de 30 días para principiantes. Aprenderás los fundamentos de Canva, las herramientas de IA de Canva, ChatGPT y escritura de prompts, generación de imágenes con IA, diseño de publicaciones, branding y presentaciones, con proyectos prácticos.",
- meta:"Marketing Digital – Meta Ads es un curso de 30 días. Aprenderás los fundamentos del marketing, marketing en Facebook e Instagram, Meta Ads Manager, creación de campañas, segmentación de audiencia, planificación de presupuesto, generación de clientes y cómo analizar y optimizar tus anuncios.",
- english:"El Curso de Inglés Hablado dura 30 días. Cubre gramática básica, vocabulario diario, formación de frases, conversación y escucha, pronunciación, y muchas actividades de conversación para ganar confianza.",
- founder:"SDA Academy fue fundada por la Srta. Sobia Maqbool, con la visión de ofrecer educación de calidad, accesible y práctica. Su objetivo es ayudar a los estudiantes a aprender habilidades modernas, ganar confianza y explorar nuevas oportunidades. Consulta la sección de la Fundadora en esta página.",
- greeting:"¡Hola y bienvenido a SDA Academy! Pregúntame lo que quieras sobre nuestros cursos, en cualquier idioma. Puedes escribir, tocar el micrófono para hablar, o pulsar el botón de llamada para conversar conmigo.",
- thanks:"¡De nada, con mucho gusto! Si quieres unirte a un curso, el formulario de inscripción está justo abajo, o escríbenos cuando quieras por WhatsApp al +92 304 4927119.",
- human:"Claro, puedes hablar directamente con nuestro equipo por WhatsApp al +92 304 4927119. Pulsa abajo y tu pregunta estará lista para enviar.",
- beginner:"¡Sí, por supuesto! Los tres cursos son para principiantes y se enseñan paso a paso. No necesitas experiencia previa, solo trae tu teléfono u ordenador y tus ganas de practicar.",
- fallback:"Es una gran pregunta: nuestro equipo puede responderla mejor en persona. Pulsa abajo para continuar esta pregunta en WhatsApp (ya estará escrita para ti), o pregúntame sobre cursos, horarios, certificados o cómo inscribirte."
-},
-fr:{
- courses:"Nous proposons 3 cours adaptés aux débutants :\n\n1) Canva AI + ChatGPT — 30 jours. Design, Canva AI, prompts ChatGPT, images IA et publications pour les réseaux sociaux.\n\n2) Marketing Digital – Meta Ads — 30 jours. Publicités Facebook et Instagram, Ads Manager, ciblage, budgets et génération de prospects.\n\n3) Cours d'anglais oral — 30 jours. Pratique de la conversation, vocabulaire, prononciation et confiance.\n\nConsultez la section Cours pour tous les détails ou inscrivez-vous ci-dessous.",
- timings:"Vous pouvez choisir l'horaire qui convient à votre routine : matin, après-midi, soir ou nuit. Choisissez votre horaire préféré dans le formulaire d'inscription et nous confirmerons les détails de votre cours sur WhatsApp.",
- certificate:"Oui ! Lorsque vous terminez votre cours, vous recevez un certificat de réussite de SDA Academy. Vous pouvez voir de vrais certificats d'étudiants dans la section Certificats de cette page.",
- enroll:"S'inscrire est facile, en 3 étapes :\n\n1) Choisissez votre cours.\n2) Remplissez le court formulaire (nom, numéro WhatsApp, ville, cours).\n3) WhatsApp s'ouvre avec votre message prêt : appuyez sur Envoyer et nous répondrons avec les détails du cours.\n\nCela prend moins de deux minutes.",
- mode:"Les deux options sont disponibles : cours en direct en ligne, cours enregistrés avec accompagnement, ou les deux. Choisissez votre préférence dans le formulaire d'inscription.",
- fees:"Nos cours restent abordables pour les étudiants. Je n'ai pas le tarif exact actuel ici, mais l'équipe de l'académie vous le communiquera tout de suite sur WhatsApp : appuyez ci-dessous puis sur Envoyer.",
- canva:"Canva AI + ChatGPT est un cours de 30 jours pour débutants. Vous apprendrez les bases de Canva, les outils IA de Canva, ChatGPT et l'écriture de prompts, la génération d'images IA, le design de publications, le branding et les présentations, avec des projets pratiques.",
- meta:"Marketing Digital – Meta Ads est un cours de 30 jours. Vous apprendrez les bases du marketing, le marketing Facebook et Instagram, Meta Ads Manager, la création de campagnes, le ciblage d'audience, la planification de budget, la génération de prospects et l'analyse et l'optimisation de vos publicités.",
- english:"Le cours d'anglais oral dure 30 jours. Il couvre la grammaire de base, le vocabulaire quotidien, la formation de phrases, la conversation et l'écoute, la prononciation, et de nombreuses activités orales pour gagner en confiance.",
- founder:"SDA Academy a été fondée par Mlle Sobia Maqbool, avec la vision d'offrir un enseignement de qualité, abordable et pratique. Son objectif est d'aider les étudiants à acquérir des compétences modernes, à gagner en confiance et à explorer de nouvelles opportunités. Consultez la section Fondatrice de cette page.",
- greeting:"Bonjour et bienvenue à SDA Academy ! Posez-moi vos questions sur nos cours, dans n'importe quelle langue. Vous pouvez écrire, toucher le microphone pour parler, ou appuyer sur le bouton d'appel pour discuter avec moi.",
- thanks:"Avec grand plaisir ! Si vous souhaitez rejoindre un cours, le formulaire d'inscription se trouve juste en dessous, ou écrivez-nous à tout moment sur WhatsApp au +92 304 4927119.",
- human:"Bien sûr, vous pouvez parler directement à notre équipe sur WhatsApp au +92 304 4927119. Appuyez ci-dessous et votre question sera prête à être envoyée.",
- beginner:"Oui, absolument ! Les trois cours sont adaptés aux débutants et enseignés étape par étape. Aucune expérience préalable n'est nécessaire : apportez simplement votre téléphone ou votre ordinateur et votre envie de pratiquer.",
- fallback:"C'est une excellente question : notre équipe pourra y répondre au mieux en personne. Appuyez ci-dessous pour poursuivre cette question sur WhatsApp (elle sera déjà écrite pour vous), ou posez-moi vos questions sur les cours, les horaires, les certificats ou l'inscription."
-},
-pa:{
- courses:"ਅਸੀਂ beginners ਲਈ 3 ਸੌਖੇ courses ਦਿੰਦੇ ਹਾਂ:\n\n1) Canva AI + ChatGPT — 30 ਦਿਨ। Design, Canva AI, ChatGPT prompts, AI images ਅਤੇ social media posts।\n\n2) Digital Marketing – Meta Ads — 30 ਦਿਨ। Facebook ਅਤੇ Instagram ads, Ads Manager, targeting, budget ਅਤੇ lead generation।\n\n3) English Spoken Course — 30 ਦਿਨ। ਬੋਲਣ ਦਾ ਅਭਿਆਸ, vocabulary, pronunciation ਅਤੇ confidence।\n\nਪੂਰੀ ਜਾਣਕਾਰੀ ਲਈ Courses section ਵੇਖੋ ਜਾਂ ਹੇਠਾਂ enroll ਕਰੋ।",
- timings:"ਤੁਸੀਂ ਆਪਣੀ ਸਹੂਲਤ ਅਨੁਸਾਰ ਸਮਾਂ ਚੁਣ ਸਕਦੇ ਹੋ: ਸਵੇਰ, ਦੁਪਹਿਰ, ਸ਼ਾਮ ਜਾਂ ਰਾਤ। Enrollment form ਵਿੱਚ ਆਪਣਾ ਪਸੰਦੀਦਾ ਸਮਾਂ ਚੁਣੋ, ਅਸੀਂ WhatsApp ’ਤੇ ਤੁਹਾਡੀ class ਦੀ ਜਾਣਕਾਰੀ confirm ਕਰ ਦਿਆਂਗੇ।",
- certificate:"ਜੀ ਹਾਂ! ਜਦੋਂ ਤੁਸੀਂ course ਪੂਰਾ ਕਰ ਲੈਂਦੇ ਹੋ ਤਾਂ ਤੁਹਾਨੂੰ SDA Academy ਵੱਲੋਂ completion certificate ਮਿਲਦਾ ਹੈ। ਤੁਸੀਂ ਇਸ page ਦੇ Certificates section ਵਿੱਚ ਅਸਲੀ ਵਿਦਿਆਰਥੀਆਂ ਦੇ certificates ਵੇਖ ਸਕਦੇ ਹੋ।",
- enroll:"Enroll ਕਰਨਾ ਬਹੁਤ ਸੌਖਾ ਹੈ — ਸਿਰਫ਼ 3 steps:\n\n1) ਆਪਣਾ course ਚੁਣੋ।\n2) ਛੋਟਾ form ਭਰੋ (ਨਾਂ, WhatsApp number, ਸ਼ਹਿਰ, course)।\n3) WhatsApp ਤੁਹਾਡਾ message ਤਿਆਰ ਖੁੱਲ੍ਹੇਗਾ — Send ਦਬਾਓ ਅਤੇ ਅਸੀਂ class ਦੀ ਜਾਣਕਾਰੀ ਨਾਲ reply ਕਰਾਂਗੇ।\n\nਦੋ ਮਿੰਟ ਤੋਂ ਵੀ ਘੱਟ ਸਮਾਂ ਲੱਗਦਾ ਹੈ।",
- mode:"ਦੋਵੇਂ options ਉਪਲਬਧ ਹਨ: Live Online Classes, Recorded Lectures with Support, ਜਾਂ ਦੋਵੇਂ। Enrollment form ਵਿੱਚ ਆਪਣੀ ਪਸੰਦ ਚੁਣੋ।",
- fees:"ਸਾਡੇ courses ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਕਿਫ਼ਾਇਤੀ ਰੱਖੇ ਗਏ ਹਨ। ਸਹੀ ਮੌਜੂਦਾ fees ਮੇਰੇ ਕੋਲ ਇੱਥੇ ਨਹੀਂ ਹੈ, ਪਰ academy team WhatsApp ’ਤੇ ਤੁਰੰਤ ਦੱਸ ਦੇਵੇਗੀ — ਹੇਠਾਂ tap ਕਰੋ ਅਤੇ ਬੱਸ Send ਦਬਾ ਦਿਓ।",
- canva:"Canva AI + ChatGPT ਇੱਕ 30 ਦਿਨਾਂ ਦਾ beginner-friendly course ਹੈ। ਤੁਸੀਂ Canva fundamentals, Canva AI tools, ChatGPT ਅਤੇ prompt writing, AI image generation, social media post design, branding ਅਤੇ presentation design ਸਿੱਖੋਗੇ — practical projects ਨਾਲ।",
- meta:"Digital Marketing – Meta Ads ਇੱਕ 30 ਦਿਨਾਂ ਦਾ course ਹੈ। ਤੁਸੀਂ marketing basics, Facebook ਅਤੇ Instagram marketing, Meta Ads Manager, campaign creation, audience targeting, budget planning, lead generation ਅਤੇ ads ਨੂੰ analyse ਅਤੇ optimize ਕਰਨਾ ਸਿੱਖੋਗੇ।",
- english:"English Spoken Course 30 ਦਿਨਾਂ ਦਾ ਹੈ। ਇਸ ਵਿੱਚ basic grammar, ਰੋਜ਼ਾਨਾ vocabulary, sentence formation, conversation ਅਤੇ listening practice, pronunciation — ਅਤੇ confidence ਵਧਾਉਣ ਲਈ ਬਹੁਤ ਸਾਰੀਆਂ speaking activities ਸ਼ਾਮਲ ਹਨ।",
- founder:"SDA Academy ਦੀ founder Miss Sobia Maqbool ਹਨ, ਜਿਨ੍ਹਾਂ ਦਾ vision quality, affordable ਅਤੇ practical education ਦੇਣਾ ਹੈ। ਉਨ੍ਹਾਂ ਦਾ goal ਹੈ ਕਿ students modern skills ਸਿੱਖਣ, confidence ਹਾਸਲ ਕਰਨ ਅਤੇ ਨਵੇਂ ਮੌਕੇ ਲੱਭਣ। ਇਸ page ਦਾ Founder section ਵੇਖੋ।",
- greeting:"ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਅਤੇ SDA Academy ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ! ਸਾਡੇ courses ਬਾਰੇ ਕੁਝ ਵੀ ਪੁੱਛੋ — ਕਿਸੇ ਵੀ ਭਾਸ਼ਾ ਵਿੱਚ। ਤੁਸੀਂ ਲਿਖ ਸਕਦੇ ਹੋ, mic ’ਤੇ tap ਕਰਕੇ ਬੋਲ ਸਕਦੇ ਹੋ, ਜਾਂ call button ਦਬਾ ਕੇ ਮੇਰੇ ਨਾਲ ਗੱਲ ਕਰ ਸਕਦੇ ਹੋ।",
- thanks:"ਤੁਹਾਡਾ ਬਹੁਤ ਸਵਾਗਤ ਹੈ! ਜੇ ਤੁਸੀਂ course join ਕਰਨਾ ਚਾਹੋ ਤਾਂ enrollment form ਬਿਲਕੁਲ ਹੇਠਾਂ ਹੈ — ਜਾਂ ਕਿਸੇ ਵੀ ਸਮੇਂ WhatsApp ’ਤੇ +92 304 4927119 ’ਤੇ message ਕਰੋ।",
- human:"ਬਿਲਕੁਲ — ਤੁਸੀਂ ਸਾਡੀ team ਨਾਲ ਸਿੱਧਾ WhatsApp ’ਤੇ +92 304 4927119 ’ਤੇ ਗੱਲ ਕਰ ਸਕਦੇ ਹੋ। ਹੇਠਾਂ tap ਕਰੋ, ਤੁਹਾਡਾ ਸਵਾਲ ਭੇਜਣ ਲਈ ਤਿਆਰ ਮਿਲੇਗਾ।",
- beginner:"ਜੀ ਬਿਲਕੁਲ! ਤਿੰਨੋਂ courses beginner-friendly ਹਨ ਅਤੇ step by step ਪੜ੍ਹਾਏ ਜਾਂਦੇ ਹਨ। ਤੁਹਾਨੂੰ ਪਹਿਲਾਂ ਤੋਂ ਕੋਈ experience ਨਹੀਂ ਚਾਹੀਦਾ — ਬੱਸ ਆਪਣਾ phone ਜਾਂ computer ਅਤੇ practice ਦਾ ਮਨ ਲਿਆਓ।",
- fallback:"ਇਹ ਬਹੁਤ ਵਧੀਆ ਸਵਾਲ ਹੈ — ਸਾਡੀ team ਇਸ ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਜਵਾਬ ਖੁਦ ਦੇ ਸਕਦੀ ਹੈ। ਹੇਠਾਂ tap ਕਰਕੇ ਇਹੀ ਸਵਾਲ WhatsApp ’ਤੇ ਜਾਰੀ ਰੱਖੋ (ਉਹ ਪਹਿਲਾਂ ਤੋਂ ਲਿਖਿਆ ਮਿਲੇਗਾ), ਜਾਂ ਮੈਥੋਂ courses, timings, certificate ਜਾਂ enroll ਬਾਰੇ ਪੁੱਛੋ।"
-},
-ps:{
- courses:"موږ د پیل کونکو لپاره 3 اسانه کورسونه وړاندې کوو:\n\n1) Canva AI + ChatGPT — 30 ورځې. ډیزاین، Canva AI، ChatGPT prompts، AI انځورونه او د ټولنیزو رسنیو پوسټونه.\n\n2) Digital Marketing – Meta Ads — 30 ورځې. د Facebook او Instagram اعلانونه، Ads Manager، targeting، بودیجه او lead generation.\n\n3) English Spoken Course — 30 ورځې. د خبرو تمرین، لغتونه، تلفظ او باور.\n\nد بشپړو معلوماتو لپاره د Courses برخه وګورئ یا لاندې نوم لیکنه وکړئ.",
- timings:"تاسو کولی شئ د خپل مهالویش سره سم وخت وټاکئ: سهار، غرمه، ماښام یا شپه. د نوم لیکنې په فورمه کې خپل غوره وخت وټاکئ، موږ به په WhatsApp ستاسو د ټولګي معلومات تایید کړو.",
- certificate:"هو! کله چې تاسو خپل کورس بشپړ کړئ، تاسو ته د SDA Academy لخوا د بشپړولو سند درکول کیږي. تاسو کولی شئ په دې پاڼه کې د Certificates په برخه کې د اصلي زده کونکو سندونه وګورئ.",
- enroll:"نوم لیکنه ډېره اسانه ده — یوازې 3 ګامونه:\n\n1) خپل کورس وټاکئ.\n2) لنډ فورم ډک کړئ (نوم، د WhatsApp شمېره، ښار، کورس).\n3) WhatsApp به ستاسو پیغام چمتو پرانیزي — Send کېکاږئ او موږ به د ټولګي معلوماتو سره ځواب درکړو.\n\nله دوو دقیقو څخه لږ وخت نیسي.",
- mode:"دواړه اختیارونه شته: Live Online Classes، Recorded Lectures with Support، یا دواړه. د نوم لیکنې په فورمه کې خپل انتخاب وټاکئ.",
- fees:"زموږ کورسونه د زده کونکو لپاره ارزانه ساتل شوي دي. دقیق اوسنی فیس دلته له ما سره نشته، خو د اکاډمۍ ټیم به په WhatsApp سمدلاسه درته ووایي — لاندې ټک وکړئ او یوازې Send کېکاږئ.",
- canva:"Canva AI + ChatGPT د 30 ورځو کورس دی چې د پیل کونکو لپاره اسانه دی. تاسو به د Canva بنسټونه، د Canva AI وسایل، ChatGPT او prompt writing، د AI انځور جوړول، د ټولنیزو رسنیو پوسټ ډیزاین، branding او presentation design زده کړئ — د عملي پروژو سره.",
- meta:"Digital Marketing – Meta Ads د 30 ورځو کورس دی. تاسو به د بازار موندنې بنسټونه، د Facebook او Instagram بازار موندنه، Meta Ads Manager، د کمپاین جوړول، audience targeting، د بودیجې پلان، lead generation او د اعلانونو تحلیل او ښه کول زده کړئ.",
- english:"English Spoken Course 30 ورځې دی. په دې کې بنسټیز ګرامر، ورځني لغتونه، د جملو جوړول، خبرې او اورېدلو تمرین، تلفظ — او ستاسو د باور لوړولو لپاره ډېرې د خبرو فعالیتونه شامل دي.",
- founder:"د SDA Academy بنسټ ایښودونکې Miss Sobia Maqbool ده، چې موخه یې باکیفیته، ارزانه او عملي زده کړه ده. د هغې هدف دا دی چې زده کونکي عصري مهارتونه زده کړي، باور ترلاسه کړي او نوي فرصتونه ومومي. د دې پاڼې د Founder برخه وګورئ.",
- greeting:"سلام او SDA Academy ته ښه راغلاست! زموږ د کورسونو په اړه هر څه وپوښتئ — په هره ژبه کې. تاسو لیکلی شئ، په مایک ټک کولو سره خبرې کولی شئ، یا د زنګ تڼۍ په کېکاږلو سره له ما سره خبرې کولی شئ.",
- thanks:"ډېر ښه راغلاست! که تاسو غواړئ کورس کې ګډون وکړئ، د نوم لیکنې فورم همدلته لاندې دی — یا هر وخت په WhatsApp +92 304 4927119 پیغام واستوئ.",
- human:"بالکل — تاسو کولی شئ زموږ له ټیم سره مستقیم په WhatsApp +92 304 4927119 خبرې وکړئ. لاندې ټک وکړئ، ستاسو پوښتنه به د لېږلو لپاره چمتو وي.",
- beginner:"هو بالکل! درې واړه کورسونه د پیل کونکو لپاره اسانه دي او ګام په ګام تدریس کیږي. تاسو مخکې تجربې ته اړتیا نلرئ — یوازې خپل تلیفون یا کمپیوټر او د تمرین هوډ راوړئ.",
- fallback:"دا ډېره ښه پوښتنه ده — زموږ ټیم کولی شي دې ته په شخصي توګه غوره ځواب درکړي. لاندې ټک وکړئ او همدا پوښتنه په WhatsApp کې جاري وساتئ (دا به ستاسو لپاره مخکې له مخکې لیکل شوې وي)، یا له ما څخه د کورسونو، وختونو، سند یا نوم لیکنې په اړه وپوښتئ."
-},
-bn:{
- courses:"আমরা beginners-এর জন্য 3টি সহজ course দিই:\n\n1) Canva AI + ChatGPT — 30 দিন। Design, Canva AI, ChatGPT prompts, AI images এবং social media posts।\n\n2) Digital Marketing – Meta Ads — 30 দিন। Facebook ও Instagram ads, Ads Manager, targeting, budget এবং lead generation।\n\n3) English Spoken Course — 30 দিন। কথা বলার অনুশীলন, শব্দভান্ডার, উচ্চারণ এবং আত্মবিশ্বাস।\n\nসম্পূর্ণ তথ্যের জন্য Courses section দেখুন বা নিচে enroll করুন।",
- timings:"আপনি আপনার সুবিধা অনুযায়ী সময় বেছে নিতে পারেন: সকাল, দুপুর, সন্ধ্যা বা রাত। Enrollment form-এ আপনার পছন্দের সময় বেছে নিন, আমরা WhatsApp-এ আপনার class-এর তথ্য confirm করে দেব।",
- certificate:"হ্যাঁ! আপনি course সম্পূর্ণ করলে SDA Academy থেকে completion certificate পাবেন। আপনি এই page-এর Certificates section-এ আসল শিক্ষার্থীদের certificates দেখতে পারেন।",
- enroll:"Enroll করা খুব সহজ — মাত্র 3টি step:\n\n1) আপনার course বেছে নিন।\n2) ছোট formটি পূরণ করুন (নাম, WhatsApp number, শহর, course)।\n3) WhatsApp আপনার message তৈরি খুলবে — Send চাপুন এবং আমরা class-এর তথ্যসহ reply করব।\n\nদুই মিনিটেরও কম সময় লাগে।",
- mode:"দুটি option-ই আছে: Live Online Classes, Recorded Lectures with Support, অথবা দুটোই। Enrollment form-এ আপনার পছন্দ বেছে নিন।",
- fees:"আমাদের courses শিক্ষার্থীদের জন্য সাশ্রয়ী রাখা হয়েছে। সঠিক বর্তমান fees আমার কাছে এখানে নেই, কিন্তু academy team WhatsApp-এ সঙ্গে সঙ্গে জানিয়ে দেবে — নিচে tap করুন এবং শুধু Send চাপুন।",
- canva:"Canva AI + ChatGPT একটি 30 দিনের beginner-friendly course। আপনি Canva fundamentals, Canva AI tools, ChatGPT ও prompt writing, AI image generation, social media post design, branding এবং presentation design শিখবেন — practical projects-সহ।",
- meta:"Digital Marketing – Meta Ads একটি 30 দিনের course। আপনি marketing basics, Facebook ও Instagram marketing, Meta Ads Manager, campaign creation, audience targeting, budget planning, lead generation এবং ads analyse ও optimize করা শিখবেন।",
- english:"English Spoken Course 30 দিনের। এতে basic grammar, দৈনন্দিন শব্দভান্ডার, বাক্য গঠন, conversation ও listening practice, উচ্চারণ — এবং আত্মবিশ্বাস বাড়াতে অনেক speaking activities রয়েছে।",
- founder:"SDA Academy-এর প্রতিষ্ঠাতা Miss Sobia Maqbool, যাঁর লক্ষ্য মানসম্মত, সাশ্রয়ী ও practical শিক্ষা দেওয়া। তাঁর উদ্দেশ্য শিক্ষার্থীরা modern skills শিখুক, আত্মবিশ্বাস পাক এবং নতুন সুযোগ খুঁজুক। এই page-এর Founder section দেখুন।",
- greeting:"আসসালামু আলাইকুম এবং SDA Academy-তে স্বাগতম! আমাদের courses সম্পর্কে যেকোনো কিছু জিজ্ঞাসা করুন — যেকোনো ভাষায়। আপনি লিখতে পারেন, mic-এ tap করে বলতে পারেন, অথবা call button চেপে আমার সঙ্গে কথা বলতে পারেন।",
- thanks:"আপনাকে অনেক স্বাগতম! আপনি course-এ যোগ দিতে চাইলে enrollment form ঠিক নিচেই আছে — অথবা যেকোনো সময় WhatsApp-এ +92 304 4927119 নম্বরে message করুন।",
- human:"অবশ্যই — আপনি সরাসরি আমাদের team-এর সঙ্গে WhatsApp-এ +92 304 4927119 নম্বরে কথা বলতে পারেন। নিচে tap করুন, আপনার প্রশ্ন পাঠানোর জন্য তৈরি পাবেন।",
- beginner:"হ্যাঁ, অবশ্যই! তিনটি course-ই beginner-friendly এবং ধাপে ধাপে পড়ানো হয়। আপনার আগে থেকে কোনো অভিজ্ঞতার দরকার নেই — শুধু আপনার phone বা computer এবং অনুশীলনের ইচ্ছা নিয়ে আসুন।",
- fallback:"এটি খুব ভালো প্রশ্ন — আমাদের team এর সবচেয়ে ভালো উত্তর নিজে দিতে পারবে। নিচে tap করে এই প্রশ্নটি WhatsApp-এ চালিয়ে যান (এটি আপনার জন্য আগেই লেখা থাকবে), অথবা আমাকে courses, timings, certificate বা enroll সম্পর্কে জিজ্ঞাসা করুন।"
 }
 };
 function kb(lang, key){ return (KB[lang] && KB[lang][key]) || KB.en[key]; }
@@ -1272,7 +1135,12 @@ function speak(text, lang, onend){
     u.lang = SPEECH_LANG[lang] || "en-US";
     var voices = window.speechSynthesis.getVoices();
     for(var i = 0; i < voices.length; i++){ if(voices[i].lang && voices[i].lang.replace("_","-").indexOf(u.lang.split("-")[0]) === 0){ u.voice = voices[i]; break; } }
-    if(onend){ u.onend = onend; u.onerror = onend; }
+    if(onend){
+      var done=false;
+      var finish=function(){ if(!done){ done=true; onend(); } };
+      u.onend = finish; u.onerror = finish;
+      setTimeout(finish, Math.min(12000, 2500 + text.length * 70));
+    }
     window.speechSynthesis.speak(u);
   }catch(e){ if(onend) onend(); }
 }
@@ -1391,10 +1259,13 @@ var callOverlay = $("#callOverlay");
 function startCall(){
   inCall = true;
   callOverlay.classList.add("open");
-  var lang = chatLangSel.value !== "auto" ? chatLangSel.value : lastLang;
+  var lang = chatLangSel.value !== "auto" ? chatLangSel.value : "roman";
   lastLang = lang;
-  setCallStatus(kb(lang, "greeting"));
-  speak(kb(lang, "greeting"), lang, function(){ if(inCall) startListening(true); });
+  var hello = lang === "en" ? "Hello! Welcome to SDA Academy. Ask me about our courses, timings or enrollment." :
+              lang === "ur" ? "السلام علیکم! SDA Academy میں خوش آمدید۔ courses، timings یا داخلے کے بارے میں پوچھیں۔" :
+              "Assalam-o-Alaikum! SDA Academy mein khush aamdeed. Courses, timings ya enrollment ke baare mein poochen.";
+  setCallStatus(hello);
+  speak(hello, lang, function(){ if(inCall) startListening(true); });
 }
 function endCall(){
   if(!inCall) return;
