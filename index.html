@@ -757,13 +757,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
     <button class="adm-close" id="admClose" type="button" aria-label="Close">✕</button>
     <img src="assets/logo.png" alt="SDA Academy logo" width="2048" height="2048" />
     <h2 id="admTitle">Batch 9 — Admissions Open!</h2>
-    <p id="admText">Classes start 3 January 2027. All three courses start together.</p>
-    <ul>
-      <li>✅ Canva AI + ChatGPT — 30 Days</li>
-      <li>✅ Digital Marketing (Meta Ads) — 30 Days</li>
-      <li>✅ English Spoken Course — 30 Days</li>
-      <li>Fee: Rs 1,000 • Certificate included</li>
-    </ul>
+    <p id="admText">Classes start from 3 January 2027.</p>
     <div class="adm-btns">
       <a class="btn btn-gold" href="#enroll" id="admEnroll">Enroll Now</a>
       <a class="btn btn-wa" href="https://wa.me/923044927119?text=Hello%20SDA%20Academy!%20I%20want%20to%20enroll%20in%20the%20new%20batch." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
@@ -1005,7 +999,7 @@ function batchInfo(today){
   if(!overlay) return;
   var b = batchInfo();
   document.getElementById("admTitle").textContent = "Batch " + b.next + " — Admissions Open!";
-  document.getElementById("admText").textContent = "Classes start " + b.startText + ". All three courses start together.";
+  document.getElementById("admText").textContent = "Classes start from " + b.startText + ".";
   function closeAdm(){ overlay.classList.remove("show"); }
   document.getElementById("admClose").addEventListener("click", closeAdm);
   document.getElementById("admEnroll").addEventListener("click", closeAdm);
