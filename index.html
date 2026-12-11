@@ -756,13 +756,10 @@ footer ul a:hover{color:#fff;text-decoration:underline}
 <div class="chat" id="chatPanel" role="dialog" aria-modal="false" aria-label="SDA Academy student assistant chat">
   <div class="chat-head">
     <img class="chat-logo" src="assets/logo.png" alt="" width="2048" height="2048" />
-    <div><b>SDA Assistant</b><small>English • Urdu • Roman Urdu • Voice • Call</small></div>
+    <div><b>SDA Assistant</b><small>English • Urdu • Roman Urdu • Voice</small></div>
     <div class="chat-head-btns">
       <button class="head-icon-btn" id="voiceToggle" type="button" aria-pressed="true" aria-label="Voice replies on or off" title="Voice replies (listen to answers)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a9 9 0 0 1 0 12"/></svg>
-      </button>
-      <button class="head-icon-btn" id="callBtn" type="button" aria-label="Start a voice call with SDA Assistant" title="Call the assistant">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5L8.6 9.7a12.5 12.5 0 0 0 5.7 5.7l2.2-2.5L21 14.4v3A2.6 2.6 0 0 1 18.2 20 16.5 16.5 0 0 1 4 5.8 2.6 2.6 0 0 1 6.6 3z"/></svg>
       </button>
       <button class="chat-close head-icon-btn" id="chatClose" type="button" aria-label="Close chat">✕</button>
     </div>
@@ -776,22 +773,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
       <option value="roman">Roman Urdu</option>
     </select>
   </div>
-  <p style="margin:0;padding:0 14px 9px;background:var(--card);color:var(--muted);font-size:13px;font-weight:700">Ask in English, Urdu or Roman Urdu — type your question, tap the microphone to speak, or tap Call above to talk. Every answer has a Listen button to hear it aloud.</p>
-  <div class="call-overlay" id="callOverlay" role="dialog" aria-label="Voice call with SDA Assistant">
-    <img src="assets/logo.png" alt="" width="2048" height="2048" />
-    <h3>SDA Assistant — Call</h3>
-    <div class="call-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="call-status" id="callStatus">Tap the microphone and ask your question out loud — in English, Urdu or Roman Urdu.</p>
-    <div class="call-btns">
-      <button class="call-mic-btn" id="callMic" type="button" aria-label="Speak your question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
-      </button>
-      <button class="call-end-btn" id="callEnd" type="button" aria-label="End call">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5L8.6 9.7a12.5 12.5 0 0 0 5.7 5.7l2.2-2.5L21 14.4v3A2.6 2.6 0 0 1 18.2 20 16.5 16.5 0 0 1 4 5.8 2.6 2.6 0 0 1 6.6 3z"/></svg>
-      </button>
-    </div>
-    <p class="call-hint">Speak • the assistant listens, answers and talks back</p>
-  </div>
+  <p style="margin:0;padding:0 14px 9px;background:var(--card);color:var(--muted);font-size:13px;font-weight:700">Ask in English, Urdu or Roman Urdu — type your question, tap the microphone to speak. Every answer has a Listen button to hear it aloud.</p>
   <div class="quick" id="quickRow" role="group" aria-label="Quick questions">
     <button type="button" data-q="courses">Course details</button>
     <button type="button" data-q="timings">Class timings</button>
@@ -1021,11 +1003,11 @@ $("#enrollForm").addEventListener("submit", function(ev){
   window.open(url, "_blank", "noopener");
 });
 
-/* ---------- chatbot: multilingual + voice + call ---------- */
+/* ---------- chatbot: English, Urdu, Roman Urdu + voice ---------- */
 var chatPanel = $("#chatPanel"), chatBody = $("#chatBody"), chatFab = $("#chatFab"),
     chatInput = $("#chatInput"), typing = $("#typing"), greeted = false;
 var chatLangSel = $("#chatLang"), voiceToggle = $("#voiceToggle"), micBtn = $("#micBtn");
-var voiceOn = true, lastLang = "en", inCall = false;
+var voiceOn = true, lastLang = "en";
 var SPEECH_LANG = { en:"en-US", ur:"ur-PK", roman:"ur-PK" };
 var RTL_LANGS = { ur:true };
 
@@ -1057,7 +1039,7 @@ en:{
  meta:"Digital Marketing – Meta Ads is a 30-day course. You'll learn marketing basics, Facebook & Instagram marketing, Meta Ads Manager, campaign creation, audience targeting, budget planning, lead generation and how to analyse and optimize your ads.",
  english:"The English Spoken Course runs for 30 days. It covers basic grammar, daily vocabulary, sentence formation, conversation and listening practice, pronunciation — and lots of speaking activities to build your confidence.",
  founder:"SDA Academy was founded by Miss Sobia Maqbool, with a vision to provide quality, affordable and practical education. Her goal is to help students learn modern skills, gain confidence and explore new opportunities. See the Founder section of this page.",
- greeting:"Hello, and welcome to SDA Academy! Ask me anything about our courses — in English, Urdu or Roman Urdu. You can type, tap the microphone to speak, or press the call button to talk with me.",
+ greeting:"Hello, and welcome to SDA Academy! Ask me anything about our courses — in English, Urdu or Roman Urdu. You can type, or tap the microphone to speak.",
  thanks:"You're most welcome! If you'd like to join a course, the enrollment form is just below — or message us any time on WhatsApp at +92 304 4927119.",
  human:"Of course — you can talk directly with our team on WhatsApp at +92 304 4927119. Tap below and your question will be filled in ready to send.",
  beginner:"Yes, absolutely! All three courses are beginner-friendly and taught step by step. You don't need any previous experience — just bring your phone or computer and your willingness to practice.",
@@ -1074,7 +1056,7 @@ ur:{
  meta:"Digital Marketing – Meta Ads ایک 30 دن کا course ہے۔ آپ marketing کی بنیادیں، Facebook اور Instagram marketing، Meta Ads Manager، campaign بنانا، audience targeting، بجٹ کی منصوبہ بندی، lead generation اور اشتہارات کا تجزیہ و بہتری سیکھیں گے۔",
  english:"English Spoken Course 30 دن کا ہے۔ اس میں بنیادی grammar، روزمرہ الفاظ، جملے بنانا، گفتگو اور سننے کی مشق، تلفظ — اور اعتماد بڑھانے کے لیے بہت سی بولنے کی سرگرمیاں شامل ہیں۔",
  founder:"SDA Academy کی بانی Miss Sobia Maqbool ہیں، جن کا مقصد معیاری، سستی اور عملی تعلیم فراہم کرنا ہے۔ ان کا ہدف ہے کہ طلبہ جدید مہارتیں سیکھیں، اعتماد حاصل کریں اور نئے مواقع تلاش کریں۔ اس صفحے کا Founder والا حصہ دیکھیں۔",
- greeting:"السلام علیکم اور SDA Academy میں خوش آمدید! ہمارے courses کے بارے میں کچھ بھی پوچھیں — English، اردو یا Roman Urdu میں۔ آپ لکھ سکتے ہیں، مائیک پر ٹیپ کر کے بول سکتے ہیں، یا call بٹن دبا کر مجھ سے بات کر سکتے ہیں۔",
+ greeting:"السلام علیکم اور SDA Academy میں خوش آمدید! ہمارے courses کے بارے میں کچھ بھی پوچھیں — English، اردو یا Roman Urdu میں۔ آپ لکھ سکتے ہیں یا مائیک پر ٹیپ کر کے بول سکتے ہیں۔",
  thanks:"آپ کا بہت شکریہ، خوش آمدید! اگر آپ course میں شامل ہونا چاہیں تو داخلہ فارم بالکل نیچے ہے — یا کسی بھی وقت WhatsApp پر +92 304 4927119 پر پیغام بھیجیں۔",
  human:"بالکل — آپ ہماری ٹیم سے براہ راست WhatsApp پر +92 304 4927119 پر بات کر سکتے ہیں۔ نیچے ٹیپ کریں، آپ کا سوال بھیجنے کے لیے تیار ملے گا۔",
  beginner:"جی بالکل! تینوں courses beginners کے لیے آسان ہیں اور قدم بہ قدم پڑھائے جاتے ہیں۔ آپ کو پہلے سے کوئی تجربہ نہیں چاہیے — بس اپنا فون یا کمپیوٹر اور مشق کا شوق لائیں۔",
@@ -1091,7 +1073,7 @@ roman:{
  meta:"Digital Marketing – Meta Ads ek 30 din ka course hai. Aap marketing basics, Facebook aur Instagram marketing, Meta Ads Manager, campaign creation, audience targeting, budget planning, lead generation aur ads ko analyse aur optimize karna seekhenge.",
  english:"English Spoken Course 30 din ka hai. Is mein basic grammar, daily vocabulary, sentence formation, conversation aur listening practice, pronunciation — aur confidence barhane ke liye bohat si speaking activities shamil hain.",
  founder:"SDA Academy ki founder Miss Sobia Maqbool hain, jinka vision quality, affordable aur practical education dena hai. Unka goal hai ke students modern skills seekhen, confidence hasil karen aur naye mauqe talash karen. Is page ka Founder section dekhen.",
- greeting:"Assalam-o-Alaikum aur SDA Academy mein khush aamdeed! Hamare courses ke baare mein kuch bhi poochen — English, Urdu ya Roman Urdu mein. Aap likh sakte hain, mic par tap karke bol sakte hain, ya call button daba kar mujh se baat kar sakte hain.",
+ greeting:"Assalam-o-Alaikum aur SDA Academy mein khush aamdeed! Hamare courses ke baare mein kuch bhi poochen — English, Urdu ya Roman Urdu mein. Aap likh sakte hain ya mic par tap karke bol sakte hain.",
  thanks:"Bohat shukriya, aap ka khair maqdam! Agar aap course join karna chahen to enrollment form bilkul neeche hai — ya kisi bhi waqt WhatsApp par +92 304 4927119 par message karen.",
  human:"Bilkul — aap hamari team se directly WhatsApp par +92 304 4927119 par baat kar sakte hain. Neeche tap karen, aap ka sawal bhejne ke liye ready milega.",
  beginner:"Ji bilkul! Teeno courses beginner-friendly hain aur step by step parhaye jate hain. Aap ko pehle se koi experience nahi chahiye — bas apna phone ya computer aur practice ka shoq layen.",
@@ -1136,14 +1118,18 @@ function speak(text, lang, onend){
     u.lang = SPEECH_LANG[lang] || "en-US";
     u.rate = 0.95;
     var voices = window.speechSynthesis.getVoices();
-    var match = null, enVoice = null;
-    for(var i = 0; i < voices.length; i++){
-      var vl = (voices[i].lang || "").replace("_","-").toLowerCase();
-      if(!match && vl.indexOf(u.lang.split("-")[0].toLowerCase()) === 0) match = voices[i];
-      if(!enVoice && vl.indexOf("en") === 0) enVoice = voices[i];
-    }
-    if(match){ u.voice = match; }
-    else if(lang === "roman" && enVoice){ u.voice = enVoice; u.lang = "en-US"; }
+    var maleNames = ["asad","male","david","daniel","james","george","ryan","christopher","eric","guy","ravi","hemant","prabhat","arjun","kabir"];
+    var femaleNames = ["zira","aria","jenny","sara","heera","kalpana","veena","priya","uzma","female","samantha","karen","moira","fiona"];
+    function isMale(v){ var n = (v.name || "").toLowerCase(); return maleNames.some(function(m){ return n.indexOf(m) !== -1; }); }
+    function isFemale(v){ var n = (v.name || "").toLowerCase(); return femaleNames.some(function(m){ return n.indexOf(m) !== -1; }); }
+    var prefix = u.lang.split("-")[0].toLowerCase();
+    var inLang = voices.filter(function(v){ return (v.lang || "").replace("_","-").toLowerCase().indexOf(prefix) === 0; });
+    var match = inLang.filter(isMale)[0] || inLang.filter(function(v){ return !isFemale(v); })[0] || inLang[0] || null;
+    var enVoices = voices.filter(function(v){ return (v.lang || "").replace("_","-").toLowerCase().indexOf("en") === 0; });
+    var enMale = enVoices.filter(isMale)[0] || enVoices.filter(function(v){ return !isFemale(v); })[0] || enVoices[0] || null;
+    if(match){ u.voice = match; if(!isMale(match)) u.pitch = 0.85; }
+    else if(lang === "roman" && enMale){ u.voice = enMale; u.lang = "en-US"; if(!isMale(enMale)) u.pitch = 0.85; }
+    else { u.pitch = 0.85; }
     var done=false;
     var finish=function(){ if(!done){ done=true; if(onend) onend(); } };
     u.onend = finish; u.onerror = finish;
@@ -1186,7 +1172,7 @@ function addMsg(text, who, actions, lang){
       link.textContent = a.label;
       link.className = a.cls;
       if(a.href){ link.href = a.href; link.target = "_blank"; link.rel = "noopener noreferrer"; }
-      else { link.href = "#enroll"; link.addEventListener("click", function(e){ e.preventDefault(); endCall(); closeChat(); document.getElementById("enroll").scrollIntoView({behavior:"smooth"}); }); }
+      else { link.href = "#enroll"; link.addEventListener("click", function(e){ e.preventDefault(); closeChat(); document.getElementById("enroll").scrollIntoView({behavior:"smooth"}); }); }
       row.appendChild(link);
     });
     d.appendChild(row);
@@ -1201,7 +1187,7 @@ function botSay(text, actions, lang, afterSpeak){
   setTimeout(function(){
     typing.classList.remove("show");
     addMsg(text, "bot", actions, lang);
-    if(voiceOn || inCall) speak(text, lang, afterSpeak);
+    if(voiceOn) speak(text, lang, afterSpeak);
     else if(afterSpeak) afterSpeak();
   }, 550);
 }
@@ -1218,18 +1204,15 @@ function handleQuestion(raw, forceLang){
   var text = kb(lang, key);
   var acts = actionsFor(key, lang, raw);
   if(key === "fees") acts = waAction("Hello SDA Academy! Please tell me the fee for your courses.");
-  botSay(text, acts, lang, function(){ if(inCall) startListening(true); });
+  botSay(text, acts, lang);
 }
 
-/* ----- speech recognition: mic + call ----- */
+/* ----- speech recognition: mic ----- */
 var Recog = window.SpeechRecognition || window.webkitSpeechRecognition;
 var recog = null, listening = false;
-function setCallStatus(t){ var el = $("#callStatus"); if(el) el.textContent = t; }
-function startListening(fromCall){
+function startListening(){
   if(!Recog){
-    var msg = kb(lastLang, "fallback");
-    if(fromCall) setCallStatus("Voice input is not supported in this browser. Please type your question instead.");
-    else addMsg("Voice input is not supported in this browser — please type your question.", "bot", null, "en");
+    addMsg("Voice input is not supported in this browser — please type your question.", "bot", null, "en");
     return;
   }
   if(listening) return;
@@ -1241,16 +1224,13 @@ function startListening(fromCall){
     recog.maxAlternatives = 1;
     listening = true;
     micBtn.classList.add("listening");
-    $("#callMic").classList.add("listening");
-    if(inCall) setCallStatus("Listening… speak now.");
     recog.onresult = function(ev){
       var said = ev.results[0][0].transcript || "";
       stopListeningUI();
       if(said.trim()){
         addMsg(said, "me");
-        if(inCall) setCallStatus("You said: " + said);
         handleQuestion(said, recogLang === "roman" ? "roman" : null);
-      } else if(inCall){ setCallStatus("I didn't catch that — tap the microphone and try again."); }
+      }
     };
     recog.onerror = function(ev){
       stopListeningUI();
@@ -1260,8 +1240,7 @@ function startListening(fromCall){
         : err === "no-speech"
         ? "I didn't hear anything — tap the microphone and speak a little louder."
         : "I couldn't hear clearly — tap the microphone and try again.";
-      if(inCall) setCallStatus(msg);
-      else addMsg(msg, "bot", null, "en");
+      addMsg(msg, "bot", null, "en");
     };
     recog.onend = function(){ stopListeningUI(); };
     recog.start();
@@ -1270,41 +1249,11 @@ function startListening(fromCall){
 function stopListeningUI(){
   listening = false;
   micBtn.classList.remove("listening");
-  var cm = $("#callMic"); if(cm) cm.classList.remove("listening");
 }
 micBtn.addEventListener("click", function(){
   if(listening && recog){ try{ recog.stop(); }catch(e){} stopListeningUI(); return; }
   if("speechSynthesis" in window) window.speechSynthesis.cancel();
-  startListening(false);
-});
-
-/* ----- call mode ----- */
-var callOverlay = $("#callOverlay");
-function startCall(){
-  inCall = true;
-  callOverlay.classList.add("open");
-  var lang = chatLangSel.value !== "auto" ? chatLangSel.value : "roman";
-  lastLang = lang;
-  var hello = lang === "en" ? "Hello! Welcome to SDA Academy. Ask me about our courses, timings or enrollment." :
-              lang === "ur" ? "السلام علیکم! SDA Academy میں خوش آمدید۔ courses، timings یا داخلے کے بارے میں پوچھیں۔" :
-              "Assalam-o-Alaikum! SDA Academy mein khush aamdeed. Courses, timings ya enrollment ke baare mein poochen.";
-  setCallStatus(hello);
-  speak(hello, lang, function(){ if(inCall) startListening(true); });
-}
-function endCall(){
-  if(!inCall) return;
-  inCall = false;
-  callOverlay.classList.remove("open");
-  if(recog && listening){ try{ recog.stop(); }catch(e){} }
-  stopListeningUI();
-  if("speechSynthesis" in window) window.speechSynthesis.cancel();
-}
-$("#callBtn").addEventListener("click", startCall);
-$("#callEnd").addEventListener("click", endCall);
-$("#callMic").addEventListener("click", function(){
-  if(listening && recog){ try{ recog.stop(); }catch(e){} stopListeningUI(); return; }
-  if("speechSynthesis" in window) window.speechSynthesis.cancel();
-  startListening(true);
+  startListening();
 });
 
 function openChat(){
@@ -1320,7 +1269,6 @@ function openChat(){
   setTimeout(function(){ chatInput.focus(); }, 80);
 }
 function closeChat(){
-  endCall();
   chatPanel.classList.remove("open");
   $("#fabStack").style.display = "";
   chatFab.setAttribute("aria-expanded","false");
