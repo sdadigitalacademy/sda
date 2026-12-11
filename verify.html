@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify Certificate | SDA Academy</title>
+<meta name="description" content="Verify your SDA Academy certificate by Student ID or name.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(160deg,#041a3d,#07275a 55%,#0a3570);color:#fff;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.04em;color:#ffe9a3}
+.home{color:#fff;text-decoration:none;border:1px solid rgba(247,201,72,.7);padding:9px 16px;border-radius:999px;font-weight:700}
+h1{text-align:center;font-size:34px;margin:42px 0 8px;color:#ffe9a3}
+.sub{text-align:center;color:#c7d6f2;margin:0 0 26px;font-size:16px;line-height:1.5}
+.box{background:rgba(255,255,255,.07);border:2px solid rgba(247,201,72,.6);border-radius:22px;padding:26px 22px;box-shadow:0 18px 44px rgba(0,0,0,.32)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+input{flex:1 1 260px;max-width:440px;font:inherit;font-size:16px;padding:13px 16px;border-radius:999px;border:2px solid rgba(247,201,72,.65);background:#fff;color:#16263f;min-height:52px}
+input:focus{outline:none;border-color:#f7c948;box-shadow:0 0 0 3px rgba(247,201,72,.35)}
+button{font:inherit;font-weight:800;background:#f7c948;color:#07275a;border:0;padding:13px 26px;border-radius:999px;cursor:pointer;min-height:52px}
+.results{margin-top:18px;display:grid;gap:12px}
+.card{background:#fff;color:#16263f;border-radius:16px;padding:18px 20px;border-left:6px solid #1faa55;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.badge{display:inline-flex;background:#e7f7ee;color:#0d7a3e;font-weight:700;font-size:14px;padding:5px 13px;border-radius:999px;margin-bottom:9px}
+.card h2{font-size:21px;color:#07275a;margin:0 0 6px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15.5px}
+dt{font-weight:800;color:#4d5f7d}dd{margin:0;font-weight:700}
+.cert{width:100%;height:auto;border-radius:12px;border:1px solid #d8e2f2;margin-top:14px;display:block}
+.dl{display:inline-block;margin-top:12px;background:#07275a;color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none}
+.none{background:rgba(255,255,255,.1);border:1px solid rgba(247,201,72,.5);color:#ffe9a3;border-radius:14px;padding:16px 18px;text-align:center;font-weight:700}
+.foot{text-align:center;color:#c7d6f2;margin-top:26px;font-size:14px}
+.foot a{color:#ffe9a3}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">SDA ACADEMY</div><a class="home" href="./">Home</a></div>
+  <h1>Verify Certificate</h1>
+  <p class="sub">Enter your Student ID (for example SDA-B1-001) or your name<br>to check your certificate record.</p>
+  <div class="box">
+    <form class="row" id="verifyForm">
+      <input id="verifyInput" type="search" autocomplete="off" placeholder="Student ID or name" aria-label="Student ID or name">
+      <button type="submit">Search</button>
+    </form>
+    <div class="results" id="verifyResults" aria-live="polite"></div>
+  </div>
+  <p class="foot">Need help? WhatsApp: <a href="https://wa.me/923044927119">+92 304 4927119</a></p>
+</div>
+<script>
+var STUDENTS = [["SDA-B1-001", "Rimsha Naseem", "Canva AI Course", "Batch 1"], ["SDA-B1-002", "Tariq imran", "Canva AI Course", "Batch 1"], ["SDA-B1-003", "Muhammad Mudasar", "Canva AI Course", "Batch 1"], ["SDA-B1-004", "Kiran", "Canva AI Course", "Batch 1"], ["SDA-B1-005", "ZAKA ULLAH", "Canva AI Course", "Batch 1"], ["SDA-B1-006", "Rumaisa Rehan", "Canva AI Course", "Batch 1"], ["SDA-B1-007", "Areeba Nadeem", "Canva AI Course", "Batch 1"], ["SDA-B1-008", "Asma Jamal", "Canva AI Course", "Batch 1"], ["SDA-B1-009", "Fozia", "Canva AI Course", "Batch 1"], ["SDA-B1-010", "Shahid Ashraf", "Canva AI Course", "Batch 1"], ["SDA-B1-011", "Muhammad Mohsin Hassan", "Canva AI Course", "Batch 1"], ["SDA-B1-012", "Aqsa zafar", "Canva AI Course", "Batch 1"], ["SDA-B1-013", "Shams Uddin", "Canva AI Course", "Batch 1"], ["SDA-B1-014", "Aamna Junaid", "Canva AI Course", "Batch 1"], ["SDA-B2-001", "Atta ul Mustafa", "Canva AI Course", "Batch 2"], ["SDA-B2-002", "Amna zafar", "Canva AI Course", "Batch 2"], ["SDA-B2-003", "ZEESHAN AHMAD", "Canva AI Course", "Batch 2"], ["SDA-B2-004", "Amna shahbaz", "Canva AI Course", "Batch 2"], ["SDA-B2-005", "Zain Ali Memon", "Canva AI Course", "Batch 2"], ["SDA-B2-006", "Ameer Gul", "Canva AI Course", "Batch 2"], ["SDA-B2-007", "Fiza Nayab Khan", "Canva AI Course", "Batch 2"], ["SDA-B2-008", "Haziqa Zukhruf", "Canva AI Course", "Batch 2"], ["SDA-B2-009", "Zohaib Hussain", "Canva AI Course", "Batch 2"], ["SDA-B3-001", "Walam", "Canva AI Course", "Batch 3"], ["SDA-B3-002", "Shoaib Ali Zardari", "Canva AI Course", "Batch 3"], ["SDA-B3-003", "Noor Ahmad", "Canva AI Course", "Batch 3"], ["SDA-B3-004", "Muhammad Raza Akram", "Canva AI Course", "Batch 3"], ["SDA-B3-005", "M Saddam Aslam", "Canva AI Course", "Batch 3"], ["SDA-B3-006", "Hizbud Din", "Canva AI Course", "Batch 3"], ["SDA-B3-007", "Hasnain Ali", "Canva AI Course", "Batch 3"], ["SDA-B3-008", "Kinza omar", "Canva AI Course", "Batch 3"], ["SDA-B3-009", "Shoaib Ali", "Canva AI Course", "Batch 3"], ["SDA-B3-010", "Muhammad Hammad", "English Spoken Course", "Batch 3"], ["SDA-B3-011", "Aliraza", "Canva AI Course", "Batch 3"], ["SDA-B3-012", "Zamin Ali", "English Spoken Course", "Batch 3"], ["SDA-B3-013", "Muhammad Umar Manzoor", "Canva AI Course", "Batch 3"], ["SDA-B3-014", "Muneeza khan", "English Spoken Course", "Batch 3"], ["SDA-B3-015", "Muhammad Tayab Hussain", "Graphic Designing Course", "Batch 3"], ["SDA-B3-016", "USAMA SADDIQUE", "Graphic Designing Course", "Batch 3"], ["SDA-B3-017", "Asim Abdullah", "Canva AI Course", "Batch 3"], ["SDA-B3-018", "Adnan Afzal Bhutta", "Canva AI Course", "Batch 3"], ["SDA-B3-019", "Naeem Ahmed Awan", "Canva AI Course", "Batch 3"], ["SDA-B3-020", "Hammad Ahmed", "Canva AI Course", "Batch 3"], ["SDA-B5-001", "Mazhar Abbas", "Canva AI Course", "Batch 5"], ["SDA-B6-001", "Kiran mushtaq", "Canva AI Course", "Batch 6"], ["SDA-B6-002", "Dua fatima", "Canva AI Course", "Batch 6"], ["SDA-B6-003", "Ghulam Murtaza", "AI Digital Skills Course", "Batch 6"], ["SDA-B7-001", "Farzana Yasmin", "Canva AI Course", "Batch 7"]];
+function normId(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
+function escHtml(v){return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+document.getElementById("verifyForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=document.getElementById("verifyInput").value.trim();
+  var box=document.getElementById("verifyResults");
+  if(q.length<3){box.innerHTML='<div class="none">Please enter your full Student ID or at least 3 letters of your name.</div>';return;}
+  var qid=normId(q),qname=q.toLowerCase();
+  var hits=STUDENTS.filter(function(st){return normId(st[0])===qid||st[1].toLowerCase().indexOf(qname)!==-1;});
+  if(!hits.length){box.innerHTML='<div class="none">No record found. Please check your Student ID or name spelling, or message us on WhatsApp: +92 304 4927119.</div>';return;}
+  box.innerHTML=hits.map(function(st){
+    return '<div class="card"><span class="badge">&#10003; Verified</span><h2>'+escHtml(st[1])+'</h2><dl>'+
+    '<dt>Student ID</dt><dd>'+escHtml(st[0])+'</dd>'+
+    '<dt>Course</dt><dd>'+escHtml(st[2])+'</dd>'+
+    '<dt>Batch</dt><dd>'+escHtml(st[3])+'</dd>'+
+    '<dt>Status</dt><dd>Verified</dd></dl>'+
+    '<img class="cert" src="assets/certificates/'+escHtml(st[0])+'.png" alt="Certificate of '+escHtml(st[1])+'" loading="lazy">'+
+    '<a class="dl" href="assets/certificates/'+escHtml(st[0])+'.png" download>Download Certificate</a></div>';
+  }).join("");
+});
+</script>
+</body>
+</html>

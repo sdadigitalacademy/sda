@@ -355,7 +355,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
         <a href="#why">Why SDA</a>
         <a href="#reviews">Reviews</a>
         <a href="#certificates">Certificates</a>
-        <a href="#verify">Verify</a>
+        <a href="verify.html">Verify</a>
         <a href="#about">About</a>
         <a href="#founder">Founder</a>
       </nav>
@@ -369,7 +369,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
       <a href="#why">Why SDA</a>
       <a href="#reviews">Reviews</a>
       <a href="#certificates">Certificates</a>
-      <a href="#verify">Verify Certificate</a>
+      <a href="verify.html">Verify Certificate</a>
       <a href="#about">About</a>
       <a href="#founder">Founder</a>
       <a href="#faq">FAQ</a>
@@ -559,12 +559,8 @@ footer ul a:hover{color:#fff;text-decoration:underline}
 
       <div class="verify-box" id="verify">
         <h3>Verify Certificate</h3>
-        <p>Enter your Student ID (for example SDA-B1-001) or your name to check your certificate record.</p>
-        <form class="verify-row" id="verifyForm">
-          <input id="verifyInput" type="search" autocomplete="off" placeholder="Student ID or name" aria-label="Student ID or name" />
-          <button class="btn btn-gold" type="submit">Search</button>
-        </form>
-        <div class="verify-results" id="verifyResults" aria-live="polite"></div>
+        <p>Check your certificate record by Student ID or name on our verification page.</p>
+        <a class="btn btn-gold" href="verify.html">Verify Certificate</a>
       </div>
     </div>
   </section>
@@ -759,7 +755,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
           <li><a href="#courses">Courses</a></li>
           <li><a href="#reviews">Reviews</a></li>
           <li><a href="#certificates">Certificates</a></li>
-          <li><a href="#verify">Verify Certificate</a></li>
+          <li><a href="verify.html">Verify Certificate</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#enroll">Enroll Now</a></li>
         </ul>
@@ -989,38 +985,6 @@ document.addEventListener("keydown", function(e){
   if(e.key === "ArrowLeft") showCert(certIdx - 1);
 });
 
-
-/* ---------- verify certificate ---------- */
-var STUDENTS = [["SDA-B1-001", "Rimsha Naseem", "Canva AI Course", "Batch 1"], ["SDA-B1-002", "Tariq imran", "Canva AI Course", "Batch 1"], ["SDA-B1-003", "Muhammad Mudasar", "Canva AI Course", "Batch 1"], ["SDA-B1-004", "Kiran", "Canva AI Course", "Batch 1"], ["SDA-B1-005", "ZAKA ULLAH", "Canva AI Course", "Batch 1"], ["SDA-B1-006", "Rumaisa Rehan", "Canva AI Course", "Batch 1"], ["SDA-B1-007", "Areeba Nadeem", "Canva AI Course", "Batch 1"], ["SDA-B1-008", "Asma Jamal", "Canva AI Course", "Batch 1"], ["SDA-B1-009", "Fozia", "Canva AI Course", "Batch 1"], ["SDA-B1-010", "Shahid Ashraf", "Canva AI Course", "Batch 1"], ["SDA-B1-011", "Muhammad Mohsin Hassan", "Canva AI Course", "Batch 1"], ["SDA-B1-012", "Aqsa zafar", "Canva AI Course", "Batch 1"], ["SDA-B1-013", "Shams Uddin", "Canva AI Course", "Batch 1"], ["SDA-B1-014", "Aamna Junaid", "Canva AI Course", "Batch 1"], ["SDA-B2-001", "Atta ul Mustafa", "Canva AI Course", "Batch 2"], ["SDA-B2-002", "Amna zafar", "Canva AI Course", "Batch 2"], ["SDA-B2-003", "ZEESHAN AHMAD", "Canva AI Course", "Batch 2"], ["SDA-B2-004", "Amna shahbaz", "Canva AI Course", "Batch 2"], ["SDA-B2-005", "Zain Ali Memon", "Canva AI Course", "Batch 2"], ["SDA-B2-006", "Ameer Gul", "Canva AI Course", "Batch 2"], ["SDA-B2-007", "Fiza Nayab Khan", "Canva AI Course", "Batch 2"], ["SDA-B2-008", "Haziqa Zukhruf", "Canva AI Course", "Batch 2"], ["SDA-B2-009", "Zohaib Hussain", "Canva AI Course", "Batch 2"], ["SDA-B3-001", "Walam", "Canva AI Course", "Batch 3"], ["SDA-B3-002", "Shoaib Ali Zardari", "Canva AI Course", "Batch 3"], ["SDA-B3-003", "Noor Ahmad", "Canva AI Course", "Batch 3"], ["SDA-B3-004", "Muhammad Raza Akram", "Canva AI Course", "Batch 3"], ["SDA-B3-005", "M Saddam Aslam", "Canva AI Course", "Batch 3"], ["SDA-B3-006", "Hizbud Din", "Canva AI Course", "Batch 3"], ["SDA-B3-007", "Hasnain Ali", "Canva AI Course", "Batch 3"], ["SDA-B3-008", "Kinza omar", "Canva AI Course", "Batch 3"], ["SDA-B3-009", "Shoaib Ali", "Canva AI Course", "Batch 3"], ["SDA-B3-010", "Muhammad Hammad", "English Spoken Course", "Batch 3"], ["SDA-B3-011", "Aliraza", "Canva AI Course", "Batch 3"], ["SDA-B3-012", "Zamin Ali", "English Spoken Course", "Batch 3"], ["SDA-B3-013", "Muhammad Umar Manzoor", "Canva AI Course", "Batch 3"], ["SDA-B3-014", "Muneeza khan", "English Spoken Course", "Batch 3"], ["SDA-B3-015", "Muhammad Tayab Hussain", "Graphic Designing Course", "Batch 3"], ["SDA-B3-016", "USAMA SADDIQUE", "Graphic Designing Course", "Batch 3"], ["SDA-B3-017", "Asim Abdullah", "Canva AI Course", "Batch 3"], ["SDA-B3-018", "Adnan Afzal Bhutta", "Canva AI Course", "Batch 3"], ["SDA-B3-019", "Naeem Ahmed Awan", "Canva AI Course", "Batch 3"], ["SDA-B3-020", "Hammad Ahmed", "Canva AI Course", "Batch 3"], ["SDA-B5-001", "Mazhar Abbas", "Canva AI Course", "Batch 5"], ["SDA-B6-001", "Kiran mushtaq", "Canva AI Course", "Batch 6"], ["SDA-B6-002", "Dua fatima", "Canva AI Course", "Batch 6"], ["SDA-B6-003", "Ghulam Murtaza", "AI Digital Skills Course", "Batch 6"], ["SDA-B7-001", "Farzana Yasmin", "Canva AI Course", "Batch 7"]];
-function normId(v){ return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,""); }
-function escHtml(v){ return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-$("#verifyForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var q = $("#verifyInput").value.trim();
-  var box = $("#verifyResults");
-  if(q.length < 3){
-    box.innerHTML = '<div class="verify-none">Please enter your full Student ID or at least 3 letters of your name.</div>';
-    return;
-  }
-  var qid = normId(q), qname = q.toLowerCase();
-  var hits = STUDENTS.filter(function(st){
-    return normId(st[0]) === qid || st[1].toLowerCase().indexOf(qname) !== -1;
-  });
-  if(!hits.length){
-    box.innerHTML = '<div class="verify-none">No record found. Please check your Student ID or name spelling, or message us on WhatsApp: +92 304 4927119.</div>';
-    return;
-  }
-  box.innerHTML = hits.map(function(st){
-    return '<div class="verify-card"><span class="verify-badge">&#10003; Verified</span>' +
-      '<h4>' + escHtml(st[1]) + '</h4><dl>' +
-      '<dt>Student ID</dt><dd>' + escHtml(st[0]) + '</dd>' +
-      '<dt>Course</dt><dd>' + escHtml(st[2]) + '</dd>' +
-      '<dt>Batch</dt><dd>' + escHtml(st[3]) + '</dd>' +
-      '<dt>Status</dt><dd>Verified</dd></dl>' +
-      '<img class="verify-cert" src="assets/certificates/' + escHtml(st[0]) + '.png" alt="Certificate of ' + escHtml(st[1]) + '" loading="lazy" />' +
-      '<a class="verify-download" href="assets/certificates/' + escHtml(st[0]) + '.png" download>Download Certificate</a></div>';
-  }).join("");
-});
 
 /* ---------- socials ---------- */
 var SOCIAL = [
