@@ -171,6 +171,22 @@ nav.links a:hover{background:var(--bg-soft)}
 .cert{flex:0 0 min(290px,78vw);padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--card);min-height:44px}
 .cert img{width:100%;height:auto;transition:transform .2s ease}
 .cert:hover img{transform:scale(1.03)}
+
+/* verify certificate */
+.verify-box{max-width:680px;margin:38px auto 0;background:rgba(255,255,255,.07);border:2px solid rgba(247,201,72,.6);border-radius:22px;padding:26px 24px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.32)}
+.verify-box h3{color:#ffe9a3;font-size:24px;margin-bottom:8px}
+.verify-box p{color:#c7d6f2;margin:0 0 18px;font-size:16px}
+.verify-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.verify-row input{flex:1 1 260px;max-width:420px;font:inherit;font-size:16px;padding:13px 16px;border-radius:999px;border:2px solid rgba(247,201,72,.65);background:#fff;color:#16263f;min-height:52px}
+.verify-row input:focus{outline:none;border-color:#f7c948;box-shadow:0 0 0 3px rgba(247,201,72,.35)}
+.verify-results{margin-top:18px;display:grid;gap:12px;text-align:left}
+.verify-card{background:#fff;color:#16263f;border-radius:16px;padding:18px 20px;border-left:6px solid #1faa55;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.verify-badge{display:inline-flex;align-items:center;gap:6px;background:#e7f7ee;color:#0d7a3e;font-family:"Poppins",sans-serif;font-weight:700;font-size:14px;padding:5px 13px;border-radius:999px;margin-bottom:9px}
+.verify-card h4{font-family:"Poppins",sans-serif;font-size:20px;color:#07275a;margin:0 0 6px}
+.verify-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15.5px}
+.verify-card dt{font-weight:800;color:#4d5f7d}
+.verify-card dd{margin:0;font-weight:700}
+.verify-none{background:rgba(255,255,255,.1);border:1px solid rgba(247,201,72,.5);color:#ffe9a3;border-radius:14px;padding:16px 18px;text-align:center;font-weight:700}
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,12,28,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px}
 .lightbox.open{display:flex}
@@ -337,6 +353,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
         <a href="#why">Why SDA</a>
         <a href="#reviews">Reviews</a>
         <a href="#certificates">Certificates</a>
+        <a href="#verify">Verify</a>
         <a href="#about">About</a>
         <a href="#founder">Founder</a>
       </nav>
@@ -350,6 +367,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
       <a href="#why">Why SDA</a>
       <a href="#reviews">Reviews</a>
       <a href="#certificates">Certificates</a>
+      <a href="#verify">Verify Certificate</a>
       <a href="#about">About</a>
       <a href="#founder">Founder</a>
       <a href="#faq">FAQ</a>
@@ -535,6 +553,16 @@ footer ul a:hover{color:#fff;text-decoration:underline}
         <button class="cert" type="button" data-cert="13" aria-label="View certificate 14 in full size"><img src="assets/certs/cert-14.jpg" alt="SDA Academy certificate of completion 14" decoding="async" width="1000" height="707" /></button>
         <button class="cert" type="button" data-cert="14" aria-label="View certificate 15 in full size"><img src="assets/certs/cert-15.jpg" alt="SDA Academy certificate of completion 15" decoding="async" width="1000" height="707" /></button>
       </div>
+      </div>
+
+      <div class="verify-box" id="verify">
+        <h3>Verify Certificate</h3>
+        <p>Enter your Student ID (for example SDA-B1-001) or your name to check your certificate record.</p>
+        <form class="verify-row" id="verifyForm">
+          <input id="verifyInput" type="search" autocomplete="off" placeholder="Student ID or name" aria-label="Student ID or name" />
+          <button class="btn btn-gold" type="submit">Search</button>
+        </form>
+        <div class="verify-results" id="verifyResults" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -729,6 +757,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
           <li><a href="#courses">Courses</a></li>
           <li><a href="#reviews">Reviews</a></li>
           <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#verify">Verify Certificate</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#enroll">Enroll Now</a></li>
         </ul>
@@ -956,6 +985,37 @@ document.addEventListener("keydown", function(e){
   if(e.key === "Escape") closeLb();
   if(e.key === "ArrowRight") showCert(certIdx + 1);
   if(e.key === "ArrowLeft") showCert(certIdx - 1);
+});
+
+
+/* ---------- verify certificate ---------- */
+var STUDENTS = [["SDA-B1-001", "Rimsha Naseem", "Canva AI Course", "Batch 1"], ["SDA-B1-002", "Tariq imran", "Canva AI Course", "Batch 1"], ["SDA-B1-003", "Muhammad Mudasar", "Canva AI Course", "Batch 1"], ["SDA-B1-004", "Kiran", "Canva AI Course", "Batch 1"], ["SDA-B1-005", "ZAKA ULLAH", "Canva AI Course", "Batch 1"], ["SDA-B1-006", "Rumaisa Rehan", "Canva AI Course", "Batch 1"], ["SDA-B1-007", "Areeba Nadeem", "Canva AI Course", "Batch 1"], ["SDA-B1-008", "Asma Jamal", "Canva AI Course", "Batch 1"], ["SDA-B1-009", "Fozia", "Canva AI Course", "Batch 1"], ["SDA-B1-010", "Shahid Ashraf", "Canva AI Course", "Batch 1"], ["SDA-B1-011", "Muhammad Mohsin Hassan", "Canva AI Course", "Batch 1"], ["SDA-B1-012", "Aqsa zafar", "Canva AI Course", "Batch 1"], ["SDA-B1-013", "Shams Uddin", "Canva AI Course", "Batch 1"], ["SDA-B1-014", "Aamna Junaid", "Canva AI Course", "Batch 1"], ["SDA-B2-001", "Atta ul Mustafa", "Canva AI Course", "Batch 2"], ["SDA-B2-002", "Amna zafar", "Canva AI Course", "Batch 2"], ["SDA-B2-003", "ZEESHAN AHMAD", "Canva AI Course", "Batch 2"], ["SDA-B2-004", "Amna shahbaz", "Canva AI Course", "Batch 2"], ["SDA-B2-005", "Zain Ali Memon", "Canva AI Course", "Batch 2"], ["SDA-B2-006", "Ameer Gul", "Canva AI Course", "Batch 2"], ["SDA-B2-007", "Fiza Nayab Khan", "Canva AI Course", "Batch 2"], ["SDA-B2-008", "Haziqa Zukhruf", "Canva AI Course", "Batch 2"], ["SDA-B2-009", "Zohaib Hussain", "Canva AI Course", "Batch 2"], ["SDA-B3-001", "Walam", "Canva AI Course", "Batch 3"], ["SDA-B3-002", "Shoaib Ali Zardari", "Canva AI Course", "Batch 3"], ["SDA-B3-003", "Noor Ahmad", "Canva AI Course", "Batch 3"], ["SDA-B3-004", "Muhammad Raza Akram", "Canva AI Course", "Batch 3"], ["SDA-B3-005", "M Saddam Aslam", "Canva AI Course", "Batch 3"], ["SDA-B3-006", "Hizbud Din", "Canva AI Course", "Batch 3"], ["SDA-B3-007", "Hasnain Ali", "Canva AI Course", "Batch 3"], ["SDA-B3-008", "Kinza omar", "Canva AI Course", "Batch 3"], ["SDA-B3-009", "Shoaib Ali", "Canva AI Course", "Batch 3"], ["SDA-B3-010", "Muhammad Hammad", "English Spoken Course", "Batch 3"], ["SDA-B3-011", "Aliraza", "Canva AI Course", "Batch 3"], ["SDA-B3-012", "Zamin Ali", "English Spoken Course", "Batch 3"], ["SDA-B3-013", "Muhammad Umar Manzoor", "Canva AI Course", "Batch 3"], ["SDA-B3-014", "Muneeza khan", "English Spoken Course", "Batch 3"], ["SDA-B3-015", "Muhammad Tayab Hussain", "Graphic Designing Course", "Batch 3"], ["SDA-B3-016", "USAMA SADDIQUE", "Graphic Designing Course", "Batch 3"], ["SDA-B3-017", "Asim Abdullah", "Canva AI Course", "Batch 3"], ["SDA-B3-018", "Adnan Afzal Bhutta", "Canva AI Course", "Batch 3"], ["SDA-B3-019", "Naeem Ahmed Awan", "Canva AI Course", "Batch 3"], ["SDA-B3-020", "Hammad Ahmed", "Canva AI Course", "Batch 3"], ["SDA-B5-001", "Mazhar Abbas", "Canva AI Course", "Batch 5"], ["SDA-B6-001", "Kiran mushtaq", "Canva AI Course", "Batch 6"], ["SDA-B6-002", "Dua fatima", "Canva AI Course", "Batch 6"], ["SDA-B6-003", "Ghulam Murtaza", "AI Digital Skills Course", "Batch 6"], ["SDA-B7-001", "Farzana Yasmin", "Canva AI Course", "Batch 7"]];
+function normId(v){ return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,""); }
+function escHtml(v){ return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+$("#verifyForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var q = $("#verifyInput").value.trim();
+  var box = $("#verifyResults");
+  if(q.length < 3){
+    box.innerHTML = '<div class="verify-none">Please enter your full Student ID or at least 3 letters of your name.</div>';
+    return;
+  }
+  var qid = normId(q), qname = q.toLowerCase();
+  var hits = STUDENTS.filter(function(st){
+    return normId(st[0]) === qid || st[1].toLowerCase().indexOf(qname) !== -1;
+  });
+  if(!hits.length){
+    box.innerHTML = '<div class="verify-none">No record found. Please check your Student ID or name spelling, or message us on WhatsApp: +92 304 4927119.</div>';
+    return;
+  }
+  box.innerHTML = hits.map(function(st){
+    return '<div class="verify-card"><span class="verify-badge">&#10003; Verified</span>' +
+      '<h4>' + escHtml(st[1]) + '</h4><dl>' +
+      '<dt>Student ID</dt><dd>' + escHtml(st[0]) + '</dd>' +
+      '<dt>Course</dt><dd>' + escHtml(st[2]) + '</dd>' +
+      '<dt>Batch</dt><dd>' + escHtml(st[3]) + '</dd>' +
+      '<dt>Status</dt><dd>Verified</dd></dl></div>';
+  }).join("");
 });
 
 /* ---------- socials ---------- */
