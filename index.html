@@ -1130,19 +1130,31 @@ function intentFor(raw){
 function speak(text, lang, onend){
   if(!("speechSynthesis" in window)){ if(onend) onend(); return; }
   try{
+    var clean = text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, "").replace(/\n+/g, ". ");
     window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text.replace(/\n+/g, ". "));
+    var u = new SpeechSynthesisUtterance(clean);
     u.lang = SPEECH_LANG[lang] || "en-US";
+    u.rate = 0.95;
     var voices = window.speechSynthesis.getVoices();
-    for(var i = 0; i < voices.length; i++){ if(voices[i].lang && voices[i].lang.replace("_","-").indexOf(u.lang.split("-")[0]) === 0){ u.voice = voices[i]; break; } }
-    if(onend){
-      var done=false;
-      var finish=function(){ if(!done){ done=true; onend(); } };
-      u.onend = finish; u.onerror = finish;
-      setTimeout(finish, Math.min(12000, 2500 + text.length * 70));
+    var match = null, enVoice = null;
+    for(var i = 0; i < voices.length; i++){
+      var vl = (voices[i].lang || "").replace("_","-").toLowerCase();
+      if(!match && vl.indexOf(u.lang.split("-")[0].toLowerCase()) === 0) match = voices[i];
+      if(!enVoice && vl.indexOf("en") === 0) enVoice = voices[i];
     }
-    window.speechSynthesis.speak(u);
+    if(match){ u.voice = match; }
+    else if(lang === "roman" && enVoice){ u.voice = enVoice; u.lang = "en-US"; }
+    var done=false;
+    var finish=function(){ if(!done){ done=true; if(onend) onend(); } };
+    u.onend = finish; u.onerror = finish;
+    setTimeout(function(){
+      try{ window.speechSynthesis.speak(u); }catch(e){ finish(); }
+      setTimeout(finish, Math.min(15000, 3000 + clean.length * 80));
+    }, 80);
   }catch(e){ if(onend) onend(); }
+}
+if("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined){
+  window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
 }
 if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); }
 voiceToggle.addEventListener("click", function(){
@@ -1199,8 +1211,8 @@ function waAction(question){
 function enrollAction(){
   return [{label:"Go to enrollment form", cls:"ca-enroll"}];
 }
-function handleQuestion(raw){
-  var lang = detectLang(raw);
+function handleQuestion(raw, forceLang){
+  var lang = forceLang || detectLang(raw);
   lastLang = lang;
   var key = intentFor(raw);
   var text = kb(lang, key);
@@ -1223,7 +1235,8 @@ function startListening(fromCall){
   if(listening) return;
   try{
     recog = new Recog();
-    recog.lang = SPEECH_LANG[lastLang] || "en-US";
+    var recogLang = chatLangSel.value !== "auto" ? chatLangSel.value : "roman";
+    recog.lang = SPEECH_LANG[recogLang] || "ur-PK";
     recog.interimResults = false;
     recog.maxAlternatives = 1;
     listening = true;
@@ -1236,10 +1249,20 @@ function startListening(fromCall){
       if(said.trim()){
         addMsg(said, "me");
         if(inCall) setCallStatus("You said: " + said);
-        handleQuestion(said);
+        handleQuestion(said, recogLang === "roman" ? "roman" : null);
       } else if(inCall){ setCallStatus("I didn't catch that — tap the microphone and try again."); }
     };
-    recog.onerror = function(){ stopListeningUI(); if(inCall) setCallStatus("I couldn't hear clearly — tap the microphone and try again."); };
+    recog.onerror = function(ev){
+      stopListeningUI();
+      var err = (ev && ev.error) || "";
+      var msg = err === "not-allowed" || err === "service-not-allowed"
+        ? "Microphone permission is blocked. Please allow the microphone for this site in your browser, then tap the microphone again."
+        : err === "no-speech"
+        ? "I didn't hear anything — tap the microphone and speak a little louder."
+        : "I couldn't hear clearly — tap the microphone and try again.";
+      if(inCall) setCallStatus(msg);
+      else addMsg(msg, "bot", null, "en");
+    };
     recog.onend = function(){ stopListeningUI(); };
     recog.start();
   }catch(e){ stopListeningUI(); }
@@ -1251,6 +1274,7 @@ function stopListeningUI(){
 }
 micBtn.addEventListener("click", function(){
   if(listening && recog){ try{ recog.stop(); }catch(e){} stopListeningUI(); return; }
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
   startListening(false);
 });
 
@@ -1289,9 +1313,9 @@ function openChat(){
   chatFab.setAttribute("aria-expanded","true");
   if(!greeted){
     greeted = true;
-    var gl = chatLangSel.value !== "auto" ? chatLangSel.value : "en";
-    if(gl === "en") botSay(kb("en","greeting") + "\n\n" + kb("ur","greeting"), null, "en");
-    else { lastLang = gl; botSay(kb(gl,"greeting"), null, gl); }
+    var gl = chatLangSel.value !== "auto" ? chatLangSel.value : "roman";
+    lastLang = gl;
+    botSay(kb(gl,"greeting"), null, gl);
   }
   setTimeout(function(){ chatInput.focus(); }, 80);
 }
