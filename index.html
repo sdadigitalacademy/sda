@@ -82,6 +82,8 @@ nav.links a:hover{background:var(--bg-soft)}
 .hero h1{font-size:clamp(32px,6vw,50px);font-weight:800;margin:10px 0 14px;color:#fff}
 .hero h1 .hl{background:linear-gradient(180deg,#ffe9a3 0%,#f7c948 45%,#e39a06 80%,#c07f04 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:19px;color:#c7d6f2;margin:0 0 22px;max-width:34em}
+.batch-banner{display:inline-block;background:linear-gradient(180deg,#ffe9a3,#f7c948);color:#08295c;font-weight:800;font-size:15.5px;padding:10px 16px;border-radius:999px;margin:0 0 20px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.batch-note{font-weight:800;color:var(--gold-deep);font-size:16.5px;margin:0 0 14px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
 .hero-points{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink);font-weight:700;font-size:15px}
 .hero .hero-points{color:#fff}
@@ -354,6 +356,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
           <span class="tagline">Welcome to SDA Academy</span>
           <h1>Learn Skills.<br />Build Your <span class="hl">Future.</span></h1>
           <p class="lead">New here? You're in the right place. Learn practical digital skills, AI tools, marketing and English communication — step by step, in a friendly class made for beginners.</p>
+          <p class="batch-banner" id="batchBanner">Batch 9 — Admissions Open • Classes start 3 January 2027</p>
           <div class="hero-ctas">
             <a class="btn btn-gold" href="#courses">Explore Courses</a>
             <a class="btn btn-wa" href="https://wa.me/923044927119?text=Hello%20SDA%20Academy!%20I%20want%20to%20know%20more%20about%20your%20courses." target="_blank" rel="noopener noreferrer">
@@ -610,6 +613,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
         <div class="enroll-side">
           <span class="tagline">Enroll Now</span>
           <h2 id="enroll-h">Ready to start learning?</h2>
+          <p class="batch-note" id="batchEnroll">Batch 9 admissions are open — classes start 3 January 2027. All three courses start together.</p>
           <p>Fill in your details — they are saved with SDA Academy and your enrollment message opens in WhatsApp for you to review and send. It takes less than two minutes.</p>
           <ol class="mini-steps">
             <li><span class="n">1</span>Fill in your details in the form.</li>
@@ -950,6 +954,28 @@ $("#socials").innerHTML = SOCIAL.map(function(s){
   return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer" aria-label="SDA Academy on ' + s[0] + '" style="background:' + s[2] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + s[3] + '</svg></a>';
 }).join("");
 
+/* ---------- auto batch: new batch starts on the 3rd of every month ----------
+   Batch 9 starts 3 January 2027, Batch 10 on 3 February 2027, and so on.
+   The site works out the current and next batch from today's date. */
+function batchInfo(today){
+  var now = today || new Date();
+  var y = now.getFullYear(), m = now.getMonth();
+  /* next start = the first 3rd-of-month strictly after today */
+  var ny = y, nm = m;
+  if(now.getDate() >= 3){ nm = m + 1; if(nm > 11){ nm = 0; ny = y + 1; } }
+  var monthsFromAnchor = (ny - 2027) * 12 + (nm - 0); /* anchor: Jan 2027 = Batch 9 */
+  var nextBatch = 9 + monthsFromAnchor;
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return { current: nextBatch - 1, next: nextBatch, startText: "3 " + months[nm] + " " + ny };
+}
+(function(){
+  var b = batchInfo();
+  var banner = document.getElementById("batchBanner");
+  if(banner) banner.textContent = "Batch " + b.next + " — Admissions Open • Classes start " + b.startText;
+  var note = document.getElementById("batchEnroll");
+  if(note) note.textContent = "Batch " + b.next + " admissions are open — classes start " + b.startText + ". All three courses start together.";
+})();
+
 /* ---------- enroll: preselect from course cards ---------- */
 document.querySelectorAll("[data-enroll-course]").forEach(function(btn){
   btn.addEventListener("click", function(){
@@ -990,6 +1016,7 @@ $("#enrollForm").addEventListener("submit", function(ev){
     "*Email:* " + g("fEmail") + "\n" +
     "*City:* " + g("fCity") + "\n" +
     "*Course:* " + g("fCourse") + "\n" +
+    "*Batch:* Batch " + batchInfo().next + " (classes start " + batchInfo().startText + ")\n" +
     "*Preferred Timing:* " + g("fTiming") + "\n" +
     "*Learning Preference:* " + g("fMode") + "\n" +
     "*Previous Experience:* " + g("fExp") + "\n" +
@@ -1086,7 +1113,15 @@ roman:{
  fallback:"Baraye meharbani courses, fee, timings, certificate ya enrollment ke baare mein poochen. Mazeed maloomat ke liye WhatsApp: +92 304 4927119."
 }
 };
-function kb(lang, key){ return (KB[lang] && KB[lang][key]) || KB.en[key]; }
+function kb(lang, key){
+  if(key === "batch"){
+    var b = batchInfo();
+    if(lang === "ur") return "Batch " + b.current + " چل رہا ہے۔ Batch " + b.next + " کے داخلے کھلے ہیں — کلاسز " + b.startText + " سے شروع ہوں گی۔ تینوں courses ایک ساتھ شروع ہوتے ہیں۔";
+    if(lang === "roman") return "Batch " + b.current + " chal raha hai. Batch " + b.next + " ki enrollment open hai — classes " + b.startText + " se shuru hongi. Teeno courses ek saath shuru hote hain.";
+    return "Batch " + b.current + " is running. Enrollment is open for Batch " + b.next + " — classes start " + b.startText + ". All three courses start together.";
+  }
+  return (KB[lang] && KB[lang][key]) || KB.en[key];
+}
 function actionsFor(key, lang, raw){
   if(key === "fees") return waAction(kb(lang,"fees") ? "Hello SDA Academy! Please tell me the fee for your courses." : raw);
   if(key === "certificate" || key === "human" || key === "fallback") return waAction(raw || "Hello SDA Academy! I have a question.");
@@ -1098,7 +1133,8 @@ function intentFor(raw){
   function has(){ for(var i = 0; i < arguments.length; i++){ if(q.indexOf(arguments[i]) !== -1) return true; } return false; }
   if(has("fee","fees","price","cost","charge","payment","pay ","paisa","paisay","pese","paise","kitne","kitni","cuanto","cuesta","precio","combien","coût","prix","فیس","قیمت","رسوم","سعر","फीस","कीमत","ফিস","দাম","ਫੀਸ","ਕੀਮਤ")) return "fees";
   if(has("certificate","certificat","certificado","شهاد","سرٹیفکیٹ","प्रमाण","সার্টিফিকেট","ਸਰਟੀਫਿਕੇਟ","سند")) return "certificate";
-  if(has("timing","schedule","when","batch","horario","horaire","وقت","اوقات","समय","وقت")) return "timings";
+  if(has("batch","بیچ","class start","classes start","kab shuru","kab start","start date","shuru kab","when does","when do classes")) return "batch";
+  if(has("timing","schedule","when","horario","horaire","وقت","اوقات","समय","وقت")) return "timings";
   if(has("enroll","join","admission","register","sign up","apply","inscri","inscription","داخل","رجسٹر","داخلہ","التسجيل","التحق","प्रवेश")) return "enroll";
   if(has("live","recorded","record","grabad","enregistr")) return "mode";
   if(has("canva","chatgpt")) return "canva";
