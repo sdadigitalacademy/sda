@@ -51,6 +51,7 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
         <select id="fCourse"><option value="">Choose a course…</option><option>Canva AI + ChatGPT – 30 Days</option><option>Digital Marketing – Meta Ads – 30 Days</option><option>English Spoken Course – 30 Days</option></select>
         <div class="err" data-err="fCourse"></div></div>
     </div>
+    <div class="field"><label for="fBatch">Batch</label><input id="fBatch" type="text" readonly><div class="err" style="color:#4d5f7d">Your batch is set automatically — a new batch starts on the 3rd of every month.</div></div>
     <div class="field"><label for="fMode">Learning preference *</label>
       <select id="fMode"><option value="">Choose preference…</option><option>Live Online Classes</option><option>Recorded Lectures with Support</option><option>Both Live and Recorded</option></select>
       <div class="err" data-err="fMode"></div></div>
@@ -82,6 +83,7 @@ function batchInfo(){
   var names=["January","February","March","April","May","June","July","August","September","October","November","December"];
   return {next:9+months, startText:"3 "+names[start.getMonth()]+" "+start.getFullYear()};
 }
+document.getElementById("fBatch").value="Batch "+batchInfo().next+" (classes start "+batchInfo().startText+")";
 document.getElementById("batchLine").textContent="Batch "+batchInfo().next+" admissions are open — classes start "+batchInfo().startText+". All three courses start together. Fee: Rs 1,000 • 30 Days • Certificate included";
 (function(){
   var c=new URLSearchParams(location.search).get("course");
@@ -114,7 +116,7 @@ document.getElementById("enrollForm").addEventListener("submit",function(ev){
     "*Email:* "+g("fEmail")+"\n"+
     "*City:* "+g("fCity")+"\n"+
     "*Course:* "+g("fCourse")+"\n"+
-    "*Batch:* Batch "+batchInfo().next+" (classes start "+batchInfo().startText+")\n"+
+    "*Batch:* "+g("fBatch")+"\n"+
     "*Learning Preference:* "+g("fMode")+"\n"+
     "*Previous Experience:* "+g("fExp")+"\n"+
     "*Message:* "+g("fMsg");
