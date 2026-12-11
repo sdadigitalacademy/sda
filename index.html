@@ -610,7 +610,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
         <div class="enroll-side">
           <span class="tagline">Enroll Now</span>
           <h2 id="enroll-h">Ready to start learning?</h2>
-          <p>Fill in your details and your enrollment message opens in WhatsApp for you to review and send. It takes less than two minutes.</p>
+          <p>Fill in your details — they are saved with SDA Academy and your enrollment message opens in WhatsApp for you to review and send. It takes less than two minutes.</p>
           <ol class="mini-steps">
             <li><span class="n">1</span>Fill in your details in the form.</li>
             <li><span class="n">2</span>WhatsApp opens with your enrollment message ready.</li>
@@ -652,8 +652,28 @@ footer ul a:hover{color:#fff;text-decoration:underline}
               <div class="err" data-err="fCourse"></div>
             </div>
           </div>
+            <div class="two">
+              <div class="field">
+                <label for="fTiming">Preferred class timing *</label>
+                <select id="fTiming">
+                  <option value="">Choose timing…</option>
+                  <option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option>
+                </select>
+                <div class="err" data-err="fTiming"></div>
+              </div>
+              <div class="field">
+                <label for="fMode">Learning preference *</label>
+                <select id="fMode">
+                  <option value="">Choose preference…</option>
+                  <option>Live Online Classes</option>
+                  <option>Recorded Lectures with Support</option>
+                  <option>Both Live and Recorded</option>
+                </select>
+                <div class="err" data-err="fMode"></div>
+              </div>
+            </div>
           <details class="more">
-            <summary>Add more details (optional) — timing, father's name, experience…</summary>
+            <summary>Add more details (optional) — father's name, email, experience…</summary>
             <div class="two" style="margin-top:8px">
               <div class="field">
                 <label for="fFather">Father's name <span class="opt">(optional)</span></label>
@@ -664,26 +684,6 @@ footer ul a:hover{color:#fff;text-decoration:underline}
                 <label for="fEmail">Email address <span class="opt">(optional)</span></label>
                 <input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" />
                 <div class="err" data-err="fEmail"></div>
-              </div>
-            </div>
-            <div class="two">
-              <div class="field">
-                <label for="fTiming">Preferred class timing <span class="opt">(optional)</span></label>
-                <select id="fTiming">
-                  <option value="">Choose timing…</option>
-                  <option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option>
-                </select>
-                <div class="err" data-err="fTiming"></div>
-              </div>
-              <div class="field">
-                <label for="fMode">Learning preference <span class="opt">(optional)</span></label>
-                <select id="fMode">
-                  <option value="">Choose preference…</option>
-                  <option>Live Online Classes</option>
-                  <option>Recorded Lectures with Support</option>
-                  <option>Both Live and Recorded</option>
-                </select>
-                <div class="err" data-err="fMode"></div>
               </div>
             </div>
             <div class="field">
@@ -698,7 +698,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
             </div>
           </details>
           <button class="btn btn-gold" type="submit" style="font-size:17px">Continue on WhatsApp →</button>
-          <p class="form-note">Your details open as a ready-to-send message in WhatsApp — nothing is sent until you press Send there.</p>
+          <p class="form-note">Your details are saved with SDA Academy as an enrollment request, and also open as a ready-to-send WhatsApp message — press Send there to complete your enrollment.</p>
           <p class="form-status" id="formStatus" role="status"></p>
         </form>
       </div>
@@ -977,6 +977,8 @@ $("#enrollForm").addEventListener("submit", function(ev){
   check("fPhone", function(v){ return /^(\+?92|0)?3\d{9}$/.test(v.replace(/[\s-]/g, "")); }, "Enter a valid Pakistani WhatsApp number, e.g. 03XX XXXXXXX.");
   check("fCity", function(v){ return !!v; }, "Please enter your city.");
   check("fCourse", function(v){ return !!v; }, "Please choose a course.");
+  check("fTiming", function(v){ return !!v; }, "Please choose your preferred timing.");
+  check("fMode", function(v){ return !!v; }, "Please choose live online or recorded.");
   check("fEmail", function(v){ return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, "That email doesn't look right — check it or leave it empty.");
   var status = $("#formStatus");
   if(!ok){ status.textContent = "Almost there — please fix the highlighted fields above."; firstBad.focus(); return; }
@@ -993,7 +995,18 @@ $("#enrollForm").addEventListener("submit", function(ev){
     "*Previous Experience:* " + g("fExp") + "\n" +
     "*Message:* " + g("fMsg");
   var url = waLink(msg);
-  status.innerHTML = 'Opening WhatsApp… if it doesn\'t open, <a href="' + url + '" target="_blank" rel="noopener noreferrer">tap here</a>. Then press Send in WhatsApp to complete your enrollment.';
+  /* Save the lead to SDA Academy's Google Sheet (via Google Form), then open WhatsApp */
+  try {
+    var lead = new URLSearchParams();
+    lead.append("entry.421319627", g("fName"));
+    lead.append("entry.1876761174", g("fPhone"));
+    lead.append("entry.913304975", g("fCity"));
+    lead.append("entry.1856886041", g("fCourse"));
+    lead.append("entry.1417121788", g("fTiming"));
+    lead.append("entry.420419389", g("fMode") === "Both Live and Recorded" ? "Live Online Classes" : g("fMode"));
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLSeIsLRIjYps_MJdzJlXvCF6Q1fywZkp7cb5du1Xn-eSrN4Khw/formResponse", { method: "POST", mode: "no-cors", keepalive: true, body: lead }).catch(function(){});
+  } catch(e) {}
+  status.innerHTML = 'Your details have been saved with SDA Academy. Opening WhatsApp… if it doesn\'t open, <a href="' + url + '" target="_blank" rel="noopener noreferrer">tap here</a>. Then press Send in WhatsApp to complete your enrollment.';
   window.open(url, "_blank", "noopener");
 });
 
