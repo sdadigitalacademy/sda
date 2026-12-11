@@ -128,6 +128,7 @@ document.getElementById("enrollForm").addEventListener("submit",function(ev){
     lead.append("entry.913304975",g("fCity"));
     lead.append("entry.1856886041",g("fCourse"));
     lead.append("entry.420419389",g("fMode")==="Both Live and Recorded"?"Live Online Classes":g("fMode"));
+    lead.append("entry.574895042",g("fBatch"));
     fetch("https://docs.google.com/forms/d/e/1FAIpQLSeIsLRIjYps_MJdzJlXvCF6Q1fywZkp7cb5du1Xn-eSrN4Khw/formResponse",{method:"POST",mode:"no-cors",keepalive:true,body:lead}).catch(function(){});
   }catch(e){}
   status.innerHTML='Your details have been saved with SDA Academy. Opening WhatsApp… if it doesn\'t open, <a href="'+url+'" target="_blank" rel="noopener noreferrer">tap here</a>. Then press Send in WhatsApp to complete your enrollment.';
