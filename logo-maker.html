@@ -8,7 +8,6 @@
     <title>SDA Academy — New Year 2027 Design Maker</title>
 <link rel="canonical" href="https://sdadigitalacademy.github.io/sda/logo-maker.html">
 <meta property="og:title" content="SDA Academy — New Year 2027 Design Maker">
-<meta property="og:description" content="Apne naam aur photo ke saath khoobsurat New Year 2027 design banayein, rang aur font apni marzi se badlein, aur free download karein — SDA Academy.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sdadigitalacademy.github.io/sda/logo-maker.html">
 <link rel="icon" href="assets/logo.png">
@@ -309,11 +308,11 @@
       .size-val { flex: none; width: 46px; text-align: right; font-size: 13px; font-weight: 700; color: var(--ink); }
       @media (max-width: 520px) { .size-row label { width: 104px; } }
 
-      /* ---------- guide video: asal A to Z video, loop mein chalti hai ---------- */
-      .guide { margin: 4px 0 22px; }
-      .guide-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
-      .guide-head h2 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(23px, 4vw, 33px); margin: 0; line-height: 1.2; }
-      .guide-head p { color: var(--muted); margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; max-width: 620px; }
+      /* ---------- guide video: chhoti screen, loop mein chalti hai ---------- */
+      .guide { margin: 4px 0 18px; padding: 16px; }
+      .guide-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+      .guide-head h2 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(20px, 3.4vw, 26px); margin: 0; line-height: 1.2; }
+      .guide-head p { color: var(--muted); margin: 5px 0 0; font-size: 13.5px; line-height: 1.55; max-width: 560px; }
       .loop-badge {
         flex: none; display: inline-flex; align-items: center; gap: 8px;
         font-size: 12.5px; font-weight: 800; letter-spacing: 0.06em; color: #1a1405;
@@ -322,7 +321,7 @@
       }
       .loop-badge i { width: 8px; height: 8px; border-radius: 50%; background: #128c4a; box-shadow: 0 0 0 3px rgba(18, 140, 74, 0.25); }
       @keyframes vBlink { 50% { opacity: 0.25; } }
-      .v-player { max-width: 920px; margin: 0 auto; }
+      .v-player { max-width: 620px; margin: 0 auto; }
       .v-stage {
         container-type: inline-size;
         position: relative; border-radius: 18px; overflow: hidden;
@@ -332,7 +331,7 @@
         box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 0 5px rgba(224, 168, 12, 0.08);
         user-select: none; -webkit-user-select: none;
       }
-      @media (max-width: 640px) { .v-stage { aspect-ratio: 4 / 5.6; } }
+      @media (max-width: 640px) { .v-stage { aspect-ratio: 4 / 5.05; } }
       .v-topbar {
         position: absolute; top: 0; left: 0; right: 0; z-index: 8;
         display: flex; align-items: center; gap: 2.2cqw;
@@ -347,7 +346,7 @@
       }
       .v-step-title { font-size: 2.9cqw; font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .v-main { position: absolute; inset: 0; display: flex; gap: 2.4cqw; padding: 7.4cqw 2.6cqw 18.6cqw; }
-      @media (max-width: 640px) { .v-main { padding-top: 10.5cqw; padding-bottom: 35cqw; gap: 2cqw; } .v-controls { flex: 1.24; } .v-preview { flex: 0.76; } }
+      @media (max-width: 640px) { .v-main { padding-top: 10.5cqw; padding-bottom: 29cqw; gap: 2cqw; } .v-controls { flex: 1.24; } .v-preview { flex: 0.76; } }
       .v-controls { flex: 1.02; min-width: 0; display: flex; flex-direction: column; gap: 1.05cqw; justify-content: center; }
       .v-box {
         background: rgba(4, 11, 32, 0.72); border: 1px solid rgba(255,255,255,0.16);
@@ -457,7 +456,7 @@
         transform: translateY(130%); opacity: 0; transition: transform 0.5s ease, opacity 0.5s ease;
         box-shadow: 0 -2cqw 5cqw rgba(0,0,0,0.55);
       }
-      @media (max-width: 640px) { .v-sheet { bottom: 33cqw; } }
+      @media (max-width: 640px) { .v-sheet { bottom: 27cqw; } }
       .v-sheet.on { transform: translateY(0); opacity: 1; }
       .v-sheet h4 { margin: 0 0 2cqw; font-size: 2.8cqw; color: var(--gold-2); }
       .v-gallery-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6cqw; }
@@ -515,17 +514,30 @@
       .v-bar-track { position: relative; flex: 1; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.18); overflow: hidden; }
       .v-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
       .v-time { font-size: 13.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-      .v-controls-row { display: flex; gap: 9px; margin-top: 4px; flex-wrap: wrap; }
-      .v-controls-row button { min-height: 50px; padding: 0 18px; border-radius: 13px; font-size: 15px; font-weight: 700; }
-      .v-voice-btn { flex: 1 1 200px; border: 0; background: linear-gradient(90deg, #b98208, var(--gold) 45%, var(--gold-2)); color: #1a1405; }
+      .v-controls-row { display: flex; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
+      .v-controls-row button { min-height: 44px; padding: 0 15px; border-radius: 12px; font-size: 14px; font-weight: 700; }
+      .v-voice-btn { flex: 1 1 190px; border: 0; background: linear-gradient(90deg, #b98208, var(--gold) 45%, var(--gold-2)); color: #1a1405; }
       .v-voice-btn[aria-pressed="false"] { background: transparent; color: var(--gold-2); border: 1px solid var(--panel-line); }
       .v-small-btn { background: transparent; color: var(--gold-2); border: 1px solid var(--panel-line); }
-      .v-chapters { display: grid; gap: 8px; margin-top: 16px; }
-      @media (min-width: 760px) { .v-chapters { grid-template-columns: 1fr 1fr; } }
-      @media (min-width: 1120px) { .v-chapters { grid-template-columns: 1fr 1fr 1fr; } }
+      .v-steps-box { margin-top: 12px; border: 1px solid var(--panel-line); border-radius: 14px; background: rgba(4, 11, 32, 0.45); overflow: hidden; }
+      .v-steps-toggle {
+        width: 100%; display: flex; align-items: center; gap: 11px; text-align: left;
+        min-height: 54px; padding: 9px 15px; background: transparent; border: 0; color: var(--ink);
+      }
+      .v-steps-toggle:hover { background: rgba(255, 255, 255, 0.035); }
+      .v-steps-toggle .t { flex: 1; min-width: 0; }
+      .v-steps-toggle strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+      .v-steps-toggle .cur { display: block; color: var(--muted); font-size: 12.5px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .v-steps-toggle .chev { flex: none; color: var(--gold-2); display: grid; place-items: center; transition: transform 0.3s ease; }
+      .v-steps-box.open .v-steps-toggle .chev { transform: rotate(180deg); }
+      .v-chapters-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+      .v-steps-box.open .v-chapters-wrap { grid-template-rows: 1fr; }
+      .v-chapters-inner { overflow: hidden; min-height: 0; }
+      .v-chapters { display: grid; gap: 8px; padding: 4px 12px 13px; max-height: 308px; overflow-y: auto; }
+      @media (min-width: 560px) { .v-chapters { grid-template-columns: 1fr 1fr; } }
       .v-chapter {
         display: flex; align-items: center; gap: 11px; text-align: left; width: 100%;
-        min-height: 48px; padding: 7px 13px; border-radius: 13px;
+        min-height: 44px; padding: 7px 13px; border-radius: 12px;
         background: rgba(4, 11, 32, 0.45); color: var(--ink);
         border: 1px solid rgba(255,255,255,0.13); font-size: 13.5px; font-weight: 600; line-height: 1.35;
       }
@@ -539,6 +551,70 @@
       .f-gulzar .aa { font-family: "Gulzar", serif; font-size: 21px; line-height: 1.6; }
       .f-amiri .aa { font-family: "Amiri", serif; font-weight: 700; }
       .f-naskh .aa { font-family: "Noto Naskh Arabic", serif; font-weight: 700; font-size: 22px; }
+
+      /* ---------- apni background theme ---------- */
+      .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+      .theme-color {
+        display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 12px;
+        border: 1px solid rgba(255,255,255,0.16); border-radius: 13px;
+        background: rgba(4, 11, 32, 0.5); cursor: pointer; font-size: 13px; font-weight: 600; line-height: 1.3;
+      }
+      .theme-color input[type="color"] {
+        flex: none; width: 38px; height: 38px; border: 2px solid rgba(255,255,255,0.4);
+        border-radius: 50%; padding: 0; background: none; cursor: pointer;
+      }
+      .theme-color input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+      .theme-color input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
+      .theme-color input[type="color"]::-moz-color-swatch { border: 0; border-radius: 50%; }
+      .dir-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .dir-btn {
+        min-height: 44px; padding: 0 15px; border-radius: 999px;
+        border: 2px solid rgba(255,255,255,0.14); background: rgba(4, 11, 32, 0.5);
+        color: var(--ink); font-size: 13px; font-weight: 600;
+      }
+      .dir-btn[aria-pressed="true"] { border-color: var(--gold); background: rgba(224, 168, 12, 0.13); color: var(--gold-2); }
+      .bg-photo-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+      .btn-bg-photo {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 19px;
+        border-radius: 12px; border: 1px solid rgba(224, 168, 12, 0.55);
+        background: rgba(224, 168, 12, 0.1); color: var(--gold-2); font-weight: 700; font-size: 14.5px; cursor: pointer;
+      }
+      .overlay-row { display: none; align-items: center; gap: 12px; margin-top: 13px; }
+      .overlay-row.on { display: flex; }
+      .overlay-row label { font-size: 13px; font-weight: 600; color: var(--gold-2); flex: none; max-width: 150px; line-height: 1.35; }
+
+      /* ---------- photo crop ---------- */
+      .btn-crop {
+        min-height: 52px; padding: 0 18px; border-radius: 12px;
+        background: rgba(224, 168, 12, 0.12); border: 1px solid rgba(224, 168, 12, 0.55);
+        color: var(--gold-2); font-weight: 700; font-size: 14.5px;
+      }
+      .btn-crop[hidden] { display: none; }
+      .crop-modal {
+        position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+        padding: 14px; background: rgba(1, 8, 24, 0.78); backdrop-filter: blur(4px);
+      }
+      .crop-modal[hidden] { display: none; }
+      .crop-card {
+        width: min(460px, 100%); max-height: calc(100dvh - 28px); overflow-y: auto;
+        background: linear-gradient(165deg, #0a3572, #03244e 60%, #021634);
+        border: 1px solid rgba(224, 168, 12, 0.55); border-radius: 20px; padding: 20px 18px 18px;
+        box-shadow: 0 30px 70px rgba(0,0,0,0.65);
+      }
+      .crop-card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 700; }
+      .crop-card p { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+      .crop-stage { display: grid; place-items: center; background: rgba(2,10,28,0.7); border-radius: 16px; padding: 10px; }
+      #cropCanvas {
+        display: block; max-width: 100%; max-height: 44dvh; width: auto; height: auto;
+        border-radius: 10px; touch-action: none; cursor: grab; background: #0a0f22;
+      }
+      #cropCanvas:active { cursor: grabbing; }
+      .crop-ratios { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+      .crop-zoom { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+      .crop-zoom label { font-size: 13px; font-weight: 600; color: var(--gold-2); flex: none; }
+      .crop-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+      .crop-actions .btn-download { flex: 1 1 170px; min-height: 52px; font-size: 15.5px; }
+      .crop-actions .btn-remove { min-height: 52px; }
 
       .join {
         margin-top: 22px; text-align: center;
@@ -621,8 +697,8 @@
       <section class="guide card" aria-label="Guide video — design kis tarah banayen, A to Z">
         <div class="guide-head">
           <div>
-            <h2>Guide video — A to Z, step by step</h2>
-            <p>Video khud chalti rehti hai aur loop mein dobara shuru ho jati hai. Har step mein dikhaya gaya hai ke <strong>naam kaisay change karna hai, photo, rang, font aur size kaisay set karna hai</strong>. Awaz on karke Urdu mein bhi sun sakte hain.</p>
+            <h2>Guide video — A to Z</h2>
+            <p>Video loop mein khud chalti rehti hai — <strong>naam, photo, crop, background theme, rang, font aur size</strong>, sab step by step. Koi khaas step dekhna hai to neeche wale box se choose karen.</p>
           </div>
           <span class="loop-badge"><i></i> Video chal rahi hai &bull; Loop</span>
         </div>
@@ -774,7 +850,15 @@
             <button type="button" class="v-small-btn" id="vPauseBtn">Pause</button>
             <button type="button" class="v-small-btn" id="vRestartBtn">&#8635;&nbsp; Shuru se</button>
           </div>
-          <div class="v-chapters" id="vChapters" aria-label="Video ke steps — kisi step par click karen, video wahan se chalegi"></div>
+          <div class="v-steps-box" id="vStepsBox">
+            <button type="button" class="v-steps-toggle" id="vStepsToggle" aria-expanded="false" aria-controls="vChapters">
+              <span class="t"><strong>Guide ke steps — apna step choose karen</strong><span class="cur" id="vStepsCurrent">Video chal rahi hai</span></span>
+              <span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="v-chapters-wrap"><div class="v-chapters-inner">
+              <div class="v-chapters" id="vChapters" aria-label="Video ke steps — kisi step par click karen, video wahan se chalegi"></div>
+            </div></div>
+          </div>
         </div>
       </section>
 
@@ -832,20 +916,21 @@
                   Photo choose karen
                 </label>
                 <input type="file" id="photoInput" accept="image/*" />
+                <button type="button" class="btn-crop" id="cropPhotoBtn" hidden>Photo crop karen</button>
                 <button type="button" class="btn-remove" id="removePhoto" hidden>Photo hatayen</button>
               </div>
               <div class="slider-row" id="zoomRow">
                 <label for="zoom">Photo size</label>
                 <input type="range" id="zoom" min="1" max="2.6" step="0.01" value="1" />
               </div>
-              <p class="photo-note">Photo sirf aapke phone/computer par rehti hai — kahin upload nahi hoti. Yeh Photo Frame, Black &amp; White Photo, Neon, Arch, Ticket aur Magazine designs mein lagti hai. Photo lagane ke baad preview par drag karke position set karen. Photo na lagayen to naam ke haroof ka khoobsurat monogram ban jayega.</p>
+              <p class="photo-note">Gallery se photo choose karte hi <strong>crop</strong> wala box khul jayega — photo ka jo hissa chahiye woh kaat kar laga sakte hain, baad mein <strong>“Photo crop karen”</strong> button se dobara bhi. Photo sirf aapke phone/computer par rehti hai — kahin upload nahi hoti. Yeh Photo Frame, Black &amp; White Photo, Neon, Arch, Ticket aur Magazine designs mein lagti hai.</p>
             </div></div></div>
           </div>
 
           <div class="panel" id="panelRang">
             <button type="button" class="panel-head" aria-expanded="false">
               <span class="panel-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a5 5 0 0 0 5-5c0-5-4.5-9.6-10-9.6z"/></svg></span>
-              <span class="panel-title"><strong>4. Rang choose karen</strong><span>Background, frame aur text ke rang</span></span>
+              <span class="panel-title"><strong>4. Rang choose karen</strong><span id="sumRang">Background, frame, text — apni theme bhi</span></span>
               <span class="panel-chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
             <div class="panel-body"><div class="panel-inner"><div class="panel-content">
@@ -856,6 +941,31 @@
                 </div>
                 <div class="swatches" id="swatches"></div>
                 <p class="color-note">Preset rang choose karen, Random dabayen, ya <strong>“Apna rang”</strong> par click karke background ke liye apni marzi ka koi bhi rang select karen.</p>
+                <p class="field-name" style="margin-top:16px">Apni background theme banayen</p>
+                <p class="color-note" style="margin-top:0">Do rang choose karen — background in dono rangon ki khoobsurat gradient theme ban jayegi. Neeche se gradient ki direction bhi apni marzi ki rakhen.</p>
+                <div class="theme-grid">
+                  <label class="theme-color"><input type="color" id="themeColor1" value="#0c4186" aria-label="Background theme ka pehla rang" /> Pehla rang</label>
+                  <label class="theme-color"><input type="color" id="themeColor2" value="#021c42" aria-label="Background theme ka doosra rang" /> Doosra rang</label>
+                </div>
+                <div class="dir-row" id="bgDirRow" aria-label="Gradient ki direction">
+                  <button type="button" class="dir-btn" data-dir="diag" aria-pressed="true">Diagonal</button>
+                  <button type="button" class="dir-btn" data-dir="vertical" aria-pressed="false">Upar se neeche</button>
+                  <button type="button" class="dir-btn" data-dir="horizontal" aria-pressed="false">Left se right</button>
+                  <button type="button" class="dir-btn" data-dir="radial" aria-pressed="false">Gol (beech se)</button>
+                </div>
+                <div class="bg-photo-row">
+                  <label class="btn-bg-photo" for="bgPhotoInput">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+                    Apni background photo lagayen
+                  </label>
+                  <input type="file" id="bgPhotoInput" accept="image/*" />
+                  <button type="button" class="btn-remove" id="removeBgPhoto" hidden>Background photo hatayen</button>
+                </div>
+                <div class="overlay-row" id="bgOverlayRow">
+                  <label for="bgOverlay">Background photo par gehra parda</label>
+                  <input type="range" id="bgOverlay" min="0" max="0.85" step="0.01" value="0.45" />
+                </div>
+                <p class="color-note">Apni koi bhi tasveer background theme bana sakte hain — parda slider se usay halka ya gehra karen taake naam saaf parha jaye.</p>
               </div>
               <div class="sub-box">
                 <div class="field-head">
@@ -947,6 +1057,28 @@
       </footer>
     </div>
 
+    <div class="crop-modal" id="cropModal" hidden role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+      <div class="crop-card">
+        <h3 id="cropTitle">Photo crop karen</h3>
+        <p>Photo ko <strong>drag</strong> karke woh hissa frame mein layen jo design mein dikhana hai. Jo kuch frame mein nazar aa raha hai, wahi crop hoga. Zoom slider se photo bari ya choti karen.</p>
+        <div class="crop-stage"><canvas id="cropCanvas" width="760" height="760" aria-label="Crop frame — photo ko drag karke position set karen"></canvas></div>
+        <div class="crop-ratios" id="cropRatios" aria-label="Crop ki shape">
+          <button type="button" class="dir-btn" data-ratio="1" aria-pressed="true">Square 1:1</button>
+          <button type="button" class="dir-btn" data-ratio="0.75" aria-pressed="false">Lambai 3:4</button>
+          <button type="button" class="dir-btn" data-ratio="1.3333" aria-pressed="false">Chaura 4:3</button>
+        </div>
+        <div class="crop-zoom">
+          <label for="cropZoom">Zoom</label>
+          <input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1" />
+        </div>
+        <div class="crop-actions">
+          <button type="button" class="btn-download" id="cropApplyBtn">Crop lagaen</button>
+          <button type="button" class="btn-remove" id="cropResetBtn">Reset</button>
+          <button type="button" class="btn-remove" id="cropCancelBtn">Baghair crop ke</button>
+        </div>
+      </div>
+    </div>
+
     <div class="sticky-bar">
       <button type="button" class="m-download" id="downloadBtnMobile"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg> Download</button>
       <button type="button" class="m-share" id="shareBtnMobile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg> Share karen</button>
@@ -996,6 +1128,10 @@
           template: "photo",
           theme: THEMES[0],
           customBg: null,
+          customBg2: null,
+          bgDir: "diag",
+          bgPhoto: null,
+          bgOverlay: 0.45,
           frameColor: null,
           textColor: null,
           font: "elegant",
@@ -1003,6 +1139,7 @@
           headline: "",
           tagline: "Digital Creator",
           photo: null,
+          photoOriginal: null,
           zoom: 1,
           nameScale: 1,
           headlineScale: 1,
@@ -1051,8 +1188,11 @@
           var th = Object.assign({}, st.theme);
           if (st.customBg) {
             th.bg1 = st.customBg;
-            th.bg2 = shade(st.customBg, 0.3);
-            if (luminance(st.customBg) > 0.62) {
+            th.bg2 = st.customBg2 || shade(st.customBg, 0.3);
+            var bgLum = st.customBg2
+              ? (luminance(st.customBg) + luminance(st.customBg2)) / 2
+              : luminance(st.customBg);
+            if (bgLum > 0.62) {
               th.text = "#1c2438";
               th.soft = "rgba(28,36,56,0.78)";
             } else {
@@ -1495,17 +1635,32 @@
           var headline = (st.headline || "").trim() || tpl.headline;
           var contentBottom = S - 36;
           var isBW = templateId === "bwphoto" || templateId === "bwname";
-          if (isBW && !st.customBg) {
+          if (isBW && !st.customBg && !st.bgPhoto) {
             th = { bg1: "#2b2b30", bg2: "#050506", accent: "#c0c6d4", accent2: "#f4f4f6", text: "#ffffff", soft: "#cfd2da" };
           } else if (isBW) {
             th = Object.assign({}, th, { accent: "#c0c6d4", accent2: "#f4f4f6" });
           }
 
-          var bg = ctx.createLinearGradient(0, 0, S * 0.35, S);
-          bg.addColorStop(0, th.bg1);
-          bg.addColorStop(1, th.bg2);
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, S, S);
+          if (st.bgPhoto) {
+            // apni background photo — poora design cover karegi
+            var bp = st.bgPhoto;
+            var bpw = bp.naturalWidth || bp.width, bph = bp.naturalHeight || bp.height;
+            var bpScale = Math.max(S / bpw, S / bph);
+            ctx.drawImage(bp, (S - bpw * bpScale) / 2, (S - bph * bpScale) / 2, bpw * bpScale, bph * bpScale);
+            var ov = typeof st.bgOverlay === "number" ? st.bgOverlay : 0.45;
+            ctx.fillStyle = "rgba(1,10,28," + ov + ")";
+            ctx.fillRect(0, 0, S, S);
+          } else {
+            var bg;
+            if (st.bgDir === "vertical") bg = ctx.createLinearGradient(0, 0, 0, S);
+            else if (st.bgDir === "horizontal") bg = ctx.createLinearGradient(0, 0, S, 0);
+            else if (st.bgDir === "radial") bg = ctx.createRadialGradient(S / 2, S * 0.42, 60, S / 2, S * 0.42, S * 0.78);
+            else bg = ctx.createLinearGradient(0, 0, S * 0.35, S);
+            bg.addColorStop(0, th.bg1);
+            bg.addColorStop(1, th.bg2);
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, S, S);
+          }
           pattern(ctx, th);
 
           var glow = ctx.createRadialGradient(S / 2, S * 0.4, 60, S / 2, S * 0.4, 660);
@@ -1877,7 +2032,10 @@
           btn.addEventListener("click", function () {
             state.theme = th;
             state.customBg = null;
+            state.customBg2 = null;
+            state.bgPhoto = null;
             syncSwatches();
+            syncBgThemeUI();
             updateStageFrame();
             drawAll();
           });
@@ -1896,8 +2054,11 @@
         bgCustomInput.setAttribute("aria-label", "Background ke liye apna rang choose karen");
         bgCustomInput.addEventListener("input", function () {
           state.customBg = bgCustomInput.value;
+          state.customBg2 = null;
+          state.bgPhoto = null;
           bgCustomDot.style.background = bgCustomInput.value;
           syncSwatches();
+          syncBgThemeUI();
           drawAll();
         });
         bgCustomLabel.appendChild(bgCustomInput);
@@ -1917,7 +2078,10 @@
         var BG_RANDOM = ["#7b2ff7", "#0d6249", "#b3123f", "#1b6ca8", "#c2410c", "#0f766e", "#a21caf", "#1d4ed8", "#be185d", "#065f46", "#92400e", "#334155"];
         document.getElementById("bgRandomBtn").addEventListener("click", function () {
           state.customBg = BG_RANDOM[Math.floor(Math.random() * BG_RANDOM.length)];
+          state.customBg2 = null;
+          state.bgPhoto = null;
           syncSwatches();
+          syncBgThemeUI();
           drawAll();
         });
 
@@ -2036,6 +2200,79 @@
         });
         updateStageFrame();
 
+        /* ---------- apni background theme: do rang, direction, apni photo ---------- */
+        var themeColor1 = document.getElementById("themeColor1");
+        var themeColor2 = document.getElementById("themeColor2");
+        var bgPhotoInput = document.getElementById("bgPhotoInput");
+        var removeBgPhotoBtn = document.getElementById("removeBgPhoto");
+        var bgOverlayRow = document.getElementById("bgOverlayRow");
+        var bgOverlayInput = document.getElementById("bgOverlay");
+        function syncBgThemeUI() {
+          themeColor1.value = state.customBg || state.theme.bg1;
+          themeColor2.value = state.customBg2 || state.theme.bg2;
+          Array.prototype.forEach.call(document.getElementById("bgDirRow").children, function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-dir") === state.bgDir ? "true" : "false");
+          });
+          removeBgPhotoBtn.hidden = !state.bgPhoto;
+          bgOverlayRow.classList.toggle("on", !!state.bgPhoto);
+          bgOverlayInput.value = String(state.bgOverlay);
+          var sum = document.getElementById("sumRang");
+          if (sum) {
+            sum.textContent = state.bgPhoto
+              ? "Apni background photo lagi hai"
+              : state.customBg2
+                ? "Apni theme — do rangon ki gradient"
+                : state.customBg
+                  ? "Apna background rang laga hai"
+                  : "Background, frame, text — apni theme bhi";
+          }
+        }
+        function applyOwnTheme() {
+          state.customBg = themeColor1.value;
+          state.customBg2 = themeColor2.value;
+          state.bgPhoto = null;
+          syncSwatches();
+          syncBgThemeUI();
+          drawAll();
+        }
+        themeColor1.addEventListener("input", applyOwnTheme);
+        themeColor2.addEventListener("input", applyOwnTheme);
+        document.getElementById("bgDirRow").addEventListener("click", function (e) {
+          var btn = e.target.closest(".dir-btn");
+          if (!btn) return;
+          state.bgDir = btn.getAttribute("data-dir");
+          if (!state.customBg && !state.bgPhoto) {
+            // direction ka asar dikhayen — maujooda theme ke rangon ko apni theme bana len
+            state.customBg = state.theme.bg1;
+            state.customBg2 = state.theme.bg2;
+          }
+          syncSwatches();
+          syncBgThemeUI();
+          drawAll();
+        });
+        bgPhotoInput.addEventListener("change", function () {
+          var file = bgPhotoInput.files && bgPhotoInput.files[0];
+          if (!file) return;
+          var img = new Image();
+          img.onload = function () {
+            state.bgPhoto = img;
+            syncBgThemeUI();
+            drawAll();
+          };
+          img.src = URL.createObjectURL(file);
+        });
+        removeBgPhotoBtn.addEventListener("click", function () {
+          state.bgPhoto = null;
+          bgPhotoInput.value = "";
+          syncBgThemeUI();
+          drawAll();
+        });
+        bgOverlayInput.addEventListener("input", function () {
+          state.bgOverlay = parseFloat(bgOverlayInput.value);
+          drawAll();
+        });
+        syncBgThemeUI();
+
         /* ---------- inputs ---------- */
         var nameInput = document.getElementById("nameInput");
         var headlineInput = document.getElementById("headlineInput");
@@ -2068,7 +2305,7 @@
           if (["photo", "bwphoto", "neon", "arch", "ticket", "magazine"].indexOf(state.template) === -1) {
             dragHint.textContent = "Yeh design baghair picture ke hai — photo lagani hai to Photo Frame, Neon, Arch, Ticket ya Magazine design choose karen.";
           } else if (state.photo) {
-            dragHint.textContent = "Photo ko preview par drag karke position set karen, size slider se bara/chota karen.";
+            dragHint.textContent = "Photo ko preview par drag karke position set karen, size slider se bara/chota karen — ya “Photo crop karen” se photo ka hissa kaaten.";
           } else {
             dragHint.textContent = "Photo lagane ke baad usay preview par drag karke position set kar sakte hain.";
           }
@@ -2081,20 +2318,25 @@
           var img = new Image();
           img.onload = function () {
             state.photo = img;
+            state.photoOriginal = img;
             state.zoom = 1; state.offX = 0; state.offY = 0;
             zoomInput.value = "1";
             removeBtn.hidden = false;
+            document.getElementById("cropPhotoBtn").hidden = false;
             zoomRow.classList.add("on");
             mainCanvas.classList.add("draggable");
-            dragHint.textContent = "Photo ko preview par drag karke position set karen, size slider se bara/chota karen.";
+            dragHint.textContent = "Photo ko preview par drag karke position set karen, size slider se bara/chota karen — ya “Photo crop karen” se photo ka hissa kaaten.";
             drawAll();
+            openCrop();
           };
           img.src = url;
         });
         removeBtn.addEventListener("click", function () {
           state.photo = null;
+          state.photoOriginal = null;
           photoInput.value = "";
           removeBtn.hidden = true;
+          document.getElementById("cropPhotoBtn").hidden = true;
           zoomRow.classList.remove("on");
           mainCanvas.classList.remove("draggable");
           dragHint.textContent = "Photo lagane ke baad usay preview par drag karke position set kar sakte hain.";
@@ -2102,6 +2344,136 @@
         });
         zoomInput.addEventListener("input", function () {
           state.zoom = parseFloat(zoomInput.value);
+          drawAll();
+        });
+
+        /* ---------- photo crop: drag + zoom, square / lambai / chaura ---------- */
+        var cropModal = document.getElementById("cropModal");
+        var cropCanvas = document.getElementById("cropCanvas");
+        var cropCtx = cropCanvas.getContext("2d");
+        var cropZoomInput = document.getElementById("cropZoom");
+        var crop = { ratio: 1, zoom: 1, offX: 0, offY: 0, dragging: null };
+        function cropSource() { return state.photoOriginal || state.photo; }
+        function cropViewport() {
+          return crop.ratio >= 1
+            ? { w: 760, h: Math.round(760 / crop.ratio) }
+            : { w: Math.round(760 * crop.ratio), h: 760 };
+        }
+        function cropScale(vp) {
+          var img = cropSource();
+          var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          return Math.max(vp.w / iw, vp.h / ih) * crop.zoom;
+        }
+        function clampCrop(vp, scale) {
+          var img = cropSource();
+          var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          var maxX = Math.max(0, (iw * scale - vp.w) / 2);
+          var maxY = Math.max(0, (ih * scale - vp.h) / 2);
+          crop.offX = Math.max(-maxX, Math.min(maxX, crop.offX));
+          crop.offY = Math.max(-maxY, Math.min(maxY, crop.offY));
+        }
+        function drawCrop() {
+          var img = cropSource();
+          if (!img) return;
+          var vp = cropViewport();
+          if (cropCanvas.width !== vp.w || cropCanvas.height !== vp.h) {
+            cropCanvas.width = vp.w; cropCanvas.height = vp.h;
+          }
+          var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          var scale = cropScale(vp);
+          clampCrop(vp, scale);
+          cropCtx.fillStyle = "#0a0f22";
+          cropCtx.fillRect(0, 0, vp.w, vp.h);
+          cropCtx.drawImage(img, vp.w / 2 - iw * scale / 2 + crop.offX, vp.h / 2 - ih * scale / 2 + crop.offY, iw * scale, ih * scale);
+          cropCtx.strokeStyle = "rgba(255,255,255,0.4)";
+          cropCtx.lineWidth = 2;
+          [1, 2].forEach(function (i) {
+            cropCtx.beginPath(); cropCtx.moveTo(vp.w * i / 3, 0); cropCtx.lineTo(vp.w * i / 3, vp.h); cropCtx.stroke();
+            cropCtx.beginPath(); cropCtx.moveTo(0, vp.h * i / 3); cropCtx.lineTo(vp.w, vp.h * i / 3); cropCtx.stroke();
+          });
+          cropCtx.strokeStyle = "#e0a80c";
+          cropCtx.lineWidth = 6;
+          cropCtx.strokeRect(3, 3, vp.w - 6, vp.h - 6);
+        }
+        function syncCropRatios() {
+          Array.prototype.forEach.call(document.getElementById("cropRatios").children, function (b) {
+            b.setAttribute("aria-pressed", parseFloat(b.getAttribute("data-ratio")) === crop.ratio ? "true" : "false");
+          });
+        }
+        function openCrop() {
+          if (!cropSource()) return;
+          crop.ratio = 1; crop.zoom = 1; crop.offX = 0; crop.offY = 0;
+          cropZoomInput.value = "1";
+          syncCropRatios();
+          cropModal.hidden = false;
+          drawCrop();
+        }
+        function closeCrop() { cropModal.hidden = true; crop.dragging = null; }
+        document.getElementById("cropPhotoBtn").addEventListener("click", openCrop);
+        document.getElementById("cropCancelBtn").addEventListener("click", closeCrop);
+        document.getElementById("cropResetBtn").addEventListener("click", function () {
+          crop.zoom = 1; crop.offX = 0; crop.offY = 0;
+          cropZoomInput.value = "1";
+          drawCrop();
+        });
+        cropModal.addEventListener("click", function (e) {
+          if (e.target === cropModal) closeCrop();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !cropModal.hidden) closeCrop();
+        });
+        document.getElementById("cropRatios").addEventListener("click", function (e) {
+          var btn = e.target.closest(".dir-btn");
+          if (!btn) return;
+          crop.ratio = parseFloat(btn.getAttribute("data-ratio"));
+          crop.offX = 0; crop.offY = 0;
+          syncCropRatios();
+          drawCrop();
+        });
+        cropZoomInput.addEventListener("input", function () {
+          crop.zoom = parseFloat(cropZoomInput.value);
+          drawCrop();
+        });
+        cropCanvas.addEventListener("pointerdown", function (e) {
+          crop.dragging = { x: e.clientX, y: e.clientY, offX: crop.offX, offY: crop.offY };
+          cropCanvas.setPointerCapture(e.pointerId);
+        });
+        cropCanvas.addEventListener("pointermove", function (e) {
+          if (!crop.dragging) return;
+          var rect = cropCanvas.getBoundingClientRect();
+          var k = cropCanvas.width / rect.width;
+          crop.offX = crop.dragging.offX + (e.clientX - crop.dragging.x) * k;
+          crop.offY = crop.dragging.offY + (e.clientY - crop.dragging.y) * k;
+          drawCrop();
+        });
+        ["pointerup", "pointercancel"].forEach(function (ev) {
+          cropCanvas.addEventListener(ev, function () { crop.dragging = null; });
+        });
+        cropCanvas.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          crop.zoom = Math.max(1, Math.min(3, crop.zoom + (e.deltaY < 0 ? 0.08 : -0.08)));
+          cropZoomInput.value = String(crop.zoom);
+          drawCrop();
+        }, { passive: false });
+        document.getElementById("cropApplyBtn").addEventListener("click", function () {
+          var img = cropSource();
+          if (!img) { closeCrop(); return; }
+          var vp = cropViewport();
+          var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          var scale = cropScale(vp);
+          clampCrop(vp, scale);
+          var sw = vp.w / scale, sh = vp.h / scale;
+          var sx = Math.max(0, Math.min(iw - sw, iw / 2 - (vp.w / 2 + crop.offX) / scale));
+          var sy = Math.max(0, Math.min(ih - sh, ih / 2 - (vp.h / 2 + crop.offY) / scale));
+          var out = document.createElement("canvas");
+          out.width = Math.round(vp.w * 1.4);
+          out.height = Math.round(vp.h * 1.4);
+          out.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, out.width, out.height);
+          state.photo = out;
+          state.zoom = 1; state.offX = 0; state.offY = 0;
+          zoomInput.value = "1";
+          document.getElementById("sumPhoto").textContent = "Photo crop ho gayi — design mein lag gayi hai";
+          closeCrop();
           drawAll();
         });
 
@@ -2134,7 +2506,10 @@
           state.theme = th;
           state.font = fontIds[Math.floor(Math.random() * fontIds.length)];
           state.customBg = Math.random() < 0.35 ? BG_RANDOM[Math.floor(Math.random() * BG_RANDOM.length)] : null;
+          state.customBg2 = null;
+          state.bgPhoto = null;
           syncSwatches();
+          syncBgThemeUI();
           state.frameColor = Math.random() < 0.25 ? null : randomFrom(FRAME_COLORS);
           state.textColor = Math.random() < 0.35 ? null : randomFrom(TEXT_COLORS);
           syncTemplateButtons();
@@ -2320,7 +2695,8 @@
           })();
 
           var DEMO = {
-            template: "photo", theme: THEMES[0], customBg: null,
+            template: "photo", theme: THEMES[0], customBg: null, customBg2: null,
+            bgDir: "diag", bgPhoto: null, bgOverlay: 0.45,
             frameColor: null, textColor: null, font: "elegant",
             name: "Ahmed Khan", headline: "", tagline: "Digital Creator",
             photo: null, zoom: 1, nameScale: 1, headlineScale: 1, taglineScale: 1,
@@ -2334,6 +2710,7 @@
           }
           function resetDemo() {
             DEMO.template = "photo"; DEMO.theme = THEMES[0]; DEMO.customBg = null;
+            DEMO.customBg2 = null; DEMO.bgDir = "diag"; DEMO.bgPhoto = null;
             DEMO.frameColor = null; DEMO.textColor = null; DEMO.font = "elegant";
             DEMO.name = "Ahmed Khan"; DEMO.headline = ""; DEMO.tagline = "Digital Creator";
             DEMO.photo = null; DEMO.zoom = 1; DEMO.nameScale = 1;
@@ -2509,8 +2886,8 @@
             },
             {
               dur: 10500, chip: "Step 3 / 10", title: "Photo lagayen",
-              caption: "Photo lagani hai to <b>“3. Photo lagayen”</b> wala box kholen aur <b>“Photo choose karen”</b> dabayen. Gallery khulegi — apni photo par <b>click karen</b>, photo design mein lag jayegi.",
-              urdu: "فوٹو لگانی ہے تو فوٹو والا باکس کھولیں، فوٹو منتخب کریں دبائیں، اور اپنی فوٹو پر کلک کریں۔",
+              caption: "Photo lagani hai to <b>“3. Photo lagayen”</b> wala box kholen aur <b>“Photo choose karen”</b> dabayen. Gallery se apni photo <b>click karen</b> — phir <b>crop</b> wala box khulega, photo ka jo hissa chahiye woh kaat kar <b>“Crop lagaen”</b> dabayen.",
+              urdu: "فوٹو لگانی ہے تو فوٹو والا باکس کھولیں، گیلری سے اپنی فوٹو منتخب کریں، پھر کراپ کر کے لگائیں۔",
               setup: function () {
                 resetDemo(); DEMO.name = "Fatima Noor";
                 openBox("name"); hideSheets(); hideToast(); syncDemoUI(); drawDemo();
@@ -2531,8 +2908,8 @@
             },
             {
               dur: 9500, chip: "Step 4 / 10", title: "Photo ki position aur size",
-              caption: "Photo ko design par <b>drag karke</b> idhar udhar kar sakte hain. Aur <b>“Photo size” slider</b> ghuma kar photo ko bara ya chota karen.",
-              urdu: "فوٹو کو کھینچ کر اس کی جگہ مقرر کریں، اور سلائیڈر سے فوٹو کا سائز بڑا یا چھوٹا کریں۔",
+              caption: "Photo ko design par <b>drag karke</b> idhar udhar kar sakte hain, <b>“Photo size” slider</b> se bara/chota karen — aur kabhi bhi <b>“Photo crop karen”</b> button se dobara crop kar sakte hain.",
+              urdu: "فوٹو کو کھینچ کر جگہ مقرر کریں، سلائیڈر سے سائز بدلیں، اور کراپ بٹن سے دوبارہ کراپ بھی کر سکتے ہیں۔",
               setup: function () {
                 resetDemo(); DEMO.name = "Fatima Noor"; DEMO.photo = demoPhoto;
                 openBox("photo"); hideSheets(); hideToast(); syncDemoUI(); drawDemo();
@@ -2565,8 +2942,8 @@
             },
             {
               dur: 12000, chip: "Step 5 / 10", title: "Background ka rang badlen",
-              caption: "Ab <b>“4. Rang choose karen”</b> wala box kholen. Background ke rang par <b>click karen</b> — ya <b>“Apna rang”</b> se apni marzi ka koi bhi rang choose karen.",
-              urdu: "اب رنگ والا باکس کھولیں۔ پس منظر کا رنگ منتخب کریں، یا اپنی مرضی کا کوئی بھی رنگ چنیں۔",
+              caption: "Ab <b>“4. Rang choose karen”</b> wala box kholen. Background ka rang badlen, <b>“Apna rang”</b> se apni marzi ka rang len — ya <b>do rangon se apni background theme</b> banayen, gradient ki direction rakhen, hatta ke <b>apni background photo</b> bhi laga sakte hain.",
+              urdu: "اب رنگ والا باکس کھولیں۔ پس منظر کا رنگ بدلیں، دو رنگوں سے اپنی تھیم بنائیں، یا اپنی پس منظر تصویر بھی لگا سکتے ہیں۔",
               setup: function () {
                 resetDemo(); DEMO.name = "Fatima Noor"; DEMO.photo = demoPhoto; DEMO.offY = -20;
                 openBox("photo"); hideSheets(); hideToast(); syncDemoUI(); drawDemo();
@@ -2733,9 +3110,22 @@
             n.textContent = i === 0 ? "▶" : String(i);
             b.appendChild(n);
             b.appendChild(document.createTextNode(s.title));
-            b.addEventListener("click", function () { seekToScene(i); });
+            b.addEventListener("click", function () { seekToScene(i); closeSteps(); });
             chaptersWrap.appendChild(b);
             return b;
+          });
+
+          /* ----- steps ek hi dropdown box mein — jagah kam lete hain ----- */
+          var stepsBox = document.getElementById("vStepsBox");
+          var stepsToggle = document.getElementById("vStepsToggle");
+          var stepsCurrent = document.getElementById("vStepsCurrent");
+          function closeSteps() {
+            stepsBox.classList.remove("open");
+            stepsToggle.setAttribute("aria-expanded", "false");
+          }
+          stepsToggle.addEventListener("click", function () {
+            var open = stepsBox.classList.toggle("open");
+            stepsToggle.setAttribute("aria-expanded", open ? "true" : "false");
           });
 
           /* ----- Urdu awaz ----- */
@@ -2794,6 +3184,7 @@
             s.setup();
             chipEl.textContent = s.chip;
             titleEl.textContent = s.title;
+            stepsCurrent.textContent = "Abhi: " + s.title;
             captionEl.innerHTML = s.caption;
             chapterBtns.forEach(function (b, j) {
               b.setAttribute("aria-current", j === i ? "true" : "false");
