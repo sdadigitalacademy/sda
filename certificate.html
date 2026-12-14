@@ -60,6 +60,8 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
     Pehle JazzCash par payment karein, phir form bhar kar aakhir mein payment ka <b>screenshot upload</b> karein.
   </div>
 
+  <div class="pay" id="batchNote" style="text-align:center;font-weight:700;color:#07275a"></div>
+
   <div class="pay">
     <b>Total hisaab:</b>
     <div class="two" style="margin-top:10px">
@@ -87,7 +89,9 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
 
 
 <script>
-(function(){function t(){var p=+document.getElementById('calcType').value,q=+document.getElementById('calcQty').value;document.getElementById('calcTotal').textContent='Rs '+(p*q).toLocaleString('en-PK');}document.getElementById('calcType').addEventListener('change',t);document.getElementById('calcQty').addEventListener('change',t);t();})();
+(function(){function t(){var p=+document.getElementById('calcType').value,q=+document.getElementById('calcQty').value;document.getElementById('calcTotal').textContent='Rs '+(p*q).toLocaleString('en-PK');}document.getElementById('calcType').addEventListener('change',t);document.getElementById('calcQty').addEventListener('change',t);t();
+var now=new Date(),months=(now.getFullYear()-2026)*12+(now.getMonth()-11),maxB=7+months+(now.getDate()>=25?1:0);
+document.getElementById('batchNote').textContent='Abhi Batch 1 se Batch '+maxB+' tak certificate ke liye apply kar sakte hain. Har month ki 25 date ko naya batch khud add ho jata hai.';})();
 </script>
 </body>
 </html>
