@@ -342,6 +342,9 @@ footer ul a:hover{color:#fff;text-decoration:underline}
   .marquee{overflow-x:auto}
   .marquee-track{animation:none}
 }
+.quickwrap{background:var(--card,#fff);border-bottom:1px solid var(--line,#d8e2f2);padding:6px 12px}
+.quickwrap summary{cursor:pointer;font-weight:800;color:#07275a;font-size:13.5px;list-style:none}
+.quickwrap summary::-webkit-details-marker{display:none}
 </style>
 
 <!-- SEO -->
@@ -639,21 +642,21 @@ footer ul a:hover{color:#fff;text-decoration:underline}
       </div>
       <div class="marquee" aria-label="Student certificates, scrolling">
       <div class="marquee-track cert-track" id="certGrid">
-        <button class="cert" type="button" data-cert="0" aria-label="View certificate 1 in full size"><img src="assets/certs/cert-1.jpg" alt="SDA Academy certificate of completion 1" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="1" aria-label="View certificate 2 in full size"><img src="assets/certs/cert-2.jpg" alt="SDA Academy certificate of completion 2" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="2" aria-label="View certificate 3 in full size"><img src="assets/certs/cert-3.jpg" alt="SDA Academy certificate of completion 3" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="3" aria-label="View certificate 4 in full size"><img src="assets/certs/cert-4.jpg" alt="SDA Academy certificate of completion 4" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="4" aria-label="View certificate 5 in full size"><img src="assets/certs/cert-5.jpg" alt="SDA Academy certificate of completion 5" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="5" aria-label="View certificate 6 in full size"><img src="assets/certs/cert-6.jpg" alt="SDA Academy certificate of completion 6" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="6" aria-label="View certificate 7 in full size"><img src="assets/certs/cert-7.jpg" alt="SDA Academy certificate of completion 7" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="7" aria-label="View certificate 8 in full size"><img src="assets/certs/cert-8.jpg" alt="SDA Academy certificate of completion 8" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="8" aria-label="View certificate 9 in full size"><img src="assets/certs/cert-9.jpg" alt="SDA Academy certificate of completion 9" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="9" aria-label="View certificate 10 in full size"><img src="assets/certs/cert-10.jpg" alt="SDA Academy certificate of completion 10" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="10" aria-label="View certificate 11 in full size"><img src="assets/certs/cert-11.jpg" alt="SDA Academy certificate of completion 11" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="11" aria-label="View certificate 12 in full size"><img src="assets/certs/cert-12.jpg" alt="SDA Academy certificate of completion 12" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="12" aria-label="View certificate 13 in full size"><img src="assets/certs/cert-13.jpg" alt="SDA Academy certificate of completion 13" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="13" aria-label="View certificate 14 in full size"><img src="assets/certs/cert-14.jpg" alt="SDA Academy certificate of completion 14" decoding="async" width="1000" height="707"  loading="lazy"/></button>
-        <button class="cert" type="button" data-cert="14" aria-label="View certificate 15 in full size"><img src="assets/certs/cert-15.jpg" alt="SDA Academy certificate of completion 15" decoding="async" width="1000" height="707"  loading="lazy"/></button>
+        <button class="cert" type="button" data-cert="0" aria-label="View certificate 1 in full size"><img src="assets/certs-thumb/cert-1.jpg" alt="SDA Academy certificate of completion 1" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="1" aria-label="View certificate 2 in full size"><img src="assets/certs-thumb/cert-2.jpg" alt="SDA Academy certificate of completion 2" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="2" aria-label="View certificate 3 in full size"><img src="assets/certs-thumb/cert-3.jpg" alt="SDA Academy certificate of completion 3" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="3" aria-label="View certificate 4 in full size"><img src="assets/certs-thumb/cert-4.jpg" alt="SDA Academy certificate of completion 4" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="4" aria-label="View certificate 5 in full size"><img src="assets/certs-thumb/cert-5.jpg" alt="SDA Academy certificate of completion 5" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="5" aria-label="View certificate 6 in full size"><img src="assets/certs-thumb/cert-6.jpg" alt="SDA Academy certificate of completion 6" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="6" aria-label="View certificate 7 in full size"><img src="assets/certs-thumb/cert-7.jpg" alt="SDA Academy certificate of completion 7" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="7" aria-label="View certificate 8 in full size"><img src="assets/certs-thumb/cert-8.jpg" alt="SDA Academy certificate of completion 8" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="8" aria-label="View certificate 9 in full size"><img src="assets/certs-thumb/cert-9.jpg" alt="SDA Academy certificate of completion 9" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="9" aria-label="View certificate 10 in full size"><img src="assets/certs-thumb/cert-10.jpg" alt="SDA Academy certificate of completion 10" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="10" aria-label="View certificate 11 in full size"><img src="assets/certs-thumb/cert-11.jpg" alt="SDA Academy certificate of completion 11" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="11" aria-label="View certificate 12 in full size"><img src="assets/certs-thumb/cert-12.jpg" alt="SDA Academy certificate of completion 12" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="12" aria-label="View certificate 13 in full size"><img src="assets/certs-thumb/cert-13.jpg" alt="SDA Academy certificate of completion 13" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="13" aria-label="View certificate 14 in full size"><img src="assets/certs-thumb/cert-14.jpg" alt="SDA Academy certificate of completion 14" decoding="async" width="580" height="410"/></button>
+        <button class="cert" type="button" data-cert="14" aria-label="View certificate 15 in full size"><img src="assets/certs-thumb/cert-15.jpg" alt="SDA Academy certificate of completion 15" decoding="async" width="580" height="410"/></button>
       </div>
       </div>
 
@@ -788,14 +791,14 @@ footer ul a:hover{color:#fff;text-decoration:underline}
     </select>
   </div>
   <p style="margin:0;padding:0 14px 9px;background:var(--card);color:var(--muted);font-size:13px;font-weight:700">Ask in English, Urdu or Roman Urdu — type your question below.</p>
-  <div class="quick" id="quickRow" role="group" aria-label="Quick questions">
+  <details class="quickwrap"><summary>Quick questions ▾</summary><div class="quick" id="quickRow" role="group" aria-label="Quick questions">
     <button type="button" data-q="courses">Course details</button>
     <button type="button" data-q="timings">Class timings</button>
     <button type="button" data-q="certificate">Certificate</button>
     <button type="button" data-q="enroll">How to enroll</button>
     <button type="button" data-q="mode">Live or recorded?</button>
     <button type="button" data-q="fees">Course fees</button>
-  </div>
+  </div></details>
   <div class="chat-body" id="chatBody" aria-live="polite"></div>
   <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
   <form class="chat-form" id="chatForm">
@@ -1031,7 +1034,7 @@ en:{
  certificate:"Yes, you will receive a certificate on completing your course.",
  enroll:"To enroll, please fill the short form below. We will confirm your class details on WhatsApp.",
  mode:"Live Online, Recorded with Support, or both — please choose in the enrollment form.",
- fees:"Course fee: Rs 1,000 for 30 days.",
+ fees:"Course fee (30 days): 1 course Rs 1,000 • 2 courses together Rs 1,800 • all 3 courses Rs 2,500.",
  canva:"Canva AI + ChatGPT — 30 days, Rs 1,000. Design, AI tools and social media posts, with practical projects.",
  meta:"Digital Marketing – Meta Ads — 30 days, Rs 1,000. Facebook and Instagram ads, targeting, budget and lead generation.",
  english:"English Spoken Course — 30 days, Rs 1,000. Grammar, vocabulary, speaking practice and confidence.",
@@ -1048,7 +1051,7 @@ ur:{
  certificate:"جی ہاں، course مکمل کرنے پر آپ کو سرٹیفکیٹ ملے گا۔",
  enroll:"داخلے کے لیے نیچے دیا گیا مختصر فارم بھریں۔ ہم WhatsApp پر آپ کی کلاس کی تفصیل کی تصدیق کریں گے۔",
  mode:"Live Online، معاونت کے ساتھ Recorded، یا دونوں — داخلہ فارم میں منتخب کریں۔",
- fees:"Course کی فیس: 30 دن کے لیے Rs 1,000۔",
+ fees:"Course فیس (30 دن): 1 course Rs 1,000 • 2 courses ایک ساتھ Rs 1,800 • تینوں courses Rs 2,500۔",
  canva:"Canva AI + ChatGPT — 30 دن، Rs 1,000۔ ڈیزائن، AI tools اور سوشل میڈیا پوسٹس، عملی کام کے ساتھ۔",
  meta:"Digital Marketing – Meta Ads — 30 دن، Rs 1,000۔ Facebook اور Instagram اشتہارات، targeting، بجٹ اور lead generation۔",
  english:"English Spoken Course — 30 دن، Rs 1,000۔ Grammar، الفاظ، بولنے کی مشق اور اعتماد۔",
@@ -1065,7 +1068,7 @@ roman:{
  certificate:"Ji haan, course complete karne par aap ko certificate milega.",
  enroll:"Enrollment ke liye neeche diya gaya short form bharen. Hum WhatsApp par aap ki class details confirm karenge.",
  mode:"Live Online, Recorded with Support, ya dono — enrollment form mein select karen.",
- fees:"Course fee: 30 din ke liye Rs 1,000.",
+ fees:"Course fee (30 din): 1 course Rs 1,000 • 2 courses ek saath Rs 1,800 • teeno courses Rs 2,500.",
  canva:"Canva AI + ChatGPT — 30 din, Rs 1,000. Design, AI tools aur social media posts, practical kaam ke saath.",
  meta:"Digital Marketing – Meta Ads — 30 din, Rs 1,000. Facebook aur Instagram ads, targeting, budget aur lead generation.",
  english:"English Spoken Course — 30 din, Rs 1,000. Grammar, vocabulary, speaking practice aur confidence.",
