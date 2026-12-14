@@ -19,7 +19,10 @@ h1{text-align:center;font-size:34px;margin:38px 0 8px;color:#ffe9a3}
 .price b{display:block;font-size:26px;color:#ffe9a3;margin-top:4px}
 .pay{background:#fff8e1;border:2px dashed #f7c948;border-radius:16px;padding:16px 18px;margin-bottom:18px;line-height:1.65}
 .pay b{color:#07275a}
-.card{background:#fff;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.32);padding:26px 24px}
+.card{background:#fff;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.32);padding:30px 26px;border-top:6px solid #f7c948}
+.sec{font-weight:800;color:#07275a;font-size:17px;margin:22px 0 12px;padding-bottom:8px;border-bottom:2px solid #f7c948}
+.sec:first-child{margin-top:0}
+.copybtn{background:#07275a;color:#ffe9a3;border:0;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer;font:inherit;font-size:14px;margin-left:8px}
 .two{display:grid;gap:14px}
 @media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
 .field{margin-bottom:14px}
@@ -54,7 +57,7 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">SDA ACADEMY</div><a class="home" href="./">Home</a></div>
+  <div class="top"><div class="brand"><img src="assets/logo.png" alt="SDA Academy logo" style="height:48px;vertical-align:middle;border-radius:10px;margin-right:10px">SDA ACADEMY</div><a class="home" href="./">Home</a></div>
   <h1>Certificate Registration</h1>
   <p class="sub">Course complete karne ke baad apne certificate ke liye yahan apply karein.<br>Apply for your certificate after completing your course.</p>
 
@@ -65,17 +68,19 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
 
   <div class="pay">
     <b>Payment (JazzCash):</b> Sobia — <b>0304 4927119</b><br>
-    Pehle JazzCash par payment karein, phir neeche form bhar kar payment ka <b>screenshot upload</b> karein.
+    Pehle JazzCash par payment karein, phir neeche form bhar kar payment ka <b>screenshot upload</b> karein. <button type="button" class="copybtn" id="copyNum">Number Copy Karein</button>
   </div>
 
   <div class="card">
     <form id="certForm" novalidate>
+      <div class="sec">1. Student Details</div>
       <div class="two">
         <div class="field"><label for="fullName">Full Name *</label><input id="fullName" required autocomplete="name"></div>
         <div class="field"><label for="fatherName">Father's Name *</label><input id="fatherName" required></div>
         <div class="field"><label for="whatsapp">WhatsApp Number *</label><input id="whatsapp" required inputmode="tel" placeholder="03XX XXXXXXX"></div>
         <div class="field"><label for="email">Email Address *</label><input id="email" type="email" required autocomplete="email"></div>
       </div>
+      <div class="sec">2. Course &amp; Certificate</div>
       <div class="field"><label>Course * <span class="opt">(2–3 certificates ke liye zyada courses bhi select kar sakte hain)</span></label>
         <div class="checks">
           <label><input type="checkbox" class="course" value="Canva AI + ChatGPT"> Canva AI + ChatGPT</label>
@@ -97,6 +102,7 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
       </div>
       <div class="totalbox">Total Amount: <b id="totalAmt">Rs 0</b> <span id="totalNote" style="font-size:14px"></span></div>
       <div class="field"><label for="address">Home Address <span class="opt">(hard copy delivery ke liye)</span></label><textarea id="address" placeholder="Complete address with city"></textarea></div>
+      <div class="sec">3. Payment Screenshot</div>
       <div class="field upload">
         <label for="screenshot">Payment Screenshot Upload Karein *</label>
         <input id="screenshot" type="file" accept="image/*" required>
@@ -150,6 +156,7 @@ function updateTotal() {
 document.querySelectorAll('.course').forEach(function(c){c.addEventListener('change', updateTotal);});
 updateTotal();
 
+document.getElementById('copyNum').addEventListener('click',function(){var b=this;navigator.clipboard&&navigator.clipboard.writeText('03044927119');b.textContent='Copy Ho Gaya ✓';setTimeout(function(){b.textContent='Number Copy Karein';},2000);});
 document.getElementById('screenshot').addEventListener('change', function () {
   var f = this.files[0], img = document.getElementById('shotPreview');
   if (f) { img.src = URL.createObjectURL(f); img.style.display = 'block'; }
