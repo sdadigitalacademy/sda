@@ -128,6 +128,10 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(247,201,72,.25
 .copybtn{width:auto;background:#07275a;color:#ffe9a3;padding:8px 16px;font-size:14px;margin-top:8px}
 .upload{border:2px dashed #f7c948;background:#fff8e1;border-radius:16px;padding:18px;text-align:center}
 .upload img{max-width:100%;max-height:220px;border-radius:12px;margin-top:12px;display:none}
+.prices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 0 20px}
+.price{background:rgba(255,255,255,.08);border:1px solid rgba(247,201,72,.55);border-radius:16px;padding:14px 8px;text-align:center;color:#c7d6f2;font-size:13.5px;font-weight:700;line-height:1.5}
+.price b{display:block;color:#ffe9a3;font-size:20px}
+@media(max-width:520px){.price b{font-size:16px}}
 </style>
 
 <!-- SEO -->
@@ -153,7 +157,8 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(247,201,72,.25
   <h1>Enroll Now</h1>
   <p class="batch" id="batchLine">Admissions open — all three courses start together.</p>
   <p class="sub">Fill in your details — they are saved with SDA Academy and your enrollment message opens in WhatsApp for you to review and send. It takes less than two minutes.</p>
-  <div class="trust"><span>✓ 30 Days Course</span><span>✓ 1 Course Rs 1,000</span><span>✓ 2 Courses Rs 1,800</span><span>✓ 3 Courses Rs 2,500</span><span>✓ Certificate Included</span></div>
+  <div class="trust"><span>✓ 30 Days Course</span></div>
+  <div class="prices"><div class="price">1 Course<b>Rs 1,000</b></div><div class="price">2 Courses<b>Rs 1,800</b></div><div class="price">3 Courses<b>Rs 2,500</b></div></div>
   <form class="card" id="enrollForm" novalidate>
     <div class="sec">1. Student Details</div>
     <div class="two">
@@ -212,7 +217,7 @@ function batchInfo(){
   return {next:9+months, startText:"3 "+names[start.getMonth()]+" "+start.getFullYear()};
 }
 document.getElementById("fBatch").value="Batch "+batchInfo().next+" (classes start "+batchInfo().startText+")";
-document.getElementById("batchLine").textContent="Batch "+batchInfo().next+" admissions are open — classes start "+batchInfo().startText+". All three courses start together. Fee: Rs 1,000 • 30 Days • Certificate included";
+document.getElementById("batchLine").textContent="Batch "+batchInfo().next+" admissions are open — classes start "+batchInfo().startText+". All three courses start together. 30 Days";
 (function(){
   var c=new URLSearchParams(location.search).get("course");
   var map={canva:"Canva AI + ChatGPT – 30 Days","meta-ads":"Digital Marketing – Meta Ads – 30 Days",english:"English Spoken Course – 30 Days"};
