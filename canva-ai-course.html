@@ -195,7 +195,7 @@ h2{display:block;width:fit-content;max-width:96vw;margin:18px auto;background:li
  var months=(start.getFullYear()-base.getFullYear())*12+(start.getMonth()-base.getMonth());
  var batch=9+months;
  var names=["January","February","March","April","May","June","July","August","September","October","November","December"];
- document.getElementById("batchLine").textContent="Batch "+batch+" admissions open — classes start 3 "+names[start.getMonth()]+" "+start.getFullYear()+".";
+ document.getElementById("batchLine").innerHTML="Batch "+batch+" admissions open<br>Classes start 3 "+names[start.getMonth()]+" "+start.getFullYear();
 })();
 </script>
 </body>
