@@ -438,6 +438,15 @@ nav.links a{white-space:nowrap}
 #certs-h{position:relative}
 #certs-h::after{content:""!important;display:block!important;position:absolute;left:50%;transform:translateX(-50%);bottom:-14px;width:72px;height:5px;border-radius:99px;background:linear-gradient(90deg,#f7c948,#e0a800)}
 #certs-h::after{content:none!important;display:none!important}
+#faq-h{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d3f83,#07275a);color:#ffe9a3;border:1px solid #f7c948;border-radius:999px;padding:9px 20px;white-space:nowrap;font-size:clamp(14px,4vw,24px);max-width:96vw;box-sizing:border-box}
+#faq-h::after{content:none!important;display:none!important}
+#join-h{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d3f83,#07275a);color:#ffe9a3;border:1px solid #f7c948;border-radius:999px;padding:10px 22px;white-space:nowrap;font-size:clamp(14px,4vw,25px);max-width:96vw;box-sizing:border-box}
+#join-h::after{content:none!important;display:none!important}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:linear-gradient(160deg,#ffffff,#eef4ff);border:1px solid #b9d2f5;border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 14px 34px rgba(7,39,90,.14);display:flex;flex-direction:column;align-items:center;gap:10px}
+.step h3{color:#07275a}
+.step p{color:#334155;line-height:1.65}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
 </style>
 
 <!-- SEO -->
