@@ -82,6 +82,7 @@ h2,h3{text-align:center}ul{text-align:left;line-height:1.7}.card{box-sizing:bord
 h1{display:block!important;width:fit-content!important;margin-left:auto!important;margin-right:auto!important;text-align:center!important}
 .actions{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;justify-content:center!important}
 .actions .btn{white-space:nowrap!important;font-size:clamp(10px,2.8vw,14px)!important;padding:10px 8px!important}
+.batch{display:block;width:fit-content;margin:14px auto;background:rgba(255,255,255,.12);border:1px solid rgba(247,201,72,.6);border-radius:16px;padding:12px 22px;color:#fff;text-align:center;line-height:1.6}
 </style>
 
 <!-- SEO -->
@@ -223,7 +224,7 @@ h1{display:block!important;width:fit-content!important;margin-left:auto!importan
   var months=(start.getFullYear()-base.getFullYear())*12+(start.getMonth()-base.getMonth());
   var batch=9+months;
   var monthsNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  document.getElementById("batchLine").textContent="Batch "+batch+" admissions open — classes start 3 "+monthsNames[start.getMonth()]+" "+start.getFullYear()+". All three courses start together.";
+  document.getElementById("batchLine").innerHTML="Batch "+batch+" admissions open<br>Classes start 3 "+monthsNames[start.getMonth()]+" "+start.getFullYear()+"<br>All three courses start together";
 })();
 </script>
 </body>
