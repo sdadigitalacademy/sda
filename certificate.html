@@ -151,6 +151,9 @@ h1{letter-spacing:.01em}
 .chat{position:fixed}
 @media (prefers-reduced-motion: reduce){.call-wave i,.mic-btn.listening,.call-mic-btn.listening{animation:none}}
 @media (max-width:600px){
+.quickwrap{background:var(--card,#fff);border-bottom:1px solid var(--line,#d8e2f2);padding:6px 12px}
+.quickwrap summary{cursor:pointer;font-weight:800;color:#07275a;font-size:13.5px;list-style:none}
+.quickwrap summary::-webkit-details-marker{display:none}
 </style>
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sdadigitalacademy.github.io/sda/certificate.html">
@@ -349,14 +352,14 @@ document.getElementById('certForm').addEventListener('submit', function (e) {
     </select>
   </div>
   <p style="margin:0;padding:0 14px 9px;background:var(--card);color:var(--muted);font-size:13px;font-weight:700">Ask in English, Urdu or Roman Urdu — type your question below.</p>
-  <div class="quick" id="quickRow" role="group" aria-label="Quick questions">
+  <details class="quickwrap"><summary>Quick questions ▾</summary><div class="quick" id="quickRow" role="group" aria-label="Quick questions">
     <button type="button" data-q="courses">Course details</button>
     <button type="button" data-q="timings">Class timings</button>
     <button type="button" data-q="certificate">Certificate</button>
     <button type="button" data-q="enroll">How to enroll</button>
     <button type="button" data-q="mode">Live or recorded?</button>
     <button type="button" data-q="fees">Course fees</button>
-  </div>
+  </div></details>
   <div class="chat-body" id="chatBody" aria-live="polite"></div>
   <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
   <form class="chat-form" id="chatForm">
@@ -399,7 +402,7 @@ en:{
  certificate:"Yes, you will receive a certificate on completing your course.",
  enroll:"To enroll, please fill the short form below. We will confirm your class details on WhatsApp.",
  mode:"Live Online, Recorded with Support, or both — please choose in the enrollment form.",
- fees:"Course fee: Rs 1,000 for 30 days.",
+ fees:"Course fee (30 days): 1 course Rs 1,000 • 2 courses together Rs 1,800 • all 3 courses Rs 2,500.",
  canva:"Canva AI + ChatGPT — 30 days, Rs 1,000. Design, AI tools and social media posts, with practical projects.",
  meta:"Digital Marketing – Meta Ads — 30 days, Rs 1,000. Facebook and Instagram ads, targeting, budget and lead generation.",
  english:"English Spoken Course — 30 days, Rs 1,000. Grammar, vocabulary, speaking practice and confidence.",
@@ -416,7 +419,7 @@ ur:{
  certificate:"جی ہاں، course مکمل کرنے پر آپ کو سرٹیفکیٹ ملے گا۔",
  enroll:"داخلے کے لیے نیچے دیا گیا مختصر فارم بھریں۔ ہم WhatsApp پر آپ کی کلاس کی تفصیل کی تصدیق کریں گے۔",
  mode:"Live Online، معاونت کے ساتھ Recorded، یا دونوں — داخلہ فارم میں منتخب کریں۔",
- fees:"Course کی فیس: 30 دن کے لیے Rs 1,000۔",
+ fees:"Course فیس (30 دن): 1 course Rs 1,000 • 2 courses ایک ساتھ Rs 1,800 • تینوں courses Rs 2,500۔",
  canva:"Canva AI + ChatGPT — 30 دن، Rs 1,000۔ ڈیزائن، AI tools اور سوشل میڈیا پوسٹس، عملی کام کے ساتھ۔",
  meta:"Digital Marketing – Meta Ads — 30 دن، Rs 1,000۔ Facebook اور Instagram اشتہارات، targeting، بجٹ اور lead generation۔",
  english:"English Spoken Course — 30 دن، Rs 1,000۔ Grammar، الفاظ، بولنے کی مشق اور اعتماد۔",
@@ -433,7 +436,7 @@ roman:{
  certificate:"Ji haan, course complete karne par aap ko certificate milega.",
  enroll:"Enrollment ke liye neeche diya gaya short form bharen. Hum WhatsApp par aap ki class details confirm karenge.",
  mode:"Live Online, Recorded with Support, ya dono — enrollment form mein select karen.",
- fees:"Course fee: 30 din ke liye Rs 1,000.",
+ fees:"Course fee (30 din): 1 course Rs 1,000 • 2 courses ek saath Rs 1,800 • teeno courses Rs 2,500.",
  canva:"Canva AI + ChatGPT — 30 din, Rs 1,000. Design, AI tools aur social media posts, practical kaam ke saath.",
  meta:"Digital Marketing – Meta Ads — 30 din, Rs 1,000. Facebook aur Instagram ads, targeting, budget aur lead generation.",
  english:"English Spoken Course — 30 din, Rs 1,000. Grammar, vocabulary, speaking practice aur confidence.",

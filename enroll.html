@@ -115,6 +115,19 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(247,201,72,.25
 .chat{position:fixed}
 @media (prefers-reduced-motion: reduce){.call-wave i,.mic-btn.listening,.call-mic-btn.listening{animation:none}}
 @media (max-width:600px){
+.quickwrap{background:var(--card,#fff);border-bottom:1px solid var(--line,#d8e2f2);padding:6px 12px}
+.quickwrap summary{cursor:pointer;font-weight:800;color:#07275a;font-size:13.5px;list-style:none}
+.quickwrap summary::-webkit-details-marker{display:none}
+.checks{display:grid;gap:10px}
+.checks label{display:flex;align-items:center;gap:10px;background:#fbfdff;border:2px solid #d8e2f2;border-radius:14px;padding:13px 15px;cursor:pointer;font-size:15px}
+.checks label:has(input:checked){border-color:#f7c948;background:#fff8e1}
+.checks input{width:20px;height:20px;accent-color:#07275a;flex:none}
+.total{background:#07275a;color:#ffe9a3;border:2px dashed #f7c948;border-radius:16px;padding:16px;text-align:center;font-weight:800;font-size:19px;margin:6px 0 16px}
+.total small{display:block;color:#c7d6f2;font-size:13.5px;margin-top:4px}
+.pay{background:#fff8e1;border:2px dashed #f7c948;border-radius:16px;padding:16px 18px;line-height:1.65}
+.copybtn{width:auto;background:#07275a;color:#ffe9a3;padding:8px 16px;font-size:14px;margin-top:8px}
+.upload{border:2px dashed #f7c948;background:#fff8e1;border-radius:16px;padding:18px;text-align:center}
+.upload img{max-width:100%;max-height:220px;border-radius:12px;margin-top:12px;display:none}
 </style>
 
 <!-- SEO -->
@@ -140,7 +153,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(247,201,72,.25
   <h1>Enroll Now</h1>
   <p class="batch" id="batchLine">Admissions open — all three courses start together.</p>
   <p class="sub">Fill in your details — they are saved with SDA Academy and your enrollment message opens in WhatsApp for you to review and send. It takes less than two minutes.</p>
-  <div class="trust"><span>✓ 30 Days Course</span><span>✓ Fee Rs 1,000</span><span>✓ Certificate Included</span></div>
+  <div class="trust"><span>✓ 30 Days Course</span><span>✓ 1 Course Rs 1,000</span><span>✓ 2 Courses Rs 1,800</span><span>✓ 3 Courses Rs 2,500</span><span>✓ Certificate Included</span></div>
   <form class="card" id="enrollForm" novalidate>
     <div class="sec">1. Student Details</div>
     <div class="two">
@@ -149,8 +162,12 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(247,201,72,.25
     </div>
     <div class="two">
       <div class="field"><label for="fCity">🏙️ City *</label><input id="fCity" type="text" autocomplete="address-level2" placeholder="e.g. Lahore"><div class="err" data-err="fCity"></div></div>
-      <div class="field"><label for="fCourse">📚 Choose Your Course *</label>
-        <select id="fCourse"><option value="">Choose a course…</option><option>Canva AI + ChatGPT – 30 Days</option><option>Digital Marketing – Meta Ads – 30 Days</option><option>English Spoken Course – 30 Days</option></select>
+      <div class="field"><label>📚 Choose Your Course(s) *</label>
+        <div class="checks">
+          <label><input type="checkbox" class="course" value="Canva AI + ChatGPT – 30 Days"> Canva AI + ChatGPT – 30 Days</label>
+          <label><input type="checkbox" class="course" value="Digital Marketing – Meta Ads – 30 Days"> Digital Marketing – Meta Ads – 30 Days</label>
+          <label><input type="checkbox" class="course" value="English Spoken Course – 30 Days"> English Spoken Course – 30 Days</label>
+        </div>
         <div class="err" data-err="fCourse"></div></div>
     </div>
     <div class="sec">2. Course &amp; Batch</div>
@@ -158,6 +175,14 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(247,201,72,.25
     <div class="field"><label for="fMode">💻 Learning Preference *</label>
       <select id="fMode"><option value="">Choose preference…</option><option>Live Online Classes</option><option>Recorded Lectures with Support</option><option>Both Live and Recorded</option></select>
       <div class="err" data-err="fMode"></div></div>
+    <div class="total" id="feeTotal">Total Fee: Rs 0<small>1 course Rs 1,000 • 2 courses Rs 1,800 • 3 courses Rs 2,500</small></div>
+    <div class="sec">3. Payment</div>
+    <div class="field"><label>💳 JazzCash Payment Number</label>
+      <div class="pay"><b>Sobia — 0304 4927119</b><br>Pehle is number par JazzCash payment karein, phir neeche screenshot upload karein.<br><button type="button" class="copybtn" id="copyNum">Number Copy Karein</button></div>
+    </div>
+    <div class="field"><label for="fShot">🧾 Payment Screenshot Upload Karein *</label>
+      <div class="upload"><input id="fShot" type="file" accept="image/*"><div class="err" data-err="fShot"></div><img id="shotPreview" alt="Payment screenshot preview"></div>
+    </div>
     <details>
       <summary>Add more details (optional) — father's name, email, experience…</summary>
       <div class="two" style="margin-top:12px">
@@ -191,8 +216,15 @@ document.getElementById("batchLine").textContent="Batch "+batchInfo().next+" adm
 (function(){
   var c=new URLSearchParams(location.search).get("course");
   var map={canva:"Canva AI + ChatGPT – 30 Days","meta-ads":"Digital Marketing – Meta Ads – 30 Days",english:"English Spoken Course – 30 Days"};
-  if(map[c]) document.getElementById("fCourse").value=map[c];
+  if(map[c]) document.querySelectorAll(".course").forEach(function(b){ if(b.value===map[c]) b.checked=true; });
+  updateFee();
 })();
+function selectedCourses(){return Array.prototype.slice.call(document.querySelectorAll(".course:checked")).map(function(b){return b.value;});}
+function feeFor(n){return n===1?1000:n===2?1800:n===3?2500:0;}
+function updateFee(){var n=selectedCourses().length;document.getElementById("feeTotal").innerHTML="Total Fee: Rs "+feeFor(n).toLocaleString("en-PK")+"<small>1 course Rs 1,000 \u2022 2 courses Rs 1,800 \u2022 3 courses Rs 2,500</small>";}
+document.querySelectorAll(".course").forEach(function(b){b.addEventListener("change",updateFee);});
+document.getElementById("copyNum").addEventListener("click",function(){navigator.clipboard&&navigator.clipboard.writeText("03044927119");this.textContent="Number Copy Ho Gaya \u2713";});
+document.getElementById("fShot").addEventListener("change",function(){var f=this.files[0],img=document.getElementById("shotPreview");if(f){img.src=URL.createObjectURL(f);img.style.display="block";}});
 document.getElementById("enrollForm").addEventListener("submit",function(ev){
   ev.preventDefault();
   var ok=true, firstBad=null;
@@ -206,7 +238,12 @@ document.getElementById("enrollForm").addEventListener("submit",function(ev){
   check("fName",function(v){return v.length>=3;},"Please enter your full name.");
   check("fPhone",function(v){return /^(\+?92|0)?3\d{9}$/.test(v.replace(/[\s-]/g,""));},"Enter a valid Pakistani WhatsApp number, e.g. 03XX XXXXXXX.");
   check("fCity",function(v){return !!v;},"Please enter your city.");
-  check("fCourse",function(v){return !!v;},"Please choose a course.");
+  var courses=selectedCourses(), fee=feeFor(courses.length);
+  document.querySelector('[data-err="fCourse"]').textContent=courses.length?"":"Please choose at least one course.";
+  if(!courses.length) ok=false;
+  var shot=document.getElementById("fShot");
+  document.querySelector('[data-err="fShot"]').textContent=shot.files.length?"":"Please select your payment screenshot.";
+  if(!shot.files.length) ok=false;
   check("fMode",function(v){return !!v;},"Please choose live online or recorded.");
   check("fEmail",function(v){return !v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);},"That email doesn't look right — check it or leave it empty.");
   var status=document.getElementById("formStatus");
@@ -218,7 +255,7 @@ document.getElementById("enrollForm").addEventListener("submit",function(ev){
     "*WhatsApp:* "+g("fPhone")+"\n"+
     "*Email:* "+g("fEmail")+"\n"+
     "*City:* "+g("fCity")+"\n"+
-    "*Course:* "+g("fCourse")+"\n"+
+    "*Course(s):* "+courses.join(", ")+"\n"+"*Total Fee:* Rs "+fee.toLocaleString("en-PK")+"\n"+
     "*Batch:* "+g("fBatch")+"\n"+
     "*Learning Preference:* "+g("fMode")+"\n"+
     "*Previous Experience:* "+g("fExp")+"\n"+
@@ -229,12 +266,20 @@ document.getElementById("enrollForm").addEventListener("submit",function(ev){
     lead.append("entry.421319627",g("fName"));
     lead.append("entry.1876761174",g("fPhone"));
     lead.append("entry.913304975",g("fCity"));
-    lead.append("entry.1856886041",g("fCourse"));
+    lead.append("entry.1856886041",courses.join(", ")+" | Total Fee: Rs "+fee);
     lead.append("entry.420419389",g("fMode")==="Both Live and Recorded"?"Live Online Classes":g("fMode"));
     lead.append("entry.574895042",g("fBatch"));
     fetch("https://docs.google.com/forms/d/e/1FAIpQLSeIsLRIjYps_MJdzJlXvCF6Q1fywZkp7cb5du1Xn-eSrN4Khw/formResponse",{method:"POST",mode:"no-cors",keepalive:true,body:lead}).catch(function(){});
   }catch(e){}
-  status.innerHTML='Your details have been saved with SDA Academy. Opening WhatsApp… if it doesn\'t open, <a href="'+url+'" target="_blank" rel="noopener noreferrer">tap here</a>. Then press Send in WhatsApp to complete your enrollment.';
+  var formUrl="https://docs.google.com/forms/d/e/1FAIpQLSeIsLRIjYps_MJdzJlXvCF6Q1fywZkp7cb5du1Xn-eSrN4Khw/viewform?usp=pp_url"
+    +"&entry.421319627="+encodeURIComponent(g("fName"))
+    +"&entry.1876761174="+encodeURIComponent(g("fPhone"))
+    +"&entry.913304975="+encodeURIComponent(g("fCity"))
+    +"&entry.1856886041="+encodeURIComponent(courses.join(", ")+" | Total Fee: Rs "+fee)
+    +"&entry.420419389="+encodeURIComponent(g("fMode")==="Both Live and Recorded"?"Live Online Classes":g("fMode"))
+    +"&entry.574895042="+encodeURIComponent(g("fBatch"));
+  window.open(formUrl,"_blank","noopener");
+  status.innerHTML='Your details have been saved with SDA Academy. Opening WhatsApp… if it doesn\'t open, <a href="'+url+'" target="_blank" rel="noopener noreferrer">tap here</a>. Upload the same payment screenshot in the form that opened and press Submit there, then press Send in WhatsApp.';
   window.open(url,"_blank","noopener");
 });
 </script>
@@ -265,14 +310,14 @@ document.getElementById("enrollForm").addEventListener("submit",function(ev){
     </select>
   </div>
   <p style="margin:0;padding:0 14px 9px;background:var(--card);color:var(--muted);font-size:13px;font-weight:700">Ask in English, Urdu or Roman Urdu — type your question below.</p>
-  <div class="quick" id="quickRow" role="group" aria-label="Quick questions">
+  <details class="quickwrap"><summary>Quick questions ▾</summary><div class="quick" id="quickRow" role="group" aria-label="Quick questions">
     <button type="button" data-q="courses">Course details</button>
     <button type="button" data-q="timings">Class timings</button>
     <button type="button" data-q="certificate">Certificate</button>
     <button type="button" data-q="enroll">How to enroll</button>
     <button type="button" data-q="mode">Live or recorded?</button>
     <button type="button" data-q="fees">Course fees</button>
-  </div>
+  </div></details>
   <div class="chat-body" id="chatBody" aria-live="polite"></div>
   <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
   <form class="chat-form" id="chatForm">
@@ -315,7 +360,7 @@ en:{
  certificate:"Yes, you will receive a certificate on completing your course.",
  enroll:"To enroll, please fill the short form below. We will confirm your class details on WhatsApp.",
  mode:"Live Online, Recorded with Support, or both — please choose in the enrollment form.",
- fees:"Course fee: Rs 1,000 for 30 days.",
+ fees:"Course fee (30 days): 1 course Rs 1,000 • 2 courses together Rs 1,800 • all 3 courses Rs 2,500.",
  canva:"Canva AI + ChatGPT — 30 days, Rs 1,000. Design, AI tools and social media posts, with practical projects.",
  meta:"Digital Marketing – Meta Ads — 30 days, Rs 1,000. Facebook and Instagram ads, targeting, budget and lead generation.",
  english:"English Spoken Course — 30 days, Rs 1,000. Grammar, vocabulary, speaking practice and confidence.",
@@ -332,7 +377,7 @@ ur:{
  certificate:"جی ہاں، course مکمل کرنے پر آپ کو سرٹیفکیٹ ملے گا۔",
  enroll:"داخلے کے لیے نیچے دیا گیا مختصر فارم بھریں۔ ہم WhatsApp پر آپ کی کلاس کی تفصیل کی تصدیق کریں گے۔",
  mode:"Live Online، معاونت کے ساتھ Recorded، یا دونوں — داخلہ فارم میں منتخب کریں۔",
- fees:"Course کی فیس: 30 دن کے لیے Rs 1,000۔",
+ fees:"Course فیس (30 دن): 1 course Rs 1,000 • 2 courses ایک ساتھ Rs 1,800 • تینوں courses Rs 2,500۔",
  canva:"Canva AI + ChatGPT — 30 دن، Rs 1,000۔ ڈیزائن، AI tools اور سوشل میڈیا پوسٹس، عملی کام کے ساتھ۔",
  meta:"Digital Marketing – Meta Ads — 30 دن، Rs 1,000۔ Facebook اور Instagram اشتہارات، targeting، بجٹ اور lead generation۔",
  english:"English Spoken Course — 30 دن، Rs 1,000۔ Grammar، الفاظ، بولنے کی مشق اور اعتماد۔",
@@ -349,7 +394,7 @@ roman:{
  certificate:"Ji haan, course complete karne par aap ko certificate milega.",
  enroll:"Enrollment ke liye neeche diya gaya short form bharen. Hum WhatsApp par aap ki class details confirm karenge.",
  mode:"Live Online, Recorded with Support, ya dono — enrollment form mein select karen.",
- fees:"Course fee: 30 din ke liye Rs 1,000.",
+ fees:"Course fee (30 din): 1 course Rs 1,000 • 2 courses ek saath Rs 1,800 • teeno courses Rs 2,500.",
  canva:"Canva AI + ChatGPT — 30 din, Rs 1,000. Design, AI tools aur social media posts, practical kaam ke saath.",
  meta:"Digital Marketing – Meta Ads — 30 din, Rs 1,000. Facebook aur Instagram ads, targeting, budget aur lead generation.",
  english:"English Spoken Course — 30 din, Rs 1,000. Grammar, vocabulary, speaking practice aur confidence.",
