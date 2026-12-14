@@ -6,16 +6,16 @@
 <title>Certificate Registration – Apply for Your Certificate | SDA Academy</title>
 <meta name="description" content="SDA Academy students: apply for your course certificate. Digital copy Rs 100 per copy, hard copy Rs 1,200 per copy. Pay via JazzCash and upload your payment screenshot.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(247,201,72,.35),transparent 60%),linear-gradient(160deg,#03142e,#07275a 55%,#0b3b7a);color:#16263f;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(160deg,#041a3d,#07275a 55%,#0a3570);color:#16263f;min-height:100vh}
 .wrap{max-width:760px;margin:0 auto;padding:28px 18px 48px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font-weight:800;letter-spacing:.04em;color:#ffe9a3}
 .home{color:#fff;text-decoration:none;border:1px solid rgba(247,201,72,.7);padding:9px 16px;border-radius:999px;font-weight:700}
-h1{text-align:center;font-size:38px;margin:38px 0 8px;color:#ffe9a3;text-shadow:0 3px 18px rgba(247,201,72,.35)}
+h1{text-align:center;font-size:34px;margin:38px 0 8px;color:#ffe9a3}
 .sub{text-align:center;color:#c7d6f2;margin:0 0 24px;font-size:16px;line-height:1.55}
 .prices{display:grid;gap:14px;margin-bottom:18px}
 @media(min-width:640px){.prices{grid-template-columns:1fr 1fr}}
-.price{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(247,201,72,.65);border-radius:20px;padding:22px 18px;text-align:center;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.price{background:rgba(255,255,255,.08);border:1px solid rgba(247,201,72,.55);border-radius:18px;padding:18px;text-align:center;color:#fff}
 .price b{display:block;font-size:26px;color:#ffe9a3;margin-top:4px}
 .pay{background:#fff8e1;border:2px dashed #f7c948;border-radius:16px;padding:16px 18px;margin-bottom:18px;line-height:1.65}
 .pay b{color:#07275a}
@@ -28,6 +28,14 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;b
 textarea{min-height:84px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#f7c948}
 .opt{color:#4d5f7d;font-weight:600}
+.checks{display:grid;gap:8px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:700;border:2px solid #d8e2f2;border-radius:12px;padding:11px 14px;cursor:pointer;margin:0}
+.checks input{width:auto}
+.upload{border:2px dashed #f7c948;background:#fff8e1;border-radius:14px;padding:16px}
+.upload input{border:0;padding:6px 0;background:transparent}
+#shotPreview{max-width:220px;border-radius:12px;margin-top:10px;display:none}
+.totalbox{background:#07275a;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:16px;font-size:18px}
+.totalbox b{color:#ffe9a3;font-size:24px}
 button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948;color:#07275a;border:0;padding:15px;border-radius:999px;cursor:pointer}
 #formStatus{margin-top:14px;font-weight:700;color:#0d7a3e;line-height:1.5}
 .steps{color:#dbe7fb;line-height:1.8;margin:20px 0 0;padding-left:20px}
@@ -46,7 +54,7 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand"><img src="assets/logo.png" alt="SDA Academy logo" style="height:52px;vertical-align:middle;border-radius:12px;margin-right:10px">SDA ACADEMY</div><a class="home" href="./">Home</a></div>
+  <div class="top"><div class="brand">SDA ACADEMY</div><a class="home" href="./">Home</a></div>
   <h1>Certificate Registration</h1>
   <p class="sub">Course complete karne ke baad apne certificate ke liye yahan apply karein.<br>Apply for your certificate after completing your course.</p>
 
@@ -57,41 +65,138 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
 
   <div class="pay">
     <b>Payment (JazzCash):</b> Sobia — <b>0304 4927119</b><br>
-    Pehle JazzCash par payment karein, phir form bhar kar aakhir mein payment ka <b>screenshot upload</b> karein.
+    Pehle JazzCash par payment karein, phir neeche form bhar kar payment ka <b>screenshot upload</b> karein.
   </div>
 
-  <div class="pay" id="batchNote" style="text-align:center;font-weight:700;color:#07275a"></div>
-
-  <div class="pay">
-    <b>Total hisaab:</b>
-    <div class="two" style="margin-top:10px">
-      <div class="field" style="margin:0"><label for="calcType">Certificate Type</label>
-        <select id="calcType"><option value="100">Digital Copy — Rs 100</option><option value="1200">Hard Copy — Rs 1,200</option></select></div>
-      <div class="field" style="margin:0"><label for="calcQty">Kitni copies?</label>
-        <select id="calcQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-    </div>
-    <p style="margin:12px 0 0;font-size:18px">Total: <b id="calcTotal">Rs 100</b> <span class="opt">(form mein bhi copies ki tadaad likhein, aur total payment ka screenshot upload karein)</span></p>
+  <div class="card">
+    <form id="certForm" novalidate>
+      <div class="two">
+        <div class="field"><label for="fullName">Full Name *</label><input id="fullName" required autocomplete="name"></div>
+        <div class="field"><label for="fatherName">Father's Name *</label><input id="fatherName" required></div>
+        <div class="field"><label for="whatsapp">WhatsApp Number *</label><input id="whatsapp" required inputmode="tel" placeholder="03XX XXXXXXX"></div>
+        <div class="field"><label for="email">Email Address *</label><input id="email" type="email" required autocomplete="email"></div>
+      </div>
+      <div class="field"><label>Course * <span class="opt">(2–3 certificates ke liye zyada courses bhi select kar sakte hain)</span></label>
+        <div class="checks">
+          <label><input type="checkbox" class="course" value="Canva AI + ChatGPT"> Canva AI + ChatGPT</label>
+          <label><input type="checkbox" class="course" value="Digital Marketing – Meta Ads"> Digital Marketing – Meta Ads</label>
+          <label><input type="checkbox" class="course" value="English Spoken Course"> English Spoken Course</label>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="batch">Batch *</label><select id="batch" required></select></div>
+        <div class="field"><label for="certType">Certificate Type *</label>
+          <select id="certType" required>
+            <option value="">Select type</option>
+            <option value="Digital Copy — Rs 100 per copy" data-price="100">Digital Copy — Rs 100 per copy</option>
+            <option value="Hard Copy — Rs 1,200 per copy" data-price="1200">Hard Copy — Rs 1,200 per copy</option>
+          </select></div>
+        <div class="field"><label for="copies">Number of Copies *</label>
+          <select id="copies" required><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div class="field"><label for="city">City *</label><input id="city" required></div>
+      </div>
+      <div class="totalbox">Total Amount: <b id="totalAmt">Rs 0</b> <span id="totalNote" style="font-size:14px"></span></div>
+      <div class="field"><label for="address">Home Address <span class="opt">(hard copy delivery ke liye)</span></label><textarea id="address" placeholder="Complete address with city"></textarea></div>
+      <div class="field upload">
+        <label for="screenshot">Payment Screenshot Upload Karein *</label>
+        <input id="screenshot" type="file" accept="image/*" required>
+        <img id="shotPreview" alt="Payment screenshot preview">
+        <div class="opt" style="font-size:14px">JazzCash payment ka screenshot yahan select karein. Submit dabane par form khulega — wahan yehi screenshot upload karke final Submit kar dein.</div>
+      </div>
+      <button type="submit">Submit Certificate Application</button>
+      <p id="formStatus" role="status"></p>
+    </form>
   </div>
-
-  <div class="card" style="padding:10px">
-    <iframe title="SDA Academy Certificate Registration Form" src="https://docs.google.com/forms/d/e/1FAIpQLSd9mJuuJJoDt9v8GUJfS3uVQhJfKTGev13sV5wE8COsCfClOw/viewform?embedded=true" width="100%" height="1450" frameborder="0" marginheight="0" marginwidth="0" style="border:0;border-radius:16px">Loading…</iframe>
-  </div>
-  <p class="foot">Form na khule to <a href="https://docs.google.com/forms/d/e/1FAIpQLSd9mJuuJJoDt9v8GUJfS3uVQhJfKTGev13sV5wE8COsCfClOw/viewform" target="_blank" rel="noopener">yahan click karke form kholein</a></p>
 
   <ol class="steps">
-    <li>JazzCash par payment karein: Sobia — 0304 4927119 (digital Rs 100 / hard copy Rs 1,200, per copy).</li>
-    <li>Neeche form mein apni details bharein — naam, course aur batch (misal: Batch 8).</li>
-    <li>Form ke aakhir mein payment screenshot upload karke Submit kar dein. SDA Academy WhatsApp par rabta karegi.</li>
+    <li>JazzCash par total payment karein: Sobia — 0304 4927119.</li>
+    <li>Form bhar kar payment screenshot select karein aur Submit dabayein.</li>
+    <li>Khulne wale form mein yehi screenshot upload karke final Submit kar dein. SDA Academy WhatsApp par rabta karegi.</li>
   </ol>
 
   <p class="foot">Certificate mil gaya hai? <a href="verify.html">Verify Certificate</a> &nbsp;•&nbsp; Sawal hai? <a href="https://wa.me/923044927119" target="_blank" rel="noopener">WhatsApp: +92 304 4927119</a></p>
 </div>
 
-
 <script>
-(function(){function t(){var p=+document.getElementById('calcType').value,q=+document.getElementById('calcQty').value;document.getElementById('calcTotal').textContent='Rs '+(p*q).toLocaleString('en-PK');}document.getElementById('calcType').addEventListener('change',t);document.getElementById('calcQty').addEventListener('change',t);t();
-var now=new Date(),months=(now.getFullYear()-2026)*12+(now.getMonth()-11),maxB=7+months+(now.getDate()>=25?1:0);
-document.getElementById('batchNote').textContent='Abhi Batch 1 se Batch '+maxB+' tak certificate ke liye apply kar sakte hain. Har month ki 25 date ko naya batch khud add ho jata hai.';})();
+// Batch list auto-updates: new batch available on the 25th of every month
+// (Batch 8 from 25 Dec 2026, Batch 9 from 25 Jan 2027, and so on).
+(function () {
+  var now = new Date();
+  var months = (now.getFullYear() - 2026) * 12 + (now.getMonth() - 11);
+  var maxBatch = 7 + months + (now.getDate() >= 25 ? 1 : 0);
+  if (maxBatch < 1) maxBatch = 1;
+  var sel = document.getElementById('batch');
+  var ph = document.createElement('option');
+  ph.value = ''; ph.textContent = 'Select batch';
+  sel.appendChild(ph);
+  for (var b = maxBatch; b >= 1; b--) {
+    var o = document.createElement('option');
+    o.value = 'Batch ' + b; o.textContent = 'Batch ' + b;
+    sel.appendChild(o);
+  }
+})();
+
+function updateTotal() {
+  var t = document.getElementById('certType');
+  var price = t.selectedIndex > 0 ? +t.options[t.selectedIndex].dataset.price : 0;
+  var copies = +document.getElementById('copies').value;
+  var courses = document.querySelectorAll('.course:checked').length;
+  var total = price * copies * Math.max(courses, 1);
+  document.getElementById('totalAmt').textContent = 'Rs ' + total.toLocaleString('en-PK');
+  document.getElementById('totalNote').textContent = price ? '(' + Math.max(courses,1) + ' course × ' + copies + ' copy × Rs ' + price.toLocaleString('en-PK') + ')' : '';
+  return total;
+}
+['certType','copies'].forEach(function(id){document.getElementById(id).addEventListener('change', updateTotal);});
+document.querySelectorAll('.course').forEach(function(c){c.addEventListener('change', updateTotal);});
+updateTotal();
+
+document.getElementById('screenshot').addEventListener('change', function () {
+  var f = this.files[0], img = document.getElementById('shotPreview');
+  if (f) { img.src = URL.createObjectURL(f); img.style.display = 'block'; }
+  else { img.style.display = 'none'; }
+});
+
+document.getElementById('certForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var status = document.getElementById('formStatus');
+  var ids = ['fullName','fatherName','whatsapp','email','batch','certType','city'];
+  var v = {};
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    v[ids[i]] = el.value.trim();
+    el.style.borderColor = v[ids[i]] ? '' : '#d64545';
+    if (!v[ids[i]]) { el.focus(); status.textContent = 'Baraye meharbani tamam * wali details bhar dein.'; return; }
+  }
+  var courses = Array.prototype.map.call(document.querySelectorAll('.course:checked'), function(c){return c.value;});
+  if (!courses.length) { status.textContent = 'Kam az kam ek course select karein.'; return; }
+  v.address = document.getElementById('address').value.trim();
+  if (v.certType.indexOf('Hard Copy') === 0 && !v.address) {
+    document.getElementById('address').style.borderColor = '#d64545';
+    document.getElementById('address').focus();
+    status.textContent = 'Hard copy ke liye home address zaroor likhein.';
+    return;
+  }
+  if (!document.getElementById('screenshot').files.length) {
+    document.getElementById('screenshot').focus();
+    status.textContent = 'Payment screenshot select karein.';
+    return;
+  }
+  var total = updateTotal();
+  var base = 'https://docs.google.com/forms/d/e/1FAIpQLSd9mJuuJJoDt9v8GUJfS3uVQhJfKTGev13sV5wE8COsCfClOw/viewform?usp=pp_url';
+  var q = '&entry.1234318847=' + encodeURIComponent(v.fullName)
+        + '&entry.521638469=' + encodeURIComponent(v.fatherName)
+        + '&entry.1577656365=' + encodeURIComponent(v.whatsapp)
+        + '&entry.1977599491=' + encodeURIComponent(v.email)
+        + courses.map(function(c){return '&entry.1857408933=' + encodeURIComponent(c);}).join('')
+        + '&entry.227498864=' + encodeURIComponent(v.batch)
+        + '&entry.1958036946=' + encodeURIComponent(v.certType)
+        + '&entry.1751865477=' + encodeURIComponent(v.city)
+        + '&entry.951922620=' + encodeURIComponent(v.address)
+        + '&entry.1503029746=' + encodeURIComponent(document.getElementById('copies').value)
+        + '&entry.1803307295=' + encodeURIComponent(total);
+  status.textContent = 'Form khul raha hai — wahan yehi payment screenshot upload karke final Submit kar dein. Total: Rs ' + total.toLocaleString('en-PK');
+  window.open(base + q, '_blank');
+});
 </script>
 </body>
 </html>
