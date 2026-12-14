@@ -33,7 +33,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#f7c948}
 .opt{color:#4d5f7d;font-weight:600}
 .checks{display:grid;gap:8px}
 .checks label{display:flex;gap:10px;align-items:center;font-weight:700;border:2px solid #d8e2f2;border-radius:12px;padding:11px 14px;cursor:pointer;margin:0}
-.checks input{width:auto}
+.checks input{width:auto;accent-color:#f7c948}
+.checks label:has(input:checked){border-color:#f7c948;background:#fff8e1}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.badges span{background:rgba(247,201,72,.16);color:#ffe9a3;border:1px solid rgba(247,201,72,.5);padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px}
+h2.sec{color:#07275a;margin:18px 0 14px;font-size:20px}
+h2.sec:first-child{margin-top:4px}
 .upload{border:2px dashed #f7c948;background:#fff8e1;border-radius:14px;padding:16px}
 .upload input{border:0;padding:6px 0;background:transparent}
 #shotPreview{max-width:220px;border-radius:12px;margin-top:10px;display:none}
@@ -49,6 +54,13 @@ button[type=submit]:hover{filter:brightness(1.05)}
 .trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 20px}
 .trust span{background:rgba(255,255,255,.1);border:1px solid rgba(247,201,72,.5);color:#ffe9a3;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
 .price{transition:transform .15s}.price:hover{transform:translateY(-3px)}
+.sample{text-align:center;margin:0 0 20px}
+.sample img{max-width:420px;width:100%;border-radius:14px;border:3px solid #f7c948;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.sample p{color:#c7d6f2;margin:8px 0 0;font-size:14px}
+.faq{margin-top:22px;color:#dbe7fb}
+.faq details{background:rgba(255,255,255,.07);border:1px solid rgba(247,201,72,.4);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:800;color:#ffe9a3}
+.faq p{line-height:1.65;margin:10px 0 2px}
 </style>
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sdadigitalacademy.github.io/sda/certificate.html">
@@ -66,6 +78,7 @@ button[type=submit]:hover{filter:brightness(1.05)}
   <h1>Certificate Registration</h1>
   <p class="sub">Course complete karne ke baad apne certificate ke liye yahan apply karein.<br>Apply for your certificate after completing your course.</p>
 
+  <div class="sample"><img src="assets/certificates/SDA-B1-001.png" alt="SDA Academy certificate sample" loading="lazy"><p>SDA Academy certificate — sample</p></div>
   <div class="trust"><span>✓ Verified Certificate</span><span>✓ QR Verification</span><span>✓ WhatsApp Support</span></div>
   <div class="prices">
     <div class="price">📄 Digital Copy<b>Rs 100</b>per copy</div>
@@ -126,6 +139,11 @@ button[type=submit]:hover{filter:brightness(1.05)}
     <li>Khulne wale form mein yehi screenshot upload karke final Submit kar dein. SDA Academy WhatsApp par rabta karegi.</li>
   </ol>
 
+  <div class="faq">
+    <details><summary>Digital aur hard copy mein kya farq hai?</summary><p>Digital copy Rs 100 per copy hai, WhatsApp/email par milti hai. Hard copy Rs 1,200 per copy hai, print hokar aapke address par bheji jati hai.</p></details>
+    <details><summary>Certificate kitne din mein milega?</summary><p>Payment confirm hone ke baad SDA Academy WhatsApp par rabta karke certificate bhej deti hai.</p></details>
+    <details><summary>2–3 certificates chahiye hon to?</summary><p>Form mein zyada courses select karein aur copies ki tadaad choose karein — total hisaab khud ban jayega.</p></details>
+  </div>
   <p class="foot">Certificate mil gaya hai? <a href="verify.html">Verify Certificate</a> &nbsp;•&nbsp; Sawal hai? <a href="https://wa.me/923044927119" target="_blank" rel="noopener">WhatsApp: +92 304 4927119</a></p>
 </div>
 
