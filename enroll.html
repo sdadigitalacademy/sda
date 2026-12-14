@@ -18,7 +18,7 @@ h1{text-align:center;font-size:34px;margin:38px 0 8px;color:#ffe9a3}
 .two{display:grid;gap:14px}
 @media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
 .field{margin-bottom:14px}
-label{display:block;font-weight:800;color:#07275a;margin-bottom:6px;font-size:15px}
+label{display:inline-block;font-weight:800;color:#07275a;margin-bottom:8px;font-size:14px;background:#eef3fc;border:1px solid #d8e2f2;border-left:4px solid #f7c948;border-radius:999px;padding:6px 14px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid #d8e2f2;border-radius:12px;background:#fff;color:#16263f}
 textarea{min-height:84px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#f7c948}
@@ -32,6 +32,89 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
 .steps{color:#dbe7fb;line-height:1.8;margin:20px 0 0;padding-left:20px}
 .foot{text-align:center;color:#c7d6f2;margin-top:22px;font-size:15px}
 .foot a{color:#ffe9a3;font-weight:800}
+.card{border-top:6px solid #f7c948}
+input,select,textarea{transition:border-color .2s,box-shadow .2s;background:#fbfdff}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(247,201,72,.25)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.nav a{color:#ffe9a3;text-decoration:none;font-weight:700;font-size:14px;border:1px solid rgba(247,201,72,.5);padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.06)}
+.nav a:hover{background:#f7c948;color:#07275a}
+.trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 20px}
+.trust span{background:rgba(255,255,255,.1);border:1px solid rgba(247,201,72,.5);color:#ffe9a3;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.sec{font-weight:800;color:#07275a;font-size:17px;margin:6px 0 14px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#f7c948,transparent)}
+:root{--navy-grad:linear-gradient(135deg,#0a2f66,#041a3d);--gold:#f7c948;--card:#fff;--line:#d8e2f2;--ink:#13233f;--bg:#fff;--bg-soft:#eef3fc;--muted:#5a6b8c;--navy:#07275a;--teal:#0a2f66}
+.fab-stack{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:80;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.fab-chat{display:inline-flex;align-items:center;gap:9px;background:var(--navy-grad);color:#fff;border:2px solid var(--gold);cursor:pointer;font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;padding:0 22px 0 17px;height:58px;border-radius:999px;box-shadow:0 12px 28px rgba(4,26,61,.45)}
+@media (prefers-color-scheme: dark){.fab-chat{background:#2f56b8}}
+.fab-chat svg{width:25px;height:25px}
+.fab-logo{width:38px;height:38px;border-radius:11px;background:#fff;object-fit:cover;flex:none}
+.fab-chat .dot{width:10px;height:10px;border-radius:50%;background:#4ade80;flex:none}
+/* chat panel */
+.chat{position:fixed;right:16px;bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:90;width:min(392px,calc(100vw - 24px));height:min(620px,calc(100dvh - 24px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))));background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(5,15,40,.35);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+.chat-head{background:var(--navy-grad);color:#fff;padding:15px 18px;display:flex;gap:12px;align-items:center;border-bottom:3px solid var(--gold)}
+@media (prefers-color-scheme: dark){.chat-head{background:#16295a}}
+.chat-head .avatar{background:rgba(255,255,255,.16);color:#fff}
+.chat-logo{width:48px;height:48px;border-radius:13px;background:#fff;object-fit:cover;flex:none}
+.chat-head b{font-family:"Poppins",sans-serif;display:block;line-height:1.2;font-size:16.5px}
+.chat-head small{color:#b9ccff;font-weight:700;font-size:13px}
+.chat-close{margin-left:auto;width:44px;height:44px;border-radius:12px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:19px;cursor:pointer;flex:none}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg-soft)}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:15.5px;line-height:1.5;white-space:pre-line}
+.msg.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start;color:var(--ink)}
+.msg.me{background:var(--navy);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+@media (prefers-color-scheme: dark){.msg.me{background:#2f56b8}}
+.msg .chat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msg .chat-actions a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 15px;border-radius:999px;font-family:"Poppins",sans-serif;font-weight:600;font-size:14px;text-decoration:none}
+.ca-wa{background:var(--wa);color:#fff!important}
+.ca-enroll{background:var(--gold);color:#231a02!important}
+.typing{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px;padding:13px 16px;display:none;gap:5px}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:11px 14px 4px;background:var(--bg-soft)}
+.quick button{border:2px solid var(--teal);color:var(--teal);background:var(--card);font-family:"Poppins",sans-serif;font-weight:600;font-size:13.5px;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:42px}
+.chat-form{display:flex;gap:9px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.chat-form input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:11px 16px;min-height:48px;min-width:0}
+.chat-form input:focus{outline:none;border-color:var(--teal)}
+.chat-send{width:48px;height:48px;flex:none;border-radius:50%;border:none;background:var(--gold);cursor:pointer;display:grid;place-items:center}
+.chat-send svg{width:21px;height:21px}
+.chat-head-btns{margin-left:auto;display:flex;gap:7px;align-items:center;flex:none}
+.head-icon-btn{width:44px;height:44px;border-radius:12px;border:none;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.head-icon-btn svg{width:21px;height:21px}
+.head-icon-btn[aria-pressed="true"]{background:var(--gold);color:#231a02}
+.chat-close{margin-left:0}
+.chat-tools{display:flex;gap:8px;align-items:center;padding:9px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.chat-tools label{font-family:"Poppins",sans-serif;font-weight:600;font-size:13px;color:var(--navy);white-space:nowrap}
+.chat-tools select{flex:1;min-width:0;font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:7px 10px;min-height:40px}
+.mic-btn{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--navy);cursor:pointer;display:grid;place-items:center}
+.mic-btn svg{width:21px;height:21px}
+.mic-btn.listening{background:#c22e2e;border-color:#c22e2e;color:#fff;animation:micpulse 1.1s ease-in-out infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(194,46,46,.45)}50%{box-shadow:0 0 0 9px rgba(194,46,46,0)}}
+.msg .speak-btn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--bg-soft);color:var(--navy);font-family:"Poppins",sans-serif;font-weight:600;font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;min-height:36px}
+.msg .speak-btn svg{width:15px;height:15px}
+.msg[dir="rtl"]{text-align:right}
+.call-overlay{position:absolute;inset:0;z-index:5;background:var(--navy-grad);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;gap:10px}
+@media (prefers-color-scheme: dark){.call-overlay{background:#101f47}}
+.call-overlay.open{display:flex}
+.call-overlay img{width:92px;height:92px;border-radius:22px;background:#fff;object-fit:cover;border:3px solid var(--gold)}
+.call-overlay h3{color:#fff;font-size:22px;margin:6px 0 0}
+.call-status{color:#c7d6f2;font-weight:700;font-size:15.5px;min-height:3.2em;max-width:30em;margin:0}
+.call-wave{display:flex;gap:5px;align-items:center;height:26px}
+.call-wave i{width:5px;height:10px;border-radius:99px;background:var(--gold-hi);animation:wave 1s ease-in-out infinite}
+.call-wave i:nth-child(2){animation-delay:.12s}.call-wave i:nth-child(3){animation-delay:.24s}.call-wave i:nth-child(4){animation-delay:.36s}.call-wave i:nth-child(5){animation-delay:.48s}
+@keyframes wave{0%,100%{height:8px}50%{height:24px}}
+.call-btns{display:flex;gap:14px;margin-top:10px}
+.call-mic-btn,.call-end-btn{width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;color:#fff}
+.call-mic-btn{background:rgba(255,255,255,.18)}
+.call-mic-btn.listening{background:#c22e2e;animation:micpulse 1.1s ease-in-out infinite}
+.call-end-btn{background:#c22e2e;transform:rotate(135deg)}
+.call-mic-btn svg,.call-end-btn svg{width:27px;height:27px}
+.call-hint{color:#9db1dd;font-size:13.5px;font-weight:700;margin:4px 0 0}
+.chat{position:fixed}
+@media (prefers-reduced-motion: reduce){.call-wave i,.mic-btn.listening,.call-mic-btn.listening{animation:none}}
+@media (max-width:600px){
 </style>
 
 <!-- SEO -->
@@ -52,33 +135,37 @@ button{width:100%;font:inherit;font-weight:800;font-size:17px;background:#f7c948
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">SDA ACADEMY</div><a class="home" href="./">Home</a></div>
+  <div class="top"><div class="brand"><img src="assets/logo.png" alt="SDA Academy logo" style="height:48px;vertical-align:middle;border-radius:10px;margin-right:10px">SDA ACADEMY</div><a class="home" href="./">Home</a></div>
+  <nav class="nav"><a href="./">Home</a><a href="courses.html">Courses</a><a href="certificate.html">Certificate</a><a href="verify.html">Verify Certificate</a></nav>
   <h1>Enroll Now</h1>
   <p class="batch" id="batchLine">Admissions open — all three courses start together.</p>
   <p class="sub">Fill in your details — they are saved with SDA Academy and your enrollment message opens in WhatsApp for you to review and send. It takes less than two minutes.</p>
+  <div class="trust"><span>✓ 30 Days Course</span><span>✓ Fee Rs 1,000</span><span>✓ Certificate Included</span></div>
   <form class="card" id="enrollForm" novalidate>
+    <div class="sec">1. Student Details</div>
     <div class="two">
-      <div class="field"><label for="fName">Your full name *</label><input id="fName" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan"><div class="err" data-err="fName"></div></div>
-      <div class="field"><label for="fPhone">WhatsApp number *</label><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 03XX XXXXXXX"><div class="err" data-err="fPhone"></div></div>
+      <div class="field"><label for="fName">👤 Your Full Name *</label><input id="fName" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan"><div class="err" data-err="fName"></div></div>
+      <div class="field"><label for="fPhone">💬 WhatsApp Number *</label><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 03XX XXXXXXX"><div class="err" data-err="fPhone"></div></div>
     </div>
     <div class="two">
-      <div class="field"><label for="fCity">City *</label><input id="fCity" type="text" autocomplete="address-level2" placeholder="e.g. Lahore"><div class="err" data-err="fCity"></div></div>
-      <div class="field"><label for="fCourse">Choose your course *</label>
+      <div class="field"><label for="fCity">🏙️ City *</label><input id="fCity" type="text" autocomplete="address-level2" placeholder="e.g. Lahore"><div class="err" data-err="fCity"></div></div>
+      <div class="field"><label for="fCourse">📚 Choose Your Course *</label>
         <select id="fCourse"><option value="">Choose a course…</option><option>Canva AI + ChatGPT – 30 Days</option><option>Digital Marketing – Meta Ads – 30 Days</option><option>English Spoken Course – 30 Days</option></select>
         <div class="err" data-err="fCourse"></div></div>
     </div>
-    <div class="field"><label for="fBatch">Batch</label><input id="fBatch" type="text" readonly><div class="err" style="color:#4d5f7d">Your batch is set automatically — a new batch starts on the 3rd of every month.</div></div>
-    <div class="field"><label for="fMode">Learning preference *</label>
+    <div class="sec">2. Course &amp; Batch</div>
+    <div class="field"><label for="fBatch">🎓 Batch</label><input id="fBatch" type="text" readonly><div class="err" style="color:#4d5f7d">Your batch is set automatically — a new batch starts on the 3rd of every month.</div></div>
+    <div class="field"><label for="fMode">💻 Learning Preference *</label>
       <select id="fMode"><option value="">Choose preference…</option><option>Live Online Classes</option><option>Recorded Lectures with Support</option><option>Both Live and Recorded</option></select>
       <div class="err" data-err="fMode"></div></div>
     <details>
       <summary>Add more details (optional) — father's name, email, experience…</summary>
       <div class="two" style="margin-top:12px">
-        <div class="field"><label for="fFather">Father's name <span class="opt">(optional)</span></label><input id="fFather" type="text" autocomplete="off"></div>
-        <div class="field"><label for="fEmail">Email address <span class="opt">(optional)</span></label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" data-err="fEmail"></div></div>
+        <div class="field"><label for="fFather">👨 Father's Name <span class="opt">(optional)</span></label><input id="fFather" type="text" autocomplete="off"></div>
+        <div class="field"><label for="fEmail">✉️ Email Address <span class="opt">(optional)</span></label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" data-err="fEmail"></div></div>
       </div>
-      <div class="field"><label for="fExp">Previous experience <span class="opt">(optional)</span></label><input id="fExp" type="text" placeholder="e.g. Complete beginner"></div>
-      <div class="field"><label for="fMsg">Anything you want to tell us? <span class="opt">(optional)</span></label><textarea id="fMsg" placeholder="Your question or message…"></textarea></div>
+      <div class="field"><label for="fExp">⭐ Previous Experience <span class="opt">(optional)</span></label><input id="fExp" type="text" placeholder="e.g. Complete beginner"></div>
+      <div class="field"><label for="fMsg">📝 Anything You Want to Tell Us? <span class="opt">(optional)</span></label><textarea id="fMsg" placeholder="Your question or message…"></textarea></div>
     </details>
     <button type="submit">Submit &amp; Open WhatsApp</button>
     <div id="formStatus" aria-live="polite"></div>
@@ -149,6 +236,252 @@ document.getElementById("enrollForm").addEventListener("submit",function(ev){
   }catch(e){}
   status.innerHTML='Your details have been saved with SDA Academy. Opening WhatsApp… if it doesn\'t open, <a href="'+url+'" target="_blank" rel="noopener noreferrer">tap here</a>. Then press Send in WhatsApp to complete your enrollment.';
   window.open(url,"_blank","noopener");
+});
+</script>
+<!-- Floating button — chatbot only -->
+<div class="fab-stack" id="fabStack">
+  <button class="fab-chat" id="chatFab" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <img class="fab-logo" src="assets/logo.png" alt="SDA Academy logo" width="2048" height="2048" />
+    Ask SDA <span class="dot" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- Chatbot -->
+<div class="chat" id="chatPanel" role="dialog" aria-modal="false" aria-label="SDA Academy student assistant chat">
+  <div class="chat-head">
+    <img class="chat-logo" src="assets/logo.png" alt="SDA Academy logo" width="2048" height="2048" />
+    <div><b>SDA Assistant</b><small>English • Urdu • Roman Urdu</small></div>
+    <div class="chat-head-btns">
+      <button class="chat-close head-icon-btn" id="chatClose" type="button" aria-label="Close chat">✕</button>
+    </div>
+  </div>
+  <div class="chat-tools">
+    <label for="chatLang">Language</label>
+    <select id="chatLang" aria-label="Choose your language — the assistant replies in the same language">
+      <option value="auto" selected>Auto — reply in my language</option>
+      <option value="en">English</option>
+      <option value="ur">اردو (Urdu)</option>
+      <option value="roman">Roman Urdu</option>
+    </select>
+  </div>
+  <p style="margin:0;padding:0 14px 9px;background:var(--card);color:var(--muted);font-size:13px;font-weight:700">Ask in English, Urdu or Roman Urdu — type your question below.</p>
+  <div class="quick" id="quickRow" role="group" aria-label="Quick questions">
+    <button type="button" data-q="courses">Course details</button>
+    <button type="button" data-q="timings">Class timings</button>
+    <button type="button" data-q="certificate">Certificate</button>
+    <button type="button" data-q="enroll">How to enroll</button>
+    <button type="button" data-q="mode">Live or recorded?</button>
+    <button type="button" data-q="fees">Course fees</button>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Type — English, Urdu, Roman Urdu…" autocomplete="off" aria-label="Type your question in English, Urdu or Roman Urdu" />
+    <button class="chat-send" type="submit" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#231a02" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+    </button>
+  </form>
+</div>
+<script>
+function $(s){return document.querySelector(s);}
+function waLink(t){return "https://wa.me/923044927119?text="+encodeURIComponent(t);}
+/* ---------- chatbot: English, Urdu, Roman Urdu (text only) ---------- */
+var chatPanel = $("#chatPanel"), chatBody = $("#chatBody"), chatFab = $("#chatFab"),
+    chatInput = $("#chatInput"), typing = $("#typing"), greeted = false;
+var chatLangSel = $("#chatLang");
+var lastLang = "en";
+var RTL_LANGS = { ur:true };
+
+function detectLang(raw){
+  var forced = chatLangSel.value;
+  if(forced !== "auto") return forced;
+  var t = raw || "";
+  if(/[\u0600-\u06FF]/.test(t)) return "ur";
+  var q = " " + t.toLowerCase().replace(/[^a-z\s]/g," ") + " ";
+  function hasW(){ for(var i=0;i<arguments.length;i++){ if(q.indexOf(" " + arguments[i] + " ") !== -1) return true; } return false; }
+  var strong = 0, weak = 0, w, i;
+  var strongWords = ["kya","mujhe","mujhy","kaise","kese","kitne","kitni","batao","bataen","chahiye","chahye","kyun","kyu","shukria","wala","wali","hoga","hogi","karna","krna","nahi","nhi"];
+  var weakWords = ["hai","hain","kab","mera","meri","aap","yeh","woh","mein","main","bhi","aur","bata","kar","tha"];
+  for(i = 0; i < strongWords.length; i++){ if(q.indexOf(" " + strongWords[i] + " ") !== -1) strong++; }
+  for(i = 0; i < weakWords.length; i++){ if(q.indexOf(" " + weakWords[i] + " ") !== -1) weak++; }
+  if(strong >= 1 || weak >= 2) return "roman";
+  return "en";
+}
+
+var KB = {
+en:{
+ courses:"We offer 3 courses (30 days each, fee Rs 1,000):\n1. Canva AI + ChatGPT\n2. Digital Marketing – Meta Ads\n3. English Spoken Course",
+ timings:"Group classes run at a fixed time decided by SDA Academy for each batch. After enrollment, we will confirm your class time on WhatsApp.",
+ certificate:"Yes, you will receive a certificate on completing your course.",
+ enroll:"To enroll, please fill the short form below. We will confirm your class details on WhatsApp.",
+ mode:"Live Online, Recorded with Support, or both — please choose in the enrollment form.",
+ fees:"Course fee: Rs 1,000 for 30 days.",
+ canva:"Canva AI + ChatGPT — 30 days, Rs 1,000. Design, AI tools and social media posts, with practical projects.",
+ meta:"Digital Marketing – Meta Ads — 30 days, Rs 1,000. Facebook and Instagram ads, targeting, budget and lead generation.",
+ english:"English Spoken Course — 30 days, Rs 1,000. Grammar, vocabulary, speaking practice and confidence.",
+ founder:"SDA Academy was founded by Miss Sobia Maqbool.",
+ greeting:"Assalam-o-Alaikum, welcome to SDA Academy. How may I help you?",
+ thanks:"You are welcome. For enrollment, please fill the form below or message us on WhatsApp: +92 304 4927119.",
+ human:"Please message our team on WhatsApp: +92 304 4927119.",
+ beginner:"Yes, all courses are beginner-friendly and taught step by step.",
+ fallback:"Please ask about our courses, fee, timings, certificate or enrollment. For anything else, message us on WhatsApp: +92 304 4927119."
+},
+ur:{
+ courses:"ہمارے 3 courses ہیں (ہر ایک 30 دن، فیس Rs 1,000):\n1. Canva AI + ChatGPT\n2. Digital Marketing – Meta Ads\n3. English Spoken Course",
+ timings:"گروپ کلاسز کا وقت ہر batch کے لیے SDA Academy مقرر کرتی ہے۔ داخلے کے بعد ہم WhatsApp پر آپ کی کلاس کا وقت بتا دیں گے۔",
+ certificate:"جی ہاں، course مکمل کرنے پر آپ کو سرٹیفکیٹ ملے گا۔",
+ enroll:"داخلے کے لیے نیچے دیا گیا مختصر فارم بھریں۔ ہم WhatsApp پر آپ کی کلاس کی تفصیل کی تصدیق کریں گے۔",
+ mode:"Live Online، معاونت کے ساتھ Recorded، یا دونوں — داخلہ فارم میں منتخب کریں۔",
+ fees:"Course کی فیس: 30 دن کے لیے Rs 1,000۔",
+ canva:"Canva AI + ChatGPT — 30 دن، Rs 1,000۔ ڈیزائن، AI tools اور سوشل میڈیا پوسٹس، عملی کام کے ساتھ۔",
+ meta:"Digital Marketing – Meta Ads — 30 دن، Rs 1,000۔ Facebook اور Instagram اشتہارات، targeting، بجٹ اور lead generation۔",
+ english:"English Spoken Course — 30 دن، Rs 1,000۔ Grammar، الفاظ، بولنے کی مشق اور اعتماد۔",
+ founder:"SDA Academy کی بانی Miss Sobia Maqbool ہیں۔",
+ greeting:"السلام علیکم، SDA Academy میں خوش آمدید۔ میں آپ کی کیا مدد کر سکتا ہوں؟",
+ thanks:"شکریہ۔ داخلے کے لیے نیچے فارم بھریں یا WhatsApp پر پیغام بھیجیں: +92 304 4927119۔",
+ human:"براہ کرم ہماری ٹیم کو WhatsApp پر پیغام بھیجیں: +92 304 4927119۔",
+ beginner:"جی ہاں، تمام courses beginners کے لیے آسان ہیں اور قدم بہ قدم پڑھائے جاتے ہیں۔",
+ fallback:"براہ کرم courses، فیس، اوقات، سرٹیفکیٹ یا داخلے کے بارے میں پوچھیں۔ دیگر معلومات کے لیے WhatsApp: +92 304 4927119۔"
+},
+roman:{
+ courses:"Hamare 3 courses hain (har ek 30 din, fee Rs 1,000):\n1. Canva AI + ChatGPT\n2. Digital Marketing – Meta Ads\n3. English Spoken Course",
+ timings:"Group classes ka time har batch ke liye SDA Academy fix karti hai. Enrollment ke baad hum WhatsApp par aap ki class ka time confirm kar denge.",
+ certificate:"Ji haan, course complete karne par aap ko certificate milega.",
+ enroll:"Enrollment ke liye neeche diya gaya short form bharen. Hum WhatsApp par aap ki class details confirm karenge.",
+ mode:"Live Online, Recorded with Support, ya dono — enrollment form mein select karen.",
+ fees:"Course fee: 30 din ke liye Rs 1,000.",
+ canva:"Canva AI + ChatGPT — 30 din, Rs 1,000. Design, AI tools aur social media posts, practical kaam ke saath.",
+ meta:"Digital Marketing – Meta Ads — 30 din, Rs 1,000. Facebook aur Instagram ads, targeting, budget aur lead generation.",
+ english:"English Spoken Course — 30 din, Rs 1,000. Grammar, vocabulary, speaking practice aur confidence.",
+ founder:"SDA Academy ki founder Miss Sobia Maqbool hain.",
+ greeting:"Assalam-o-Alaikum, SDA Academy mein khush aamdeed. Main aap ki kya madad kar sakta hoon?",
+ thanks:"Shukriya. Enrollment ke liye neeche form bharen ya WhatsApp par message karen: +92 304 4927119.",
+ human:"Baraye meharbani hamari team ko WhatsApp par message karen: +92 304 4927119.",
+ beginner:"Ji haan, tamam courses beginner-friendly hain aur step by step parhaye jate hain.",
+ fallback:"Baraye meharbani courses, fee, timings, certificate ya enrollment ke baare mein poochen. Mazeed maloomat ke liye WhatsApp: +92 304 4927119."
+}
+};
+function kb(lang, key){
+  if(key === "batch"){
+    var b = batchInfo();
+    if(lang === "ur") return "Batch " + b.current + " چل رہا ہے۔ Batch " + b.next + " کے داخلے کھلے ہیں — کلاسز " + b.startText + " سے شروع ہوں گی۔ تینوں courses ایک ساتھ شروع ہوتے ہیں۔";
+    if(lang === "roman") return "Batch " + b.current + " chal raha hai. Batch " + b.next + " ki enrollment open hai — classes " + b.startText + " se shuru hongi. Teeno courses ek saath shuru hote hain.";
+    return "Batch " + b.current + " is running. Enrollment is open for Batch " + b.next + " — classes start " + b.startText + ". All three courses start together.";
+  }
+  return (KB[lang] && KB[lang][key]) || KB.en[key];
+}
+function actionsFor(key, lang, raw){
+  if(key === "fees") return waAction(kb(lang,"fees") ? "Hello SDA Academy! Please tell me the fee for your courses." : raw);
+  if(key === "certificate" || key === "human" || key === "fallback") return waAction(raw || "Hello SDA Academy! I have a question.");
+  if(key === "greeting") return null;
+  return enrollAction();
+}
+function intentFor(raw){
+  var q = raw.toLowerCase();
+  function has(){ for(var i = 0; i < arguments.length; i++){ if(q.indexOf(arguments[i]) !== -1) return true; } return false; }
+  if(has("fee","fees","price","cost","charge","payment","pay ","paisa","paisay","pese","paise","kitne","kitni","cuanto","cuesta","precio","combien","coût","prix","فیس","قیمت","رسوم","سعر","फीस","कीमत","ফিস","দাম","ਫੀਸ","ਕੀਮਤ")) return "fees";
+  if(has("certificate","certificat","certificado","شهاد","سرٹیفکیٹ","प्रमाण","সার্টিফিকেট","ਸਰਟੀਫਿਕੇਟ","سند")) return "certificate";
+  if(has("batch","بیچ","class start","classes start","kab shuru","kab start","start date","shuru kab","when does","when do classes")) return "batch";
+  if(has("timing","schedule","when","horario","horaire","وقت","اوقات","समय","وقت")) return "timings";
+  if(has("enroll","join","admission","register","sign up","apply","inscri","inscription","داخل","رجسٹر","داخلہ","التسجيل","التحق","प्रवेश")) return "enroll";
+  if(has("live","recorded","record","grabad","enregistr")) return "mode";
+  if(has("canva","chatgpt")) return "canva";
+  if(has("meta","ads","marketing","facebook","instagram","publicidad","تسويق","إعلان")) return "meta";
+  if(has("english","spoken","speaking","anglais","inglés","انگلش","انگریزی","अंग्रेज़ी","अंग्रेजी","الإنجليزية")) return "english";
+  if(has("beginner","begin","new student","principiante","débutant","مبتدئ","ابتدائی","शुरुआती")) return "beginner";
+  if(has("duration","long","days","course","cours","curso","دور","کورس","पाठ्यक्रम","कोर्स")) return "courses";
+  if(has("time") && has("class")) return "timings";
+  if(has("founder","teacher","sobia","who teach","fundador","fondat","بانی","استاد","مؤسس","संस्थापक","शिक्षक")) return "founder";
+  if(has("thank","shukria","شکریہ","gracias","merci","شكرا","धन्यवाद")) return "thanks";
+  if(has("human","person","talk","contact","number","whatsapp","رابطہ","نمبر","واتساب","संपर्क")) return "human";
+  if(has("hello","hi","hey","salam","aoa","assalam","السلام","ہیلو","الو","hola","bonjour","नमस्ते","नमस्कार")) return "greeting";
+  return "fallback";
+}
+
+function addMsg(text, who, actions, lang){
+  var d = document.createElement("div");
+  d.className = "msg " + who;
+  if(who === "bot" && lang && RTL_LANGS[lang]) d.setAttribute("dir","rtl");
+  d.textContent = text;
+  if(actions && actions.length){
+    var row = document.createElement("div");
+    row.className = "chat-actions";
+    actions.forEach(function(a){
+      var link = document.createElement("a");
+      link.textContent = a.label;
+      link.className = a.cls;
+      if(a.href){ link.href = a.href; link.target = "_blank"; link.rel = "noopener noreferrer"; }
+      else { link.href = "#enroll"; link.addEventListener("click", function(e){ e.preventDefault(); closeChat(); document.getElementById("enroll").scrollIntoView({behavior:"smooth"}); }); }
+      row.appendChild(link);
+    });
+    d.appendChild(row);
+  }
+  chatBody.appendChild(d);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return d;
+}
+function botSay(text, actions, lang, afterSpeak){
+  typing.classList.add("show");
+  chatBody.scrollTop = chatBody.scrollHeight;
+  setTimeout(function(){
+    typing.classList.remove("show");
+    addMsg(text, "bot", actions, lang);
+    if(afterSpeak) afterSpeak();
+  }, 550);
+}
+function waAction(question){
+  return [{label:"Chat on WhatsApp", cls:"ca-wa", href: waLink(question)}];
+}
+function enrollAction(){
+  return [{label:"Go to enrollment form", cls:"ca-enroll"}];
+}
+function handleQuestion(raw, forceLang){
+  var lang = forceLang || detectLang(raw);
+  lastLang = lang;
+  var key = intentFor(raw);
+  var text = kb(lang, key);
+  var acts = actionsFor(key, lang, raw);
+  if(key === "fees") acts = waAction("Hello SDA Academy! Please tell me the fee for your courses.");
+  botSay(text, acts, lang);
+}
+
+function openChat(){
+  chatPanel.classList.add("open");
+  $("#fabStack").style.display = "none";
+  chatFab.setAttribute("aria-expanded","true");
+  if(!greeted){
+    greeted = true;
+    var gl = chatLangSel.value !== "auto" ? chatLangSel.value : "roman";
+    lastLang = gl;
+    botSay(kb(gl,"greeting"), null, gl);
+  }
+  setTimeout(function(){ chatInput.focus(); }, 80);
+}
+function closeChat(){
+  chatPanel.classList.remove("open");
+  $("#fabStack").style.display = "";
+  chatFab.setAttribute("aria-expanded","false");
+  chatFab.focus();
+}
+chatFab.addEventListener("click", openChat);
+$("#chatClose").addEventListener("click", closeChat);
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && chatPanel.classList.contains("open")) closeChat(); });
+$("#quickRow").addEventListener("click", function(e){
+  var b = e.target.closest("[data-q]");
+  if(!b) return;
+  addMsg(b.textContent, "me");
+  var key = b.getAttribute("data-q");
+  var lang = chatLangSel.value !== "auto" ? chatLangSel.value : lastLang;
+  lastLang = lang;
+  botSay(kb(lang, key), actionsFor(key, lang, b.textContent), lang);
+});
+$("#chatForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = chatInput.value.trim();
+  if(!v) return;
+  chatInput.value = "";
+  addMsg(v, "me");
+  handleQuestion(v);
 });
 </script>
 </body>
