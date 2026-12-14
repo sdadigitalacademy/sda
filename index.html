@@ -362,6 +362,15 @@ section h2{display:inline-block;background:linear-gradient(135deg,#0d3f83,#041a3
 .durwrap{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .durlabel{background:#eef4ff;border:1px solid #b9d2f5;color:#07275a;font-weight:800;border-radius:999px;padding:8px 16px}
 .feelabel{background:#e9f9ef;border:1px solid #9fd8b4;color:#14532d;font-weight:800;border-radius:999px;padding:8px 16px}
+.filterwrap{text-align:center;margin:16px auto}
+.filterwrap summary{display:inline-block;background:#eef4ff;border:1px solid #b9d2f5;color:#07275a;font-weight:800;border-radius:999px;padding:10px 22px;cursor:pointer;list-style:none}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.sec-head .tagline{display:block;margin-bottom:10px}
+details summary{line-height:1.5}
+@media(max-width:640px){section h2{font-size:clamp(19px,5.4vw,26px);max-width:94vw}}
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+body{overflow-x:hidden}
 </style>
 
 <!-- SEO -->
@@ -634,15 +643,15 @@ section h2{display:inline-block;background:linear-gradient(135deg,#0d3f83,#041a3
     <div class="wrap">
       <div class="sec-head">
         <span class="tagline">Student Reviews</span>
-        <h2 id="reviews-h">Reviews from our students</h2>
+        <h2 id="reviews-h">⭐ Reviews From Our Students</h2>
         <p>Real feedback from learners across our courses.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filter reviews by course">
+      <details class="filterwrap"><summary>Filter reviews by course ▾</summary><div class="filters" role="group" aria-label="Filter reviews by course">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">All courses</button>
         <button class="chip" type="button" data-filter="0" aria-pressed="false">Canva AI + ChatGPT</button>
         <button class="chip" type="button" data-filter="1" aria-pressed="false">Meta Ads</button>
         <button class="chip" type="button" data-filter="2" aria-pressed="false">English Spoken</button>
-      </div>
+      </div></details>
       <div class="marquee" aria-label="Student reviews, scrolling">
         <div class="marquee-track" id="reviewGrid"></div>
       </div>
@@ -654,7 +663,7 @@ section h2{display:inline-block;background:linear-gradient(135deg,#0d3f83,#041a3
     <div class="wrap">
       <div class="sec-head">
         <span class="tagline">Achievements</span>
-        <h2 id="certs-h">Student certificates &amp; achievements</h2>
+        <h2 id="certs-h">🏆 Student Certificates &amp; Achievements</h2>
         <p>Every student who completes a course receives a certificate like these. Tap any certificate to view it in full size.</p>
       </div>
       <div class="marquee" aria-label="Student certificates, scrolling">
@@ -693,7 +702,7 @@ section h2{display:inline-block;background:linear-gradient(135deg,#0d3f83,#041a3
     <div class="wrap">
       <div class="sec-head">
         <span class="tagline">Good To Know</span>
-        <h2 id="faq-h">Questions new students ask us</h2>
+        <h2 id="faq-h">❓ Questions New Students Ask Us</h2>
         <p>Quick answers before you enroll. Still unsure? Tap the chat button — we're happy to help.</p>
       </div>
       <div class="faq">
