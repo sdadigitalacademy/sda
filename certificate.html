@@ -66,6 +66,13 @@ button[type=submit]:hover{filter:brightness(1.05)}
 @media(min-width:640px){.how{grid-template-columns:1fr 1fr 1fr}}
 .how div{background:rgba(255,255,255,.08);border:1px solid rgba(247,201,72,.45);border-radius:16px;padding:14px;color:#dbe7fb;text-align:center;line-height:1.5}
 .how b{display:block;color:#ffe9a3;font-size:20px}
+input,select,textarea{transition:border-color .2s,box-shadow .2s;background:#fbfdff}
+input:focus,select:focus,textarea:focus{border-color:#f7c948!important;box-shadow:0 0 0 4px rgba(247,201,72,.25);outline:none}
+.card{border-top:6px solid #f7c948}
+.sec{display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#f7c948,transparent)}
+.submit{letter-spacing:.02em;box-shadow:0 14px 30px rgba(7,39,90,.35)}
+.total{border:2px dashed #f7c948}
 </style>
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sdadigitalacademy.github.io/sda/certificate.html">
