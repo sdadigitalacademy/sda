@@ -179,7 +179,6 @@ h1{font-size:clamp(30px,7vw,44px)!important}
   <nav class="nav"><a href="./">Home</a><a href="courses.html">Courses</a><a href="certificate.html">Certificate</a><a href="verify.html">Verify Certificate</a></nav>
   <div class="titlewrap"><h1 class="titlelabel">🎓 Enroll Now</h1></div>
   <div class="batchwrap"><p class="batch" id="batchLine">Admissions open — all three courses start together.</p></div>
-  <div class="trust"><span style="background:linear-gradient(135deg,#f7c948,#e0a800);color:#07275a;border:2px solid #ffe9a3;font-size:16px;padding:12px 28px;box-shadow:0 12px 28px rgba(0,0,0,.3)">30 Days Course</span></div>
   <div class="prices" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:640px;margin:14px auto"><div class="price" style="background:#ffffff;color:#07275a;border:2px solid #f7c948;border-radius:16px;padding:14px 6px;text-align:center;font-weight:800">1 Course<b style="display:block;color:#07275a;font-size:20px">Rs 1,000</b></div><div class="price" style="background:#ffffff;color:#07275a;border:2px solid #f7c948;border-radius:16px;padding:14px 6px;text-align:center;font-weight:800">2 Courses<b style="display:block;color:#07275a;font-size:20px">Rs 1,800</b></div><div class="price" style="background:#ffffff;color:#07275a;border:2px solid #f7c948;border-radius:16px;padding:14px 6px;text-align:center;font-weight:800">3 Courses<b style="display:block;color:#07275a;font-size:20px">Rs 2,500</b></div></div>
   <form class="card" id="enrollForm" novalidate>
     <div class="sec">1. Student Details</div>
@@ -239,7 +238,7 @@ function batchInfo(){
   return {next:9+months, startText:"3 "+names[start.getMonth()]+" "+start.getFullYear()};
 }
 document.getElementById("fBatch").value="Batch "+batchInfo().next+" (classes start "+batchInfo().startText+")";
-document.getElementById("batchLine").textContent="Batch "+batchInfo().next+" admissions are open — classes start "+batchInfo().startText+". All three courses start together. 30 Days";
+document.getElementById("batchLine").textContent="Batch "+batchInfo().next+" admissions are open — classes start "+batchInfo().startText+". All three courses start together. 30 Days Course";
 (function(){
   var c=new URLSearchParams(location.search).get("course");
   var map={canva:"Canva AI + ChatGPT – 30 Days","meta-ads":"Digital Marketing – Meta Ads – 30 Days",english:"English Spoken Course – 30 Days"};
