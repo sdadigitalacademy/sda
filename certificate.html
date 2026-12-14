@@ -26,7 +26,7 @@ h1{text-align:center;font-size:34px;margin:38px 0 8px;color:#ffe9a3}
 .two{display:grid;gap:14px}
 @media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
 .field{margin-bottom:14px}
-label{display:block;font-weight:800;color:#07275a;margin-bottom:6px;font-size:15px}
+label{display:inline-block;font-weight:800;color:#07275a;margin-bottom:8px;font-size:14px;background:#eef3fc;border:1px solid #d8e2f2;border-left:4px solid #f7c948;border-radius:999px;padding:6px 14px;letter-spacing:.02em}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid #d8e2f2;border-radius:12px;background:#fff;color:#16263f}
 textarea{min-height:84px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#f7c948}
@@ -100,10 +100,10 @@ button[type=submit]:hover{filter:brightness(1.05)}
     <form id="certForm" novalidate>
       <div class="sec">1. Student Details</div>
       <div class="two">
-        <div class="field"><label for="fullName">Full Name *</label><input id="fullName" required autocomplete="name"></div>
-        <div class="field"><label for="fatherName">Father's Name *</label><input id="fatherName" required></div>
-        <div class="field"><label for="whatsapp">WhatsApp Number *</label><input id="whatsapp" required inputmode="tel" placeholder="03XX XXXXXXX"></div>
-        <div class="field"><label for="email">Email Address *</label><input id="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="fullName">👤 Full Name *</label><input id="fullName" required autocomplete="name" placeholder="Apna pura naam likhein"></div>
+        <div class="field"><label for="fatherName">👨 Father's Name *</label><input id="fatherName" required placeholder="Walid ka naam"></div>
+        <div class="field"><label for="whatsapp">💬 WhatsApp Number *</label><input id="whatsapp" required inputmode="tel" placeholder="03XX XXXXXXX"></div>
+        <div class="field"><label for="email">✉️ Email Address *</label><input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></div>
       </div>
       <div class="sec">2. Course &amp; Certificate</div>
       <div class="field"><label>Course * <span class="opt">(2–3 certificates ke liye zyada courses bhi select kar sakte hain)</span></label>
@@ -114,22 +114,22 @@ button[type=submit]:hover{filter:brightness(1.05)}
         </div>
       </div>
       <div class="two">
-        <div class="field"><label for="batch">Batch *</label><select id="batch" required></select></div>
-        <div class="field"><label for="certType">Certificate Type *</label>
+        <div class="field"><label for="batch">🎓 Batch *</label><select id="batch" required></select></div>
+        <div class="field"><label for="certType">🏆 Certificate Type *</label>
           <select id="certType" required>
             <option value="">Select type</option>
             <option value="Digital Copy — Rs 100 per copy" data-price="100">Digital Copy — Rs 100 per copy</option>
             <option value="Hard Copy — Rs 1,200 per copy" data-price="1200">Hard Copy — Rs 1,200 per copy</option>
           </select></div>
-        <div class="field"><label for="copies">Number of Copies *</label>
+        <div class="field"><label for="copies">📄 Number of Copies *</label>
           <select id="copies" required><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-        <div class="field"><label for="city">City *</label><input id="city" required></div>
+        <div class="field"><label for="city">🏙️ City *</label><input id="city" required placeholder="Apna sheher"></div>
       </div>
       <div class="totalbox">Total Amount: <b id="totalAmt">Rs 0</b> <span id="totalNote" style="font-size:14px"></span></div>
-      <div class="field"><label for="address">Home Address <span class="opt">(hard copy delivery ke liye)</span></label><textarea id="address" placeholder="Complete address with city"></textarea></div>
+      <div class="field"><label for="address">🏠 Home Address <span class="opt">(hard copy delivery ke liye)</span></label><textarea id="address" placeholder="Complete address with city"></textarea></div>
       <div class="sec">3. Payment Screenshot</div>
       <div class="field upload">
-        <label for="screenshot">Payment Screenshot Upload Karein *</label>
+        <label for="screenshot">🧾 Payment Screenshot Upload Karein *</label>
         <input id="screenshot" type="file" accept="image/*" required>
         <img id="shotPreview" alt="Payment screenshot preview">
         <div class="opt" style="font-size:14px">JazzCash payment ka screenshot yahan select karein. Submit dabane par form khulega — wahan yehi screenshot upload karke final Submit kar dein.</div>
