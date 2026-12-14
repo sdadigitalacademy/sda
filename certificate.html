@@ -416,6 +416,7 @@ en:{
  enroll:"Enrollment is simple:\n\n1. Fill the enrollment form on our website.\n2. Choose one, two, or all three courses.\n3. Pay via JazzCash and upload the screenshot.\n\nOur team will confirm your class details on WhatsApp.",
  mode:"Live Online, Recorded with Support, or both — please choose in the enrollment form.",
  fees:"Our course fee structure (30 days) is:\n\n• 1 course: Rs 1,000\n• 2 courses: Rs 1,800\n• All 3 courses: Rs 2,500\n\nPayment is made via JazzCash at the time of enrollment.",
+ payment:"Assalam-o-Alaikum! Payment ke liye hamara JazzCash number ye hai:\n\n💳 JazzCash: 0304 4927119\nAccount title: Sobia\n\nPayment karne ke baad screenshot enrollment form mein upload kar dein. JazakAllah!",
  canva:"Canva AI + ChatGPT — 30 days, Rs 1,000. Design, AI tools and social media posts, with practical projects.",
  meta:"Digital Marketing – Meta Ads — 30 days, Rs 1,000. Facebook and Instagram ads, targeting, budget and lead generation.",
  english:"English Spoken Course — 30 days, Rs 1,000. Grammar, vocabulary, speaking practice and confidence.",
@@ -450,6 +451,7 @@ roman:{
  enroll:"Enrollment ka tareeqa ye hai:\n\n1. Website par enrollment form bharen.\n2. Ek, do, ya teeno courses select karein.\n3. JazzCash par payment karke screenshot upload karein.\n\nHamari team WhatsApp par aap ki class details confirm kar degi.",
  mode:"Live Online, Recorded with Support, ya dono — enrollment form mein select karen.",
  fees:"Hamari fee structure (30 din) ye hai:\n\n• 1 course: Rs 1,000\n• 2 courses: Rs 1,800\n• Teeno courses: Rs 2,500\n\nPayment enrollment ke waqt JazzCash par ki jati hai.",
+ payment:"Assalam-o-Alaikum! Payment ke liye hamara JazzCash number ye hai:\n\n💳 JazzCash: 0304 4927119\nAccount title: Sobia\n\nPayment karne ke baad screenshot enrollment form mein upload kar dein. JazakAllah!",
  canva:"Canva AI + ChatGPT — 30 din, Rs 1,000. Design, AI tools aur social media posts, practical kaam ke saath.",
  meta:"Digital Marketing – Meta Ads — 30 din, Rs 1,000. Facebook aur Instagram ads, targeting, budget aur lead generation.",
  english:"English Spoken Course — 30 din, Rs 1,000. Grammar, vocabulary, speaking practice aur confidence.",
@@ -479,6 +481,7 @@ function actionsFor(key, lang, raw){
 function intentFor(raw){
   var q = raw.toLowerCase();
   function has(){ for(var i = 0; i < arguments.length; i++){ if(q.indexOf(arguments[i]) !== -1) return true; } return false; }
+  if(has("jazzcash","account number","account no","payment number","number dein","number de dein","number bata","اکاؤنٹ","جاز کیش","जैज़कैश","अकाउंट नंबर")) return "payment";
   if(has("fee","fees","price","cost","charge","payment","pay ","paisa","paisay","pese","paise","kitne","kitni","cuanto","cuesta","precio","combien","coût","prix","فیس","قیمت","رسوم","سعر","फीस","कीमत","ফিস","দাম","ਫੀਸ","ਕੀਮਤ")) return "fees";
   if(has("certificate","certificat","certificado","شهاد","سرٹیفکیٹ","प्रमाण","সার্টিফিকেট","ਸਰਟੀਫਿਕੇਟ","سند")) return "certificate";
   if(has("batch","بیچ","class start","classes start","kab shuru","kab start","start date","shuru kab","when does","when do classes")) return "batch";
