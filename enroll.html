@@ -238,7 +238,7 @@ function batchInfo(){
   return {next:9+months, startText:"3 "+names[start.getMonth()]+" "+start.getFullYear()};
 }
 document.getElementById("fBatch").value="Batch "+batchInfo().next+" (classes start "+batchInfo().startText+")";
-document.getElementById("batchLine").textContent="Batch "+batchInfo().next+" admissions are open — classes start "+batchInfo().startText+". All three courses start together. 30 Days Course";
+document.getElementById("batchLine").innerHTML="Batch "+batchInfo().next+" admissions are open<br>Classes start "+batchInfo().startText+"<br>All three courses start together<br>30 Days Course";
 (function(){
   var c=new URLSearchParams(location.search).get("course");
   var map={canva:"Canva AI + ChatGPT – 30 Days","meta-ads":"Digital Marketing – Meta Ads – 30 Days",english:"English Spoken Course – 30 Days"};
