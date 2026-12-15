@@ -656,7 +656,7 @@ section[aria-labelledby="join-h"] .wrap{border:1px solid rgba(247,201,72,.45)!im
           <div class="hero-points">
             <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Beginner-friendly</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Live learning</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Certificate included</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Certificate available</span>
           </div>
         </div>
         <div class="hero-img">
@@ -772,7 +772,7 @@ section[aria-labelledby="join-h"] .wrap{border:1px solid rgba(247,201,72,.45)!im
     <div class="wrap">
       <div class="sec-head">
         <h2 id="certs-h">Student Certificates &amp; Achievements</h2>
-        <p>Every student who completes a course receives a certificate like these. Tap any certificate to view it in full size.</p>
+        <p>Students who complete a course can apply for a certificate like these (separate application). Tap any certificate to view it in full size.</p>
       </div>
       <div class="marquee" aria-label="Student certificates, scrolling">
       <div class="marquee-track cert-track" id="certGrid">
@@ -889,7 +889,7 @@ section[aria-labelledby="join-h"] .wrap{border:1px solid rgba(247,201,72,.45)!im
   <div class="adm-card">
     <button class="adm-close" id="admClose" type="button" aria-label="Close">✕</button>
     <img src="assets/logo.png" alt="SDA Academy logo" width="2048" height="2048" />
-    <h2 id="admTitle">Batch 9 — Admissions Open!</h2>
+    <h2 id="admTitle">Batch 9 Admissions Open!</h2>
     <p id="admText">Classes start from 3 January 2027.</p>
     <div class="adm-btns">
       <a class="btn btn-gold" href="enroll.html" id="admEnroll">Enroll Now</a>
@@ -1123,7 +1123,7 @@ function batchInfo(today){
   var overlay = document.getElementById("admOverlay");
   if(!overlay) return;
   var b = batchInfo();
-  document.getElementById("admTitle").textContent = "Batch " + b.next + " — Admissions Open!";
+  document.getElementById("admTitle").textContent = "Batch " + b.next + " Admissions Open!";
   document.getElementById("admText").textContent = "Classes start from " + b.startText + ".";
   function closeAdm(){ overlay.classList.remove("show"); }
   document.getElementById("admClose").addEventListener("click", closeAdm);
