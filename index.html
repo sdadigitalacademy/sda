@@ -889,7 +889,7 @@ section[aria-labelledby="join-h"] .wrap{border:1px solid rgba(247,201,72,.45)!im
   <div class="adm-card">
     <button class="adm-close" id="admClose" type="button" aria-label="Close">✕</button>
     <img src="assets/logo.png" alt="SDA Academy logo" width="2048" height="2048" />
-    <h2 id="admTitle">Batch 9 Admissions Open!</h2>
+    <h2 id="admTitle">Batch 9<br>Admissions Open!</h2>
     <p id="admText">Classes start from 3 January 2027.</p>
     <div class="adm-btns">
       <a class="btn btn-gold" href="enroll.html" id="admEnroll">Enroll Now</a>
@@ -1123,7 +1123,7 @@ function batchInfo(today){
   var overlay = document.getElementById("admOverlay");
   if(!overlay) return;
   var b = batchInfo();
-  document.getElementById("admTitle").textContent = "Batch " + b.next + " Admissions Open!";
+  document.getElementById("admTitle").innerHTML = "Batch " + b.next + "<br>Admissions Open!";
   document.getElementById("admText").textContent = "Classes start from " + b.startText + ".";
   function closeAdm(){ overlay.classList.remove("show"); }
   document.getElementById("admClose").addEventListener("click", closeAdm);
