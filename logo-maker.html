@@ -3143,7 +3143,7 @@ header h1{white-space:nowrap;font-size:clamp(18px,5.2vw,40px)}
           });
 
           /* ----- Urdu awaz ----- */
-          var voiceOn = true, voiceUnlocked = false;
+          var voiceOn = false, voiceUnlocked = false;
           function speak(text) {
             if (!voiceOn || !voiceUnlocked || !("speechSynthesis" in window)) return;
             try {
