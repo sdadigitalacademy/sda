@@ -87,6 +87,7 @@ form input[type=file]{border-style:dashed;background:#fffdf4;font-size:15px}
 .trustgrid{grid-template-columns:minmax(0,1fr);gap:12px}
 }
 .shop{justify-content:space-between}.hero{padding:26px 8px 2px}h1{margin:0}.grid{margin-top:24px}.card{border:0;border-radius:24px}.pricebox{background:#fff;border:0;padding:2px 0 0}.price{background:#f2f7ff;border:1px solid #d7e5fb;border-left:5px solid #f5c542;border-radius:16px;padding:16px 18px;margin-top:12px}.checkout{padding:30px}.cohead{justify-content:center;text-align:center}.checkout h2{background:linear-gradient(180deg,#ffd970,#f5c542);color:#071f45;border-radius:999px;padding:10px 30px;font-size:26px;white-space:normal}form label{margin-top:18px}.flabel{display:inline-block;background:#eef4ff;border-left:4px solid #f5c542;color:#071f45;font-weight:800;border-radius:999px;padding:7px 16px;font-size:15px}form input,form select{background:#f7fbff;border:1.5px solid #c9d9f2;border-radius:12px;padding:14px 16px;font-size:16px;color:#10233f}form input[type=file]{background:#fffdf4;border:1.5px dashed #e3b93e}.paynote{background:#fff8dd;border:1.5px solid #f0d48a;border-left:5px solid #f5c542;border-radius:16px;color:#10233f;line-height:1.65;padding:16px 18px}.copybtn{display:block;width:100%;margin-top:12px;background:linear-gradient(180deg,#ffd970,#f5c542);color:#071f45;border:0;border-radius:999px;padding:15px;font-weight:900;font-size:16px;cursor:pointer}.submit{background:linear-gradient(180deg,#ffd970,#f5c542);color:#071f45;border-radius:999px;min-height:60px;font-size:17px}@media(max-width:640px){.checkout{padding:22px 18px}.checkout h2{font-size:22px;padding:9px 22px}}
+.grid{grid-template-columns:1fr;max-width:860px;margin:24px auto 0}.cover{height:320px}.psec{margin-top:20px}.psec h3{display:inline-block;background:#eef4ff;border-left:4px solid #f5c542;color:#071f45;font-weight:800;border-radius:999px;padding:7px 16px;font-size:16px;margin:0 0 10px}.psec p,.psec li{color:#334155;line-height:1.65;font-size:16px}.psec p{margin:0}.psec ul{margin:0;padding-left:22px}.pricebox{margin-top:22px}.review{background:#f2f7ff;border:1px solid #d7e5fb;border-radius:16px;padding:16px 18px;color:#334155;line-height:1.6}.ordernow{display:block;text-align:center;margin-top:22px;background:linear-gradient(180deg,#ffd970,#f5c542);color:#071f45;border-radius:999px;padding:16px;font-weight:900;font-size:17px}.checkout{display:none}.checkout.open,.checkout:target{display:block}.paynum{font-size:24px;font-weight:900;color:#071f45;letter-spacing:.03em}@media(max-width:640px){.cover{height:220px}}
 </style>
 </head>
 <body>
@@ -102,25 +103,27 @@ form input[type=file]{border-style:dashed;background:#fffdf4;font-size:15px}
 <section class="card">
 <div class="coverwrap"><img src="assets/canva-cover.webp" alt="Canva cover" class="cover"></div>
 <div class="body">
+<div class="psec"><h3>Product Detail</h3><p>Canva Pro se professional designs asaani se banayen. Ye shared account access hai, selected plan ke mutabiq duration ke saath.</p></div><div class="psec"><h3>Product Mein Kya Hai</h3><ul><li>Canva Pro shared account access</li><li>Premium templates aur design elements</li><li>Background remover aur Brand Kit</li><li>Magic Studio AI design tools</li></ul></div><div class="psec"><h3>Fayde</h3><ul><li>Social media posts aur designs tez banayen</li><li>Professional look bina designer ke</li><li>Student budget mein premium features</li></ul></div>
 <div class="pricebox">
 <div class="price"><span class="pl"><span class="dot"></span>Canva – 1 Month</span><b>Rs 200</b></div>
 <div class="price"><span class="pl"><span class="dot"></span>Canva – 6 Months</span><b>Rs 350</b></div>
 <div class="price"><span class="pl"><span class="dot"></span>Canva – 1 Year</span><b>Rs 550</b></div>
 </div>
 <p class="note">🛡️ <b>Warranty:</b> Jitne arse ka login liya jayega, utne arse ki warranty hogi. Agar login mein koi masla ho to new login karwa kar diya jayega.</p>
+<div class="psec"><h3>Reviews</h3><div class="review">Verified student reviews jald yahan share ki jayengi. Order se pehle WhatsApp par recent student feedback mang sakte hain.</div></div><a class="ordernow" href="#order" onclick="document.querySelector('.checkout').classList.add('open')">Order Now</a>
 </div>
 </section>
-<section class="card checkout">
+<section class="card checkout" id="order">
 <div class="cohead"><h2>Order Form</h2></div>
 <form id="f">
-<label><span class="flabel">Full Name</span><input required id="name"></label>
+<label><span class="flabel">Name</span><input required id="name"></label>
 <label><span class="flabel">WhatsApp Number</span><input required id="wa" inputmode="tel"></label>
-<label><span class="flabel">Email Address</span><input id="email" type="email"></label>
-<label><span class="flabel">Tool / Plan</span><select id="plan" required><option value="">Select karen</option><option>Canva – 1 Month – Rs 200</option><option>Canva – 6 Months – Rs 350</option><option>Canva – 1 Year – Rs 550</option></select></label>
-<p class="paynote">📱 <b>Payment:</b> JazzCash – Sobia – 0304 4927119<br>Submit par WhatsApp order khulega aur Google Form bhi, jahan payment screenshot upload kar ke final submit karne se data Sheet mein save hoga.</p>
+<label><span class="flabel">Email</span><input id="email" type="email"></label>
+<label><span class="flabel">Plan</span><select id="plan" required><option value="">Select karen</option><option>Canva – 1 Month – Rs 200</option><option>Canva – 6 Months – Rs 350</option><option>Canva – 1 Year – Rs 550</option></select></label>
+<p class="paynote"><b>JazzCash</b><br><span class="paynum">0304 4927119</span><br>Account Title: Sobia<br>Payment bhej kar screenshot upload karen.</p>
 <button type="button" class="copybtn" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText('03044927119');this.textContent='Number Copy Ho Gaya'">JazzCash Number Copy Karen</button>
 <label><span class="flabel">Payment Screenshot</span><input type="file" accept="image/*"></label>
-<button class="submit" type="submit">Order Bhejen (WhatsApp + Google Form)</button>
+<button class="submit" type="submit">Submit Now</button>
 </form>
 </section>
 </main>
