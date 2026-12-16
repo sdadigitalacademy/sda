@@ -49,13 +49,13 @@ h1{text-align:center;color:#ffe9a3;font-size:clamp(28px,5vw,44px);margin:34px 0 
 <option>Canva — 1 Month — Rs 200</option><option>Canva — 6 Months — Rs 350</option><option>Canva — 1 Year — Rs 550</option>
 <option>Muse AI — 1 Billion Account — Rs 350</option><option>Muse AI — 2 Billion Account — Rs 700</option><option>Muse AI — 31 Billion Account — Rs 1,500</option>
 </select></label>
-<p class="note"><b>Payment:</b> JazzCash — Sobia — 0304 4927119<br>Payment screenshot WhatsApp par bhej dein.</p>
+<p class="note"><b>Payment:</b> JazzCash — Sobia — 0304 4927119<br>Submit par WhatsApp order message aur final Google Form (prefilled) dono khulenge. Payment screenshot final Google Form mein upload kar ke wahan Submit karen, taake order Google Sheet mein save ho jaye.</p>
 <label>Payment Screenshot<br><input id="shot" type="file" accept="image/*" style="width:100%;padding:12px;border:1px dashed #94a3b8;border-radius:12px;margin:6px 0 14px"></label>
-<button class="btn" style="border:0;width:100%;cursor:pointer" type="submit">WhatsApp par order bhejen</button>
+<button class="btn" style="border:0;width:100%;cursor:pointer" type="submit">Order bhejen (WhatsApp + Google Form)</button>
 </form></section>
 <p class="foot">Payment aur order ki details WhatsApp par confirm ki jayengi.<br><b>SDA Academy</b></p>
 </div><script>
 document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();
-var msg='Assalam-o-Alaikum, Tool Order\nName: '+name.value+'\nWhatsApp: '+wa.value+'\nEmail: '+(email.value||'-')+'\nTool / Plan: '+plan.value+'\nPayment screenshot mein WhatsApp par bhej raha/rahi hoon.';
-window.open('https://wa.me/923044927119?text='+encodeURIComponent(msg),'_blank');});
+var msg='Assalam-o-Alaikum, Tool Order\nName: '+document.getElementById('name').value+'\nWhatsApp: '+wa.value+'\nEmail: '+(email.value||'-')+'\nTool / Plan: '+plan.value+'\nPayment screenshot mein WhatsApp par bhej raha/rahi hoon.';
+var gPlan=plan.value.replace('Muse AI','Muse AI');var gUrl='https://docs.google.com/forms/d/e/1FAIpQLScPnvGLDOjYYf3gWW-oCTUYZoXuMJF8Qcu7a3CAR2fd9NVgxg/viewform?usp=pp_url&entry.272847660='+encodeURIComponent(document.getElementById('name').value)+'&entry.654539293='+encodeURIComponent(wa.value)+'&entry.1641163894='+encodeURIComponent(email.value)+'&entry.1180935621='+encodeURIComponent(gPlan);window.open(gUrl,'_blank');window.open('https://wa.me/923044927119?text='+encodeURIComponent(msg),'_blank');});
 </script></body></html>
