@@ -235,7 +235,7 @@ function batchInfo(){
   var base=new Date(2027,0,3);
   var months=(start.getFullYear()-base.getFullYear())*12+(start.getMonth()-base.getMonth());
   var names=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  return {next:9+months, startText:"3 "+names[start.getMonth()]+" "+start.getFullYear()};
+  return {current:8+months, next:9+months, startText:"3 "+names[start.getMonth()]+" "+start.getFullYear()};
 }
 document.getElementById("fBatch").value="Batch "+batchInfo().next+" (classes start "+batchInfo().startText+")";
 document.getElementById("batchLine").innerHTML="Batch "+batchInfo().next+" admissions are open<br>Classes start "+batchInfo().startText+"<br>All three courses start together<br>30 Days Course";
