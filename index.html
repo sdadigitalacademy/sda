@@ -1270,7 +1270,7 @@ function addMsg(text, who, actions, lang){
       link.textContent = a.label;
       link.className = a.cls;
       if(a.href){ link.href = a.href; link.target = "_blank"; link.rel = "noopener noreferrer"; }
-      else { link.href = "#enroll"; link.addEventListener("click", function(e){ e.preventDefault(); closeChat(); document.getElementById("enroll").scrollIntoView({behavior:"smooth"}); }); }
+      else { link.href = "enroll.html"; link.addEventListener("click", function(e){ var t = document.getElementById("enroll"); if(t){ e.preventDefault(); closeChat(); t.scrollIntoView({behavior:"smooth"}); } }); }
       row.appendChild(link);
     });
     d.appendChild(row);
