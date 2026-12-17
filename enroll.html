@@ -207,7 +207,7 @@ h1{font-size:clamp(30px,7vw,44px)!important}
       <div class="pay"><b>Sobia — 0304 4927119</b><br>Pehle is number par JazzCash payment karein, phir neeche screenshot upload karein.<br><button type="button" class="copybtn" id="copyNum">Number Copy Karein</button></div>
     </div>
     <div class="field"><label for="fShot">🧾 Payment Screenshot Upload Karein *</label>
-      <div class="upload"><input id="fShot" type="file" accept="image/*"><div class="err" data-err="fShot"></div><img id="shotPreview" alt="Payment screenshot preview"></div>
+      <div class="upload"><input id="fShot" type="file" accept="image/*"><div class="err" data-err="fShot"></div><img id="shotPreview" style="display:none" alt="Payment screenshot preview"></div>
     </div>
     <details>
       <summary>Add more details (optional) — father's name, email, experience…</summary>
@@ -247,7 +247,7 @@ document.getElementById("batchLine").innerHTML="Batch "+batchInfo().next+" admis
 })();
 function selectedCourses(){return Array.prototype.slice.call(document.querySelectorAll(".course:checked")).map(function(b){return b.value;});}
 function feeFor(n){return n===1?1000:n===2?1800:n===3?2500:0;}
-function updateFee(){var n=selectedCourses().length;document.getElementById("feeTotal").innerHTML="Total Fee: Rs "+feeFor(n).toLocaleString("en-PK")+"<small>1 course Rs 1,000 \u2022 2 courses Rs 1,800 \u2022 3 courses Rs 2,500</small>";}
+function updateFee(){var n=selectedCourses().length;document.getElementById("feeTotal").innerHTML="Total Fee: Rs "+feeFor(n).toLocaleString("en-PK")+"<br><small>1 course Rs 1,000 \u2022 2 courses Rs 1,800 \u2022 3 courses Rs 2,500</small>";}
 document.querySelectorAll(".course").forEach(function(b){b.addEventListener("change",updateFee);});
 document.getElementById("copyNum").addEventListener("click",function(){navigator.clipboard&&navigator.clipboard.writeText("03044927119");this.textContent="Number Copy Ho Gaya \u2713";});
 document.getElementById("fShot").addEventListener("change",function(){var f=this.files[0],img=document.getElementById("shotPreview");if(f){img.src=URL.createObjectURL(f);img.style.display="block";}});
