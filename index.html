@@ -582,7 +582,7 @@ section[aria-labelledby="join-h"] .wrap{border:1px solid rgba(247,201,72,.45)!im
    "name": "Do I get a certificate?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. After completing a course, students can apply for their certificate separately (digital copy Rs 100, hard copy Rs 1,200) — you can see real student certificates in the Certificates section above."
+    "text": "Yes. After completing a course, students can apply for their certificate separately. Certificate available — you can see real student certificates in the Certificates section above."
    }
   },
   {
@@ -830,7 +830,7 @@ section[aria-labelledby="join-h"] .wrap{border:1px solid rgba(247,201,72,.45)!im
         </details>
         <details>
           <summary>Do I get a certificate?</summary>
-          <p>Yes. After completing a course, students can apply for their certificate separately (digital copy Rs 100, hard copy Rs 1,200) — you can see real student certificates in the Certificates section above.</p>
+          <p>Yes. After completing a course, students can apply for their certificate separately. Certificate available — you can see real student certificates in the Certificates section above.</p>
         </details>
         <details>
           <summary>How do I enroll?</summary>
@@ -1168,7 +1168,7 @@ var KB = {
 en:{
  courses:"Assalam-o-Alaikum! SDA Academy offers three professional courses, each of 30 days:\n\n1. Canva AI + ChatGPT\n2. AI Digital Advertising (Meta Ads + ChatGPT)\n3. English Spoken Course\n\nFee: 1 course Rs 1,000, 2 courses Rs 1,800, all 3 courses Rs 2,500.\n\nPlease let us know which course you are interested in.",
  timings:"Group classes run at a fixed time decided by SDA Academy for each batch. After enrollment, we will confirm your class time on WhatsApp.",
- certificate:"Yes. On completing your course, you may apply for your certificate:\n\n• Digital copy: Rs 100 per copy (7 days)\n• Hard copy: Rs 1,200 per copy (15 days)\n\nYou can apply on the Certificate page of our website.",
+ certificate:"Yes. You will also receive a verified certificate after completing your course. Certificate available. To apply for your certificate, please message us on WhatsApp.",
  enroll:"Enrollment is simple:\n\n1. Fill the enrollment form on our website.\n2. Choose one, two, or all three courses.\n3. Pay via JazzCash and upload the screenshot.\n\nOur team will confirm your class details on WhatsApp.",
  mode:"Live Online, Recorded with Support, or both — please choose in the enrollment form.",
  fees:"Our course fee structure (30 days) is:\n\n• 1 course: Rs 1,000\n• 2 courses: Rs 1,800\n• All 3 courses: Rs 2,500\n\nPayment is made via JazzCash at the time of enrollment.",
@@ -1203,7 +1203,7 @@ ur:{
 roman:{
  courses:"Assalam-o-Alaikum! SDA Academy mein teen professional courses hain, har ek 30 din ka:\n\n1. Canva AI + ChatGPT\n2. AI Digital Advertising (Meta Ads + ChatGPT)\n3. English Spoken Course\n\nFee: 1 course Rs 1,000, 2 courses Rs 1,800, teeno courses Rs 2,500.\n\nBaraye meharbani bataein, aap kis course mein dilchaspi rakhte hain?",
  timings:"Group classes ka time har batch ke liye SDA Academy fix karti hai. Enrollment ke baad hum WhatsApp par aap ki class ka time confirm kar denge.",
- certificate:"Ji haan. Course complete karne ke baad aap certificate ke liye apply kar sakte hain:\n\n• Digital copy: Rs 100 per copy (7 din)\n• Hard copy: Rs 1,200 per copy (15 din)\n\nApply hamari website ke Certificate page se karein.",
+ certificate:"Ji haan. Course complete hone ke baad verified certificate bhi milega. Certificate available. Certificate ke liye apply karne ke liye WhatsApp par rabta karen.",
  enroll:"Enrollment ka tareeqa ye hai:\n\n1. Website par enrollment form bharen.\n2. Ek, do, ya teeno courses select karein.\n3. JazzCash par payment karke screenshot upload karein.\n\nHamari team WhatsApp par aap ki class details confirm kar degi.",
  mode:"Live Online, Recorded with Support, ya dono — enrollment form mein select karen.",
  fees:"Hamari fee structure (30 din) ye hai:\n\n• 1 course: Rs 1,000\n• 2 courses: Rs 1,800\n• Teeno courses: Rs 2,500\n\nPayment enrollment ke waqt JazzCash par ki jati hai.",
@@ -1237,7 +1237,7 @@ function actionsFor(key, lang, raw){
 function intentFor(raw){
   var q = raw.toLowerCase();
   function has(){ for(var i = 0; i < arguments.length; i++){ if(q.indexOf(arguments[i]) !== -1) return true; } return false; }
-  if(has("jazzcash","account number","account no","payment number","number dein","number de dein","number bata","اکاؤنٹ","جاز کیش","जैज़कैश","अकाउंट नंबर")) return "payment";
+  if(has("certificate","certificat","سرٹیفکیٹ")) return "certificate"; if(has("jazzcash","account number","account no","payment number","number dein","number de dein","number bata","اکاؤنٹ","جاز کیش","जैज़कैश","अकाउंट नंबर")) return "payment";
   if(has("fee","fees","price","cost","charge","payment","pay ","paisa","paisay","pese","paise","kitne","kitni","cuanto","cuesta","precio","combien","coût","prix","فیس","قیمت","رسوم","سعر","फीस","कीमत","ফিস","দাম","ਫੀਸ","ਕੀਮਤ")) return "fees";
   if(has("certificate","certificat","certificado","شهاد","سرٹیفکیٹ","प्रमाण","সার্টিফিকেট","ਸਰਟੀਫਿਕੇਟ","سند")) return "certificate";
   if(has("batch","بیچ","class start","classes start","kab shuru","kab start","start date","shuru kab","when does","when do classes")) return "batch";
