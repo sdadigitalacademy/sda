@@ -119,7 +119,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(247,201,72,.25
 .quickwrap summary{cursor:pointer;font-weight:800;color:#07275a;font-size:13.5px;list-style:none}
 .quickwrap summary::-webkit-details-marker{display:none}
 .checks{display:grid;gap:10px}
-.checks label{display:flex;align-items:center;gap:10px;background:#fbfdff;border:2px solid #d8e2f2;border-radius:14px;padding:13px 15px;cursor:pointer;font-size:15px}
+.checks label{display:flex;align-items:flex-start;text-align:left;gap:10px;background:#fbfdff;border:2px solid #d8e2f2;border-radius:14px;padding:13px 15px;cursor:pointer;font-size:15px}
 .checks label:has(input:checked){border-color:#f7c948;background:#fff8e1}
 .checks input{width:20px;height:20px;accent-color:#07275a;flex:none}
 .total{background:#07275a;color:#ffe9a3;border:2px dashed #f7c948;border-radius:16px;padding:16px;text-align:center;font-weight:800;font-size:19px;margin:6px 0 16px}
@@ -201,7 +201,7 @@ h1{font-size:clamp(30px,7vw,44px)!important}
     <div class="field"><label for="fMode">💻 Learning Preference *</label>
       <select id="fMode"><option value="">Choose preference…</option><option>Live Online Classes</option><option>Recorded Lectures with Support</option><option>Both Live and Recorded</option></select>
       <div class="err" data-err="fMode"></div></div>
-    <div class="total" id="feeTotal">Total Fee: Rs 0<small>1 course Rs 1,000 • 2 courses Rs 1,800 • 3 courses Rs 2,500</small></div>
+    <div class="total" id="feeTotal">Total Fee: Rs 0<br><small>1 course Rs 1,000 • 2 courses Rs 1,800 • 3 courses Rs 2,500</small></div>
     <div class="sec">3. Payment</div>
     <div class="field"><label>💳 JazzCash Payment Number</label>
       <div class="pay"><b>Sobia — 0304 4927119</b><br>Pehle is number par JazzCash payment karein, phir neeche screenshot upload karein.<br><button type="button" class="copybtn" id="copyNum">Number Copy Karein</button></div>
