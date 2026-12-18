@@ -413,7 +413,7 @@ function detectLang(raw){
   var q = " " + t.toLowerCase().replace(/[^a-z\s]/g," ") + " ";
   function hasW(){ for(var i=0;i<arguments.length;i++){ if(q.indexOf(" " + arguments[i] + " ") !== -1) return true; } return false; }
   var strong = 0, weak = 0, w, i;
-  var strongWords = ["kya","mujhe","mujhy","kaise","kese","kitne","kitni","batao","bataen","chahiye","chahye","kyun","kyu","shukria","wala","wali","hoga","hogi","karna","krna","nahi","nhi"];
+  var strongWords = ["kya","mujhe","mujhy","kaise","kese","kitne","kitni","batao","bataen","chahiye","chahye","milega","milegi","milayga","milaygi","kab","kyun","kyu","shukria","wala","wali","hoga","hogi","karna","krna","nahi","nhi"];
   var weakWords = ["hai","hain","kab","mera","meri","aap","yeh","woh","mein","main","bhi","aur","bata","kar","tha"];
   for(i = 0; i < strongWords.length; i++){ if(q.indexOf(" " + strongWords[i] + " ") !== -1) strong++; }
   for(i = 0; i < weakWords.length; i++){ if(q.indexOf(" " + weakWords[i] + " ") !== -1) weak++; }
