@@ -191,7 +191,7 @@ h1{font-size:clamp(30px,7vw,44px)!important}}
       <div class="field"><label>📚 Choose Your Course(s) *</label>
         <div class="checks">
           <label><input type="checkbox" class="course" value="Canva AI + ChatGPT – 30 Days"> Canva AI + ChatGPT – 30 Days</label>
-          <label><input type="checkbox" class="course" value="Digital Marketing – Meta Ads – 30 Days"> AI Digital Advertising (Meta Ads + ChatGPT) – 30 Days</label>
+          <label><input type="checkbox" class="course" value="AI Digital Advertising (Meta Ads + ChatGPT) – 30 Days"> AI Digital Advertising (Meta Ads + ChatGPT) – 30 Days</label>
           <label><input type="checkbox" class="course" value="English Spoken Course – 30 Days"> English Spoken Course – 30 Days</label>
         </div>
         <div class="err" data-err="fCourse"></div></div>
@@ -241,7 +241,7 @@ document.getElementById("fBatch").value="Batch "+batchInfo().next+" (classes sta
 document.getElementById("batchLine").innerHTML="Batch "+batchInfo().next+" admissions are open<br>Classes start "+batchInfo().startText+"<br>All three courses start together<br>30 Days Course";
 (function(){
   var c=new URLSearchParams(location.search).get("course");
-  var map={canva:"Canva AI + ChatGPT – 30 Days","meta-ads":"Digital Marketing – Meta Ads – 30 Days",english:"English Spoken Course – 30 Days"};
+  var map={canva:"Canva AI + ChatGPT – 30 Days","meta-ads":"AI Digital Advertising (Meta Ads + ChatGPT) – 30 Days",english:"English Spoken Course – 30 Days"};
   if(map[c]) document.querySelectorAll(".course").forEach(function(b){ if(b.value===map[c]) b.checked=true; });
   updateFee();
 })();
